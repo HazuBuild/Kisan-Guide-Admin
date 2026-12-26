@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kisan Guide – Admin</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --g:#2E7D32; --gd:#1B5E20; --bg:#F4F7F2; --mut:#5F6B5F; --line:#DDE5D8; --red:#C62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif; background:var(--bg); color:#1d261d; }
+  header { background:linear-gradient(135deg,#388E3C,var(--gd)); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:20px; margin:0; flex:1; }
+  header small { opacity:.85; }
+  .wrap { padding:0; }
+  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin-bottom:16px; }
+  #app { display:flex; align-items:stretch; min-height:calc(100vh - 57px); }
+  main { flex:1; min-width:0; padding:22px 24px 90px; max-width:1180px; }
+  #pageTitle { font-size:23px; margin:0 0 16px; }
+  .tabs { width:236px; flex:none; background:var(--gd); padding:10px 12px 30px; }
+  .tabs .grp { color:#A9CBAC; font-size:12.5px; font-weight:600; margin:16px 0 4px 12px; }
+  .tabs button { display:flex; align-items:center; gap:11px; width:100%; border:0; background:none; color:#fff; padding:9px 12px; border-radius:10px; font-size:15px; font-family:inherit; text-align:left; cursor:pointer; }
+  .tabs button svg { width:19px; height:19px; flex:none; }
+  .tabs button span:nth-of-type(1) { flex:1; }
+  .tabs button:hover { background:#ffffff14; }
+  .tabs button.on { background:#ffffff2b; font-weight:600; }
+  .tabs .pill { background:#F9A825; color:#3b2600; font-weight:700; padding:1px 8px; }
+  #menuBtn { display:none; background:none; border:0; color:#fff; font-size:25px; line-height:1; cursor:pointer; padding:0 4px; }
+  @media (max-width:860px) {
+    #who, header small { display:none; } header { padding:12px 14px; }
+    #menuBtn { display:block; } #app { display:block; } main { padding:16px 14px 90px; overflow-x:hidden; }
+    .tabs { display:none; width:auto; } .tabs.open { display:block; }
+  }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+  .chips button { border:1px solid #c9d4c4; background:#fff; border-radius:20px; padding:8px 15px; font-size:14px; font-weight:600; font-family:inherit; cursor:pointer; }
+  .chips button.on { background:var(--g); border-color:var(--g); color:#fff; }
+  .todo { background:#fff; border:2px solid #F9A825; border-radius:14px; padding:14px; text-align:left; font-family:inherit; cursor:pointer; }
+  .todo b { display:block; font-size:26px; color:var(--gd); } .todo span { font-size:14px; color:var(--mut); }
+  .now { display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .now b { flex:1; min-width:180px; font-weight:600; }
+  label { display:block; font-size:13px; color:var(--mut); margin:0 0 4px; }
+  input, select, textarea { width:100%; padding:10px 12px; border:1px solid #c9d4c4; border-radius:10px; font-size:15px; font-family:inherit; background:#fff; }
+  textarea { min-height:120px; resize:vertical; }
+  .pop { display:flex; gap:12px; align-items:flex-start; background:#E9F4E5; border-radius:12px; padding:14px; margin:0; cursor:pointer; line-height:1.5; }
+  .pop input { width:22px; height:22px; flex:none; margin:2px 0 0; accent-color:var(--g); } .pop b { color:#1d261d; font-size:15.5px; }
+  .poprow { display:flex; gap:14px; align-items:center; padding:12px 0; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .poprow img { width:88px; height:66px; object-fit:cover; border-radius:10px; background:#E1F0DE; visibility:hidden; } .poprow .tx { flex:1; min-width:180px; line-height:1.5; }
+  .pill.wait { background:#FCF3DF; color:#8A5200; }
+  #popView { position:fixed; inset:0; background:#0009; z-index:60; display:flex; align-items:center; justify-content:center; padding:20px; }
+  #popView > div { background:#fff; border-radius:22px; width:320px; max-height:90vh; overflow:auto; position:relative; }
+  #popView img { width:100%; max-height:300px; object-fit:contain; display:block; } #popView .x { position:absolute; top:10px; right:10px; width:42px; height:42px; border:0; border-radius:50%; background:#fff; font-size:20px; cursor:pointer; box-shadow:0 2px 8px #0004; }
+  .urdu { direction:rtl; font-size:17px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+  .full { grid-column:1/-1; }
+  .btn { background:var(--g); color:#fff; border:0; padding:11px 20px; border-radius:10px; font-size:15px; cursor:pointer; }
+  .btn.sec { background:#fff; color:var(--g); border:1px solid var(--g); }
+  .btn.red { background:var(--red); }
+  .btn.sm { padding:6px 10px; font-size:13px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; font-size:13px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:20px; font-size:12px; background:#E8F5E9; color:var(--gd); }
+  .pill.off { background:#eee; color:#777; }
+  .msg { padding:10px 14px; border-radius:10px; margin:10px 0; display:none; }
+  .msg.err { background:#FFEBEE; color:var(--red); display:block; }
+  /* "Saved" message: always in sight, no scrolling */
+  #msg { position:fixed; left:50%; bottom:22px; transform:translate(-50%,140%); max-width:min(620px,calc(100vw - 24px)); background:var(--gd); color:#fff; padding:14px 22px; border-radius:14px; font-size:16.5px; font-weight:600; box-shadow:0 6px 22px #0006; transition:transform .25s; z-index:50; visibility:hidden; }
+  #msg.show { transform:translate(-50%,0); visibility:visible; }
+  #msg.err { background:#B3261E; }
+  .btn.saved { background:#1B5E20 !important; color:#fff !important; }
+  #login { max-width:380px; margin:60px auto; }
+  .hide { display:none !important; }
+  h2 { margin:0 0 12px; font-size:18px; }
+  .muted { color:var(--mut); font-size:13px; }
+  .tablewrap { overflow-x:auto; }
+  .stat { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .stat b { display:block; font-size:22px; color:var(--gd); }
+  .stat span { font-size:12px; color:var(--mut); }
+</style>
+</head>
+<body>
+<header>
+  <button id="menuBtn" aria-label="Menu">☰</button>
+  <h1>Kisan Guide Dashboard <small>Developed by HaZu</small></h1>
+  <span id="who" class="hide"></span>
+  <button id="logout" class="btn sec sm hide" style="background:#fff">Logout</button>
+</header>
+
+<div class="wrap">
+  <!-- LOGIN -->
+  <div id="login" class="card">
+    <h2>Admin Login</h2>
+    <label>Email</label>
+    <input id="email" type="email" autocomplete="username">
+    <div style="height:10px"></div>
+    <label>Password</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <div class="row"><button id="loginBtn" class="btn">Login</button></div>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hide">
+    <nav class="tabs" id="menu">
+      <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /></svg><span>Aaj ka kaam</span></button>
+      <div class="grp">Rates</div>
+      <button data-tab="mandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l18 0" /><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /><path d="M5 21l0 -10.15" /><path d="M19 21l0 -10.15" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg><span>Mandi rates</span></button>
+      <button data-tab="inputs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 3l6 0" /><path d="M10 9l4 0" /><path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6" /></svg><span>Khaad / dawai rates</span></button>
+      <div class="grp">App ka Home</div>
+      <button data-tab="season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M2 9a10 10 0 1 0 20 0" /><path d="M12 19a10 10 0 0 1 10 -10" /><path d="M2 9a10 10 0 0 1 10 10" /><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" /><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" /></svg><span>Season ki faslein</span></button>
+      <button data-tab="promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 8h.01" /><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" /><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" /><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" /></svg><span>Promotions</span></button>
+      <button data-tab="yt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8" /><path d="M10 9l5 3l-5 3l0 -6" /></svg><span>YouTube</span></button>
+      <button data-tab="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6l0 13" /><path d="M12 6l0 13" /><path d="M21 6l0 13" /></svg><span>Guides</span></button>
+      <button data-tab="pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M6 8h.01" /><path d="M9 8h.01" /></svg><span>Popup</span></button>
+      <button data-tab="ann"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg><span>Ghanti ke elaan</span></button>
+      <div class="grp">Log</div>
+      <button data-tab="brokers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><span>Brokers</span><span id="brokerCount" class="pill" style="display:none"></span></button>
+      <button data-tab="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304" /><path d="M9 11v-5a3 3 0 0 1 6 0v5" /></svg><span>Dukanen</span></button>
+      <button data-tab="reqs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" /><path d="M9 12l.01 0" /><path d="M13 12l2 0" /><path d="M9 16l.01 0" /><path d="M13 16l2 0" /></svg><span>Dukan darkhwastein</span><span id="reqCount" class="pill" style="display:none"></span></button>
+      <button data-tab="vets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" /><path d="M8 15a6 6 0 1 0 12 0v-3" /><path d="M11 3v2" /><path d="M6 3v2" /><path d="M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></svg><span>Vets</span><span id="vetCount" class="pill" style="display:none"></span></button>
+      <button data-tab="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg><span>Users</span></button>
+      <button data-tab="prem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" /></svg><span>Premium</span></button>
+      <button data-tab="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7.2a2.2 2.2 0 0 1 2.2 -2.2h1a2.2 2.2 0 0 0 1.55 -.64l.7 -.7a2.2 2.2 0 0 1 3.12 0l.7 .7c.412 .41 .97 .64 1.55 .64h1a2.2 2.2 0 0 1 2.2 2.2v1c0 .58 .23 1.138 .64 1.55l.7 .7a2.2 2.2 0 0 1 0 3.12l-.7 .7a2.2 2.2 0 0 0 -.64 1.55v1a2.2 2.2 0 0 1 -2.2 2.2h-1a2.2 2.2 0 0 0 -1.55 .64l-.7 .7a2.2 2.2 0 0 1 -3.12 0l-.7 -.7a2.2 2.2 0 0 0 -1.55 -.64h-1a2.2 2.2 0 0 1 -2.2 -2.2v-1a2.2 2.2 0 0 0 -.64 -1.55l-.7 -.7a2.2 2.2 0 0 1 0 -3.12l.7 -.7a2.2 2.2 0 0 0 .64 -1.55v-1" /><path d="M9 12l2 2l4 -4" /></svg><span>Neela tick</span><span id="badgeCount" class="pill" style="display:none"></span></button>
+      <button data-tab="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 6a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-8a3 3 0 0 1 -3 -3l0 -12" /><path d="M10 13a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M10 6h4" /><path d="M9 18h6" /></svg><span>Team</span><span id="teamCount" class="pill" style="display:none"></span></button>
+      <button data-tab="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg><span>Account delete</span><span id="delCount" class="pill" style="display:none"></span></button>
+      <div class="grp">Raaye</div>
+      <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 9h8" /><path d="M8 13h6" /><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12" /></svg><span>Feedback</span><span id="feedCount" class="pill" style="display:none"></span></button>
+      <button data-tab="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17.8 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /><path d="M6.2 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /><path d="M12 9.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /></svg><span>Reviews</span></button>
+      <div class="grp">Settings</div>
+      <button data-tab="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg><span>App settings</span></button>
+      <button data-tab="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 12h10" /><path d="M3 7v-2a2 2 0 0 1 2 -2h2" /><path d="M3 17v2a2 2 0 0 0 2 2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M17 21h2a2 2 0 0 0 2 -2v-2" /></svg><span>Crop Doctor test</span></button>
+    </nav>
+    <main>
+    <h1 id="pageTitle">Aaj ka kaam</h1>
+
+    <!-- AAJ KA KAAM -->
+    <section id="tab-home">
+      <div id="hm_todo" class="grid" style="margin-bottom:16px"></div>
+      <div class="card"><h2>App mein abhi kya chal raha hai</h2><div id="hm_now"></div></div>
+    </section>
+
+    <!-- MANDI -->
+    <section id="tab-mandi" class="hide">
+      <div id="stats" class="grid" style="margin-bottom:14px"></div>
+      <div class="card">
+        <h2 id="mandiFormTitle">Naya rate / نیا ریٹ</h2>
+        <div class="grid">
+          <div><label>Fasal / فصل</label><select id="m_crop"></select></div>
+          <div><label>Mandi ka naam / منڈی</label><input id="m_mandi" class="urdu" list="mandiList" placeholder="مثلاً: اوکاڑہ غلہ منڈی"></div>
+          <div><label>Zila / ضلع</label><select id="m_district"></select></div>
+          <div><label>Kam az kam rate (Rs)</label><input id="m_min" type="number" min="0" step="any"></div>
+          <div><label>Zyada se zyada rate (Rs) – optional</label><input id="m_max" type="number" min="0" step="any"></div>
+          <div><label>Unit / اکائی</label><select id="m_unit">
+            <option value="maund">Fi Man (40 kg) / فی من</option>
+            <option value="kg">Fi Kilo / فی کلو</option>
+            <option value="bag">Fi Bori / فی بوری</option>
+            <option value="tora">Fi Tora / فی توڑا</option>
+            <option value="crate">Fi Peti (crate) / فی پیٹی</option>
+            <option value="dozen">Fi Darjan / فی درجن</option>
+            <option value="piece">Fi Adad / فی عدد</option>
+          </select></div>
+          <div id="m_weightBox"><label>Bori/Tora/Peti ka wazan (kg) – optional</label><input id="m_weight" type="number" min="0" step="any" placeholder="e.g. 100"></div>
+          <div><label>Tareekh / تاریخ</label><input id="m_date" type="date"></div>
+          <div><label>Source / ماخذ</label><input id="m_source" list="sourceList" placeholder="e.g. Market committee, arhti"></div>
+        </div>
+        <datalist id="mandiList"></datalist><datalist id="sourceList"></datalist>
+        <div class="row">
+          <button id="m_save" class="btn">Save rate</button>
+          <button id="m_cancel" class="btn sec hide">Cancel edit</button>
+          <span class="muted">Har din naya rate alag save karein – purane rates history ke liye rehte hain.</span>
+        </div>
+      </div>
+      <div class="card" id="amisCard">
+        <h2 style="margin:0 0 6px">🤖 AMIS auto rates (Punjab govt)</h2>
+        <div id="amisStatus" class="muted">Loading…</div>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-top:0">
+          <h2 style="flex:1;margin:0">Saved rates</h2>
+          <button id="m_bulk" class="btn sec sm" title="Copy all rates of the latest date to today">⚡ Aakhri din ke saare rates aaj ke liye copy</button>
+          <select id="m_filter" style="width:auto"></select>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Date</th><th>Fasal</th><th>Mandi</th><th>Zila</th><th>Rate (Rs)</th><th>Source</th><th></th></tr></thead>
+          <tbody id="m_rows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="tab-pop" class="hide">
+      <div class="card">
+        <h2 id="popFormTitle">Naya popup</h2>
+        <p class="muted">App khulte hi bara sa samne aata hai. Baghair tick band karein to din mein aik dafa, kul 3 dafa. "Dobara na dikhayein" par tick ho to phir nahi. Kisi bhi cheez ka ho sakta hai: khabar, mela, offer, Eid Mubarak.</p>
+        <div class="grid">
+          <div class="full"><label>Title (Urdu) *</label><input id="pp_titleUr" class="urdu"></div>
+          <div class="full"><label>Detail (Urdu)</label><textarea id="pp_bodyUr" class="urdu"></textarea></div>
+          <div class="full"><label>Title (English) – optional</label><input id="pp_titleEn"></div>
+          <div class="full"><label>Detail (English) – optional</label><textarea id="pp_bodyEn"></textarea></div>
+          <div><label>Kab se (khali = abhi)</label><input id="pp_start" type="date"></div>
+          <div><label>Kab tak (khali = hamesha)</label><input id="pp_end" type="date"></div>
+          <div class="full"><label>"See details" button ka link (marzi)</label><input id="pp_link" placeholder="https://..."></div>
+          <div class="full"><label>Tasveer (marzi)</label><input id="pp_img" type="file" accept="image/*">
+            <div class="row" style="align-items:center"><img id="pp_prev" alt="" style="display:none;max-width:240px;border-radius:12px"><button id="pp_imgClear" class="btn sec sm hide" type="button">Tasveer hatayen</button></div></div>
+        </div>
+        <div class="row"><button id="pp_save" class="btn">Publish</button> <button id="pp_see" class="btn sec" type="button">Pehle dekhein</button> <button id="pp_cancel" class="btn sec hide" type="button">Cancel edit</button></div>
+        <p id="pp_note" class="muted hide">Edit se sirf ghalti theek hoti hai. Jo log band kar chuke hain unhein dobara nahi dikhega. Sab ko dikhana ho to naya popup banayein.</p>
+      </div>
+      <div class="card"><h2>Aap ke popup</h2><div id="pp_rows"></div></div>
+    </section>
+
+    <!-- BELL: announcements + one-line news -->
+    <section id="tab-ann" class="hide">
+      <div class="card">
+        <h2>Naya elaan / نیا اعلان</h2>
+        <p class="muted">App ki ghanti 🔔 mein aata hai: title, aur dabane par detail.</p>
+        <div class="grid">
+          <div class="full"><label>Title (Urdu) *</label><input id="a_titleUr" class="urdu"></div>
+          <div class="full"><label>Detail (Urdu)</label><textarea id="a_bodyUr" class="urdu"></textarea></div>
+          <div class="full"><label>Title (English) – optional</label><input id="a_titleEn"></div>
+          <div class="full"><label>Detail (English) – optional</label><textarea id="a_bodyEn"></textarea></div>
+        </div>
+        <div class="row"><button id="a_save" class="btn">Publish</button></div>
+      </div>
+      <div class="card"><h2>Saare elaan</h2>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Title</th><th>Status</th><th></th></tr></thead><tbody id="a_rows"></tbody></table></div>
+      </div>
+      <div class="card"><h2 id="tickFormTitle">Aik line ki khabar / ایک لائن کی خبر</h2>
+        <p class="muted">Chhoti khabar, sirf aik line. Ghanti 🔔 mein elaan ke upar hare khane mein aati hai. (Pehle is ka naam "Chalti line" tha.)</p>
+        <div class="grid">
+          <div style="grid-column:1/-1"><label>Urdu text *</label><input id="t_ur" class="urdu" dir="rtl" maxlength="200" placeholder="مثلاً: گندم کی سرکاری قیمت کا اعلان..."></div>
+          <div style="grid-column:1/-1"><label>English text (optional)</label><input id="t_en" maxlength="200" placeholder="e.g. Govt wheat price announced..."></div>
+          <div><label>Tarteeb (chhota number pehle)</label><input id="t_order" type="number" value="1"></div>
+          <div style="align-self:end"><label><input id="t_active" type="checkbox" checked style="width:auto"> Active (app mein dikhe)</label></div>
+        </div>
+        <div class="row"><button id="t_save" class="btn">Save line</button> <button id="t_cancel" class="btn sec hide">Cancel</button></div>
+      </div>
+      <div class="card"><h2>Saari khabrein</h2>
+        <div class="tablewrap"><table><thead><tr><th>#</th><th>Text</th><th>Status</th><th></th></tr></thead><tbody id="t_rows"></tbody></table></div>
+      </div>
+    
+    </section>
+
+    <!-- GUIDES -->
+    <section id="tab-guides" class="hide">
+      <div class="card">
+        <h2 id="guideFormTitle">Nayi guide / نئی گائیڈ</h2>
+        <div class="grid">
+          <div><label>Category</label><select id="g_cat"></select></div>
+          <div><label>Fasal (optional)</label><select id="g_crop"></select></div>
+          <div><label>Source / ماخذ *</label><input id="g_source" placeholder="e.g. Punjab Agriculture Dept"></div>
+          <div><label>Verified by</label><input id="g_verified" value="Ateeq (MPhil)"></div>
+          <div class="full"><label>Title (Urdu) *</label><input id="g_titleUr" class="urdu"></div>
+          <div class="full"><label>Guide (Urdu) *</label><textarea id="g_bodyUr" class="urdu" style="min-height:220px"></textarea></div>
+          <div class="full"><label>▶️ YouTube video link (optional) – e.g. https://youtu.be/xxxx</label><input id="g_yt" placeholder="https://www.youtube.com/watch?v=..."></div>
+          <div class="full"><label>🖼️ Thumbnail (optional) – Home ki Farming Guide slide aur guide ke upar nazar aata hai. Lambi tasveer (16:9, YouTube thumbnail jaisi) behtar hai</label><input id="g_img" type="file" accept="image/*">
+            <div class="row" style="align-items:center"><img id="g_prev" alt="" style="width:192px;height:108px;border-radius:10px;object-fit:cover;border:1px solid var(--line);display:none"><span id="g_imgInfo" class="muted"></span><button id="g_imgClear" class="btn sec sm hide" type="button">Thumbnail hatayen</button></div></div>
+          <div class="full"><label>Title (English) – optional</label><input id="g_titleEn"></div>
+          <div class="full"><label>Guide (English) – optional</label><textarea id="g_bodyEn"></textarea></div>
+          <div><label><input id="g_pub" type="checkbox" checked style="width:auto"> Published (app mein dikhe)</label></div>
+        </div>
+        <div class="row"><button id="g_save" class="btn">Save guide</button>
+          <button id="g_cancel" class="btn sec hide">Cancel edit</button></div>
+      </div>
+      <div class="card"><h2>Guides</h2>
+        <div class="tablewrap"><table><thead><tr><th>Updated</th><th>Title</th><th>Category</th><th>Status</th><th></th></tr></thead><tbody id="g_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- INPUT PRICES -->
+    <section id="tab-inputs" class="hide">
+      <div class="card">
+        <h2 id="inputFormTitle">Naya khaad/dawai rate</h2>
+        <div class="grid">
+          <div><label>Naam * (e.g. DAP, Urea, یوریا)</label><input id="i_name"></div>
+          <div><label>Qisam</label><select id="i_cat">
+            <option value="fertilizer">Khaad / Fertilizer</option><option value="pesticide">Spray / Dawai</option>
+            <option value="seed">Beej / Seed</option><option value="fuel">Diesel / Tel</option><option value="other">Deegar</option></select></div>
+          <div><label>Qeemat (Rs) *</label><input id="i_price" type="number" min="0" step="any"></div>
+          <div><label>Unit</label><select id="i_unit">
+            <option value="bag">Fi Bori</option><option value="kg">Fi Kilo</option><option value="litre">Fi Litre</option>
+            <option value="packet">Fi Packet</option><option value="bottle">Fi Botal</option></select></div>
+          <div><label>Size (optional, e.g. 50 kg, 1 litre)</label><input id="i_size"></div>
+          <div><label>Zila (optional)</label><select id="i_district"></select></div>
+          <div><label>Tareekh</label><input id="i_date" type="date"></div>
+          <div><label>Source</label><input id="i_source" placeholder="e.g. dealer, market"></div>
+        </div>
+        <div class="row"><button id="i_save" class="btn">Save</button><button id="i_cancel" class="btn sec hide">Cancel edit</button></div>
+      </div>
+      <div class="card"><h2>Saved prices</h2>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Naam</th><th>Qisam</th><th>Qeemat</th><th>Zila</th><th></th></tr></thead><tbody id="i_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- SUPPLIERS -->
+    <section id="tab-shops" class="hide">
+      <div class="card">
+        <h2 id="shopFormTitle">Nayi dukan / supplier</h2>
+        <div class="grid">
+          <div><label>Naam *</label><input id="sh_name"></div>
+          <div><label>Qisam</label><select id="sh_cat">
+            <option value="seed">Beej</option><option value="fertilizer">Khaad</option><option value="pesticide">Spray / Dawai</option>
+            <option value="machinery">Machinery / Auzaar</option><option value="tractor">Tractor service</option><option value="other">Deegar</option></select></div>
+          <div><label>Zila</label><select id="sh_district"></select></div>
+          <div><label>Phone (e.g. 03001234567)</label><input id="sh_phone"></div>
+          <div><label>WhatsApp hai?</label><select id="sh_hwa"><option value="yes">Haan</option><option value="no">Nahi (sirf Call)</option></select></div>
+          <div><label>WhatsApp (khali = wohi phone)</label><input id="sh_wa"></div>
+          <div class="full"><label>Pata / Address</label><input id="sh_addr"></div>
+          <div class="full"><label>Note (optional)</label><input id="sh_note"></div>
+          <div><label>Latitude (optional)</label><input id="sh_lat" placeholder="30.81234"></div>
+          <div><label>Longitude (optional)</label><input id="sh_lng" placeholder="73.45678"></div>
+          <div><label><input id="sh_verified" type="checkbox" style="width:auto"> Verified (tasdeeq shuda)</label></div>
+          <div><label><input id="sh_active" type="checkbox" checked style="width:auto"> Active (app mein dikhe)</label></div>
+        </div>
+        <div class="row"><button id="sh_save" class="btn">Save</button><button id="sh_cancel" class="btn sec hide">Cancel edit</button></div>
+      </div>
+      <div class="card"><h2>Dukanen</h2>
+        <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Qisam</th><th>Zila</th><th>Phone</th><th>Status</th><th></th></tr></thead><tbody id="sh_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- SHOP REQUESTS (sent from the app) -->
+    <section id="tab-reqs" class="hide">
+      <div class="card"><h2>Dukan add karwane ki darkhwastein</h2>
+        <p class="muted">App se dukandaar ye form bhejte hain. <b>Approve</b> = dukan app mein aa jayegi. <b>Reject</b> = darkhwast delete.</p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Dukan / Maalik</th><th>Qisam</th><th>Zila / Pata</th><th>Phone</th><th>Location</th><th></th></tr></thead><tbody id="rq_rows"></tbody></table></div>
+      </div>
+      <div class="card"><h2>🛒 Products ki darkhwastein (dukandaar se)</h2>
+        <p class="muted"><b>Approve</b> = product us dukan ke saath app mein nazar aayegi.</p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Dukan</th><th>Product</th><th>Qeemat</th><th></th></tr></thead><tbody id="pr_rows"></tbody></table></div>
+      </div>
+      <div class="card"><h2>App mein products (sab dukanein)</h2>
+        <div class="tablewrap"><table><thead><tr><th>Dukan</th><th>Product</th><th>Qeemat</th><th></th></tr></thead><tbody id="pd_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- VERIFIED BADGE (blue tick) -->
+    <section id="tab-badge" class="hide">
+      <div class="card"><h2>Badge (neela tick) ki darkhwastein</h2>
+        <p class="muted">Pehle phone kar ke tasdeeq karein, phir <b>✅ Approve</b>. Approve = us user ke naam ke saath neela tick (matlab: hum ne tasdeeq ki hai). Tick <b>muft</b> hai aur premium se alag hai. Dukandaar ho to <b>Dukanen</b> tab mein us ki dukan par bhi "Verified" ✔ laga dein (dukan upar aa jayegi).</p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Naam</th><th>Qisam / Zila</th><th>Phone</th><th>Tasveer</th><th></th></tr></thead><tbody id="b_rows"></tbody></table></div>
+      </div>
+      <div class="card"><h2>Verified members (app mein public list)</h2>
+        <p class="muted">Ye list app mein sab ko nazar aati hai (sirf naam, qisam, zila, dukan – phone nahi). <b>Hatayen</b> = tick wapas.</p>
+        <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Qisam</th><th>Zila</th><th>Dukan</th><th>Kab se</th><th></th></tr></thead><tbody id="v_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TEAM (mandi reporters, shop owners) -->
+    <section id="tab-team" class="hide">
+      <div class="card"><h2>Team mein shamil karein</h2>
+        <p class="muted">User ne pehle app mein <b>login</b> kiya ho (Google ya email). Phir yahan us ka email/naam likh kar chunein.
+          <b>Mandi reporter</b> = sirf chune hue zilon ki mandiyon ke rate daal sakta hai. <b>Dukandaar</b> = apni dukan ki products add (aap ki approval se) aur remove kar sakta hai.</p>
+        <div class="grid">
+          <div style="grid-column:1/-1"><label>User (email ya naam likhein)</label>
+            <input id="tm_user" list="tm_users" placeholder="e.g. ali@gmail.com"><datalist id="tm_users"></datalist>
+            <div id="tm_pick" class="muted" style="margin-top:4px"></div></div>
+          <div><label>Kaam</label><select id="tm_role"><option value="reporter">📝 Mandi reporter</option><option value="shop">🏪 Dukandaar</option></select></div>
+          <div id="tm_shopBox" class="hide"><label>Kaunsi dukan (Dukanen list se)</label><select id="tm_shop"></select></div>
+          <div id="tm_distBox" style="grid-column:1/-1"><label>Zile (Ctrl dabaa kar ek se zyada chunein)</label>
+            <select id="tm_districts" multiple size="8" style="height:auto"></select></div>
+        </div>
+        <div class="row"><button id="tm_save" class="btn">Team mein add / update</button></div>
+      </div>
+      <div class="card"><h2>📝 Mandi reporter ki darkhwastein</h2>
+        <p class="muted">Phone kar ke tasdeeq karein. <b>Approve</b> = us ke zile ka reporter ban jayega (baad mein upar wale form se aur zile de sakte hain).</p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Naam</th><th>Zila / Mandi</th><th>Phone</th><th>Roz mandi?</th><th></th></tr></thead><tbody id="rr_rows"></tbody></table></div>
+      </div>
+      <div class="card"><h2>Team members</h2>
+        <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Kaam</th><th>Zile / Dukan</th><th>Status</th><th></th></tr></thead><tbody id="tm_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- BROKERS (arhti / beopari) -->
+    <section id="tab-brokers" class="hide">
+      <div class="card"><h2>Aarhti / Beopari ki darkhwastein</h2>
+        <p class="muted">Pehle phone kar ke tasdeeq karein. <b>Approve</b> = list mein aa jayega + roz apna rate daal sakega.</p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Naam / Firm</th><th>Kahan</th><th>Faslein</th><th>Phone</th><th>Location</th><th></th></tr></thead><tbody id="br_rq"></tbody></table></div>
+      </div>
+      <div class="card"><h2>App mein brokers</h2>
+        <div id="br_chips" class="chips"></div>
+        <div class="tablewrap"><table><thead><tr><th>Naam / Firm</th><th>Kahan</th><th>Location</th><th>Aaj ke rate</th><th>Phone</th><th>Status</th><th></th></tr></thead><tbody id="br_rows"></tbody></table></div>
+      </div>
+      <div id="bp_card" class="card hide" style="border:2px solid var(--g, #2e7d32)"><h2>Promotion: <span id="bp_name"></span></h2>
+        <p class="muted">Naam, mandi aur phone khud aa gaye. App mein is card par dabane se broker ka poora safha khulta hai.</p>
+        <div class="grid">
+          <div class="full"><label>Heading *</label><input id="bp_title" maxlength="60"></div>
+          <div class="full"><label>Chhota text</label><input id="bp_body" maxlength="120"></div>
+          <div class="full"><label>Tasveer (marzi hai; lambi 2:1 behtar). Khali = baghair tasveer</label><input id="bp_img" type="file" accept="image/*">
+            <img id="bp_prev" alt="" style="display:none;max-width:100%;max-height:180px;border-radius:12px;margin-top:8px"></div>
+          <div class="full" id="bp_range"></div>
+          <div><label>Kab se</label><input id="bp_start" type="date"></div>
+          <div><label>Kab tak (khali = hamesha)</label><input id="bp_end" type="date"></div>
+        </div>
+        <div class="row"><button id="bp_save" class="btn">Promotion shuru karein</button> <button id="bp_cancel" class="btn sec">Cancel</button></div>
+      </div>
+      <div class="card"><h2>⚠️ Shikayatein</h2>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Broker</th><th>Shikayat</th><th></th></tr></thead><tbody id="br_rep"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- VETS (vaccinators / animal doctors – Animal care) -->
+    <section id="tab-vets" class="hide">
+      <div class="card"><h2>🩺 Vaccinator / Doctor ki darkhwastein</h2>
+        <p class="muted">Pehle phone kar ke tasdeeq karein. <b>Approve</b> = app mein "Vaccinator / Doctor" list mein aa jayega.</p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Naam</th><th>Qisam / Zila</th><th>Kaam</th><th>Phone</th><th>Location</th><th></th></tr></thead><tbody id="vt_rq"></tbody></table></div>
+      </div>
+      <div class="card"><h2>App mein vaccinator / doctor</h2>
+        <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Qisam / Zila</th><th>Phone</th><th>Status</th><th></th></tr></thead><tbody id="vt_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK (advice + contact messages written in the app) -->
+    <section id="tab-feed" class="hide">
+      <div class="card"><h2>💬 Feedback (app se aaye paigham)</h2>
+        <p class="muted">App mein "Hamein mashwara dein" aur "Rabta aur raye" se log jo likhte hain woh yahan aata hai. Gmail par kuch nahi jata.
+          Parh kar <b>Dekh liya</b> dabayein, zaroorat na ho to <b>Delete</b>.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap" id="fb_boxes"></div>
+        <div class="grid" style="margin-top:12px">
+          <div><label>Qisam</label><select id="fb_kind"><option value="">Sab</option><option value="idea">💡 Mashwara</option><option value="problem">🛠️ Masla</option><option value="question">❓ Sawal</option><option value="praise">👍 Tareef</option></select></div>
+          <div><label>Haalat</label><select id="fb_state"><option value="">Sab</option><option value="new">Sirf naye</option><option value="seen">Dekhe hue</option></select></div>
+          <div><label>Talash (paigham, naam, phone)</label><input id="fb_q" placeholder="..."></div>
+        </div>
+        <div id="fb_status" class="muted" style="margin:10px 0"></div>
+        <div class="tablewrap"><table><thead><tr><th>Waqt</th><th>Qisam</th><th>Paigham</th><th>Kis ne</th><th>Rabta</th><th></th></tr></thead><tbody id="fb_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS (stars for brokers + shops) -->
+    <section id="tab-reviews" class="hide">
+      <div class="card"><h2>⭐ Reviews (Broker + Dukan)</h2>
+        <p class="muted">Har login user har broker/dukan ko <b>aik</b> review de sakta hai. Gali ya ghalat review <b>Delete</b> kar dein.
+          App mein stars ka hisaab Cloudflare server har 10 minute baad khud nikalta hai (delete ke baad bhi).</p>
+        <div id="rv_status" class="muted" style="margin-bottom:8px"></div>
+        <div class="grid">
+          <div><label>Qisam</label><select id="rv_type"><option value="">Sab</option><option value="broker">Broker</option><option value="shop">Dukan</option><option value="vet">Vaccinator / Doctor</option></select></div>
+          <div><label>Stars</label><select id="rv_stars"><option value="">Sab</option><option value="low">Sirf 1-2 star</option><option value="text">Sirf comment wale</option></select></div>
+        </div>
+        <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Date</th><th>Kis ka</th><th>Stars</th><th>Comment</th><th>Kis ne</th><th></th></tr></thead><tbody id="rv_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- USERS (profiles shared from the app) -->
+    <section id="tab-users" class="hide">
+      <div class="card"><h2>App users (jinhon ne profile share ki)</h2>
+        <p class="muted">App ke sab users (jin ka "team mujh se rabta kar sakti hai" ✔ hai), login ho ya na ho. Phone / WhatsApp par click kar ke rabta karein.</p>
+        <div id="u_stats" class="row" style="gap:10px;flex-wrap:wrap"></div>
+        <div class="muted" style="margin-top:6px">👆 Kisi dabbe par click karein to sirf woh log nazar aayenge. Dobara click = filter hat jayega. <b id="u_count"></b></div>
+        <div class="grid" style="margin-top:12px">
+          <div><label>Talash (naam, gaon, phone)</label><input id="u_q" placeholder="e.g. Ali / 0300"></div>
+          <div><label>Qisam</label><select id="u_role"><option value="">Sab</option><option value="farmer">Kisan</option>
+            <option value="shopkeeper">Dukandaar</option><option value="both">Kisan + Dukandaar</option><option value="other">Deegar</option><option value="broker">Aarhti</option></select></div>
+          <div><label>Zila</label><select id="u_district"></select></div>
+          <div><label>Login</label><select id="u_login"><option value="">Sab</option><option value="in">🔐 Sirf login wale</option><option value="guest">👤 Sirf bina login wale</option></select></div>
+          <div style="align-self:end"><label><input id="u_filled" type="checkbox" checked style="width:auto"> Sirf jin ki profile bhari hai</label></div>
+          <div style="align-self:end"><button id="u_csv" class="btn sec" type="button">⬇️ Excel (CSV) download</button></div>
+        </div>
+        <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Naam</th><th>Qisam</th><th>Ilaqa</th><th>Kheti / Dukan</th><th>Rabta</th><th>Update</th></tr></thead><tbody id="u_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- PREMIUM (more Crop Doctor photos) -->
+    <section id="tab-prem" class="hide">
+      <div class="card"><h2>Premium dein</h2>
+        <p class="muted">Premium = <b>Crop Doctor roz 20 tasveerein</b> (baqi login walon ko 5). Neela tick is se bilkul alag hai. User ne pehle app mein <b>login</b> kiya ho aur profile share ki ho.</p>
+        <div class="grid">
+          <div class="full"><label>User (email ya naam likhein)</label><input id="pm_user" list="pm_users" placeholder="e.g. ali@gmail.com"><datalist id="pm_users"></datalist></div>
+          <div><label>Kitni muddat</label><select id="pm_len"><option value="1">1 mahina</option><option value="3">3 mahine</option><option value="6">6 mahine</option><option value="12">1 saal</option><option value="0">Hamesha</option></select></div>
+          <div><label>Note (sirf aap ke liye, e.g. raqam)</label><input id="pm_note" maxlength="80"></div>
+        </div>
+        <div class="row"><button id="pm_save" class="btn">⭐ Premium dein</button></div>
+      </div>
+      <div class="card"><h2>Premium ki darkhwastein</h2>
+        <p class="muted">App ke Premium safhe se aayi hui. "Chunein" dabane se naam oopar ke khane mein aa jata hai.</p>
+        <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Rabta</th><th>Kab</th><th></th></tr></thead><tbody id="pm_reqs"></tbody></table></div>
+      </div>
+      <div class="card"><h2>Premium members</h2>
+        <p class="muted">Tareekh guzarte hi premium khud khatam ho jata hai. App mein asar 10 minute ke andar (ya app dobara kholne par).</p>
+        <div class="tablewrap"><table><thead><tr><th>Naam</th><th>Kab se</th><th>Kab tak</th><th>Note</th><th></th></tr></thead><tbody id="pm_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT DELETE -->
+    <section id="tab-del" class="hide">
+      <div class="card"><h2>Jo log account delete karna chahte hain</h2>
+        <p class="muted">App mein request aati hai to <b>15 din</b> tak kuch nahi mitta. Is dauran un se rabta kar ke masla poochein. Wo khud app mein "Account rakhna hai" daba dein to yahan se naam hat jata hai.
+        <br>15 din poore hon to <b>1) "Data mita dein"</b> dabayein, phir <b>2) "Login mitayen"</b> (Firebase khulega: email talash karein → 3 nuqte → Delete account), phir <b>3) "Ho gaya"</b>. Google ke usool ke mutabiq ye waqt par karna zaroori hai.</p>
+        <div class="tablewrap"><table><thead><tr><th>Kaun</th><th>Wajah</th><th>Rabta</th><th>Kab mitega</th><th></th></tr></thead><tbody id="dl_rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- APP SETTINGS (config/app) -->
+    <section id="tab-cfg" class="hide">
+      <div class="card"><h2>App settings</h2>
+        <p class="muted">Yahan badalne se app khud update ho jati hai (naya APK nahi chahiye).</p>
+        <div class="grid">
+          <div class="full"><label>▶️ Hamara YouTube channel link (More mein button aayega)</label><input id="c_yt" placeholder="https://www.youtube.com/@yourchannel"></div>
+          <div class="full"><label>📲 App ka link (WhatsApp share mein jata hai). Play Store par aane ke baad yahan link daalein; khali = koi link nahi jayega</label><input id="c_link" placeholder="https://play.google.com/store/apps/details?id=com.hazu.kisanguide"></div>
+          <div class="full"><label>🩺 Crop Doctor AI server (Cloudflare Worker address)</label><input id="c_ai" placeholder="https://kisan-guide-ai.xxxx.workers.dev"></div>
+          <div class="full"><label>🩺 Google raasta (Apps Script link, /exec par khatam). App pehle isi se photo bhejti hai; khali = sirf upar wala link</label><input id="c_aig" placeholder="https://script.google.com/macros/s/.../exec"></div>
+        </div>
+        <div class="row"><button id="c_save" class="btn">Save</button> <button id="c_test" class="btn sec" type="button">AI server check karein</button></div>
+        <div id="c_msg" class="muted" style="margin-top:8px"></div>
+      </div>
+      <div class="card"><h2>⬇️ Nayi update ki ittila</h2>
+        <p class="muted">Play Store par nayi update <b>live hone ke baad</b> us ka version yahan likhein. App <b>3 din baad</b> Home par chhoti patti dikhayegi (✕ dabane par 7 din chup, kul 2 dafa), phir sirf Profile mein.</p>
+        <div class="grid"><div><label>Naya version (jaise 0.33.0). Khali = koi ittila nahi</label><input id="u_ver" placeholder="0.33.0"></div>
+          <label class="full pop"><input type="checkbox" id="u_must"><span><b>Zaroori update</b><br>Is se purani app bilkul band ho jayegi jab tak user update na kare. Sirf bari kharabi par lagayein.</span></label></div>
+        <div class="row"><button id="u_save" class="btn">Save</button> <span id="u_info" class="muted"></span></div>
+      </div>
+      <div class="card"><h2>🖼️ App ka logo</h2>
+        <p class="muted">Ye logo app ke <b>andar</b> badalta hai: khulne wali screen, pehli dafa wali screen aur "App ke baare mein". Phone ki screen wala chhota icon yahan se nahi badal sakta (Android ki pabandi), us ke liye naya APK chahiye.</p>
+        <div class="grid"><div class="full"><label>Chokor (square) tasveer chunein</label><input id="lg_file" type="file" accept="image/*"></div></div>
+        <div class="row"><img id="lg_prev" alt="" style="width:110px;height:110px;border-radius:24px;border:1px solid var(--line);object-fit:cover;display:none"><span id="lg_info" class="muted"></span></div>
+        <div class="row"><button id="lg_save" class="btn">Ye logo lagayen</button> <button id="lg_reset" class="btn sec">App ka apna logo wapis</button></div>
+      </div>
+    </section>
+
+    <!-- SEASON CROPS -->
+    <section id="tab-season" class="hide">
+      <div class="card"><h2>Is waqt ki 2 faslein</h2>
+        <p class="muted">Home ki rate slide mein ye 2 faslein <b>sab se pehle</b> aati hain, phir baqi faslein. Dono khali = app mahine ke hisab se khud chunegi.</p>
+        <div class="grid"><div><label>Pehli fasal</label><select id="hs_1"></select></div><div><label>Doosri fasal</label><select id="hs_2"></select></div></div>
+        <div class="row"><button id="hs_save" class="btn">Faslein save karein</button></div>
+      </div>
+    </section>
+
+    <!-- YOUTUBE (config/app.homeVideos) -->
+    <section id="tab-yt" class="hide">
+      <div class="card"><h2 id="yv_title">▶️ Nayi video lagayen</h2>
+        <div class="grid">
+          <div class="full"><label>YouTube video ka link *</label><input id="yv_link" placeholder="https://www.youtube.com/watch?v=..."></div>
+          <div class="full"><label>Naam (Urdu)</label><input id="yv_ur" class="urdu" maxlength="80"></div>
+          <div class="full"><label>Naam (English)</label><input id="yv_en" maxlength="80"></div>
+        </div>
+        <div class="row"><button id="yv_save" class="btn">Video add karein</button> <button id="yv_cancel" class="btn sec hide">Cancel edit</button></div>
+      </div>
+      <div class="card"><h2>Meri videos (<span id="yv_n">0</span>)</h2>
+        <p class="muted"><b>Farming Guide slide mein:</b> Home par neeche ki slide (2 video, phir 1 likhi hui guide; sab se nayi 8 videos). <b>Promotion ki jagah:</b> Home par rates ke neeche bari tasveer, "New video on YouTube" likha aata hai (sab se nayi 3). Dono band hon to video sirf Farming Guide ki poori list mein nazar aati hai.</p>
+        <div id="yv_rows"></div>
+      </div>
+    </section>
+
+    <!-- CROP DOCTOR TEST (worker /doctor-test) -->
+    <section id="tab-doc" class="hide">
+      <div class="card"><h2>🩺 Crop Doctor test</h2>
+        <p class="muted">Aisi photo daalein jis ki bimari aap ko <b>pehle se maloom</b> ho, phir dekhein kaunsa AI sahi batata hai. Ye sirf aap ke liye hai, kisan ko nazar nahi aata.</p>
+        <div class="grid">
+          <div><label>Fasal</label><select id="dt_crop"></select></div>
+          <div id="dt_otherBox" class="hide"><label>Fasal / paude ka naam</label><input id="dt_other" maxlength="50" placeholder="e.g. mirch, aam, kinnow, khira"></div>
+          <div><label>Jawab ki zaban</label><select id="dt_lang"><option value="ur">Urdu</option><option value="en">English</option></select></div>
+          <div class="full"><label>Asal bimari (aap ko maloom hai)</label><input id="dt_real" placeholder="e.g. aalu ka pichhla jhulsao"></div>
+          <div class="full"><label>Photo *</label><input id="dt_img" type="file" accept="image/*"></div>
+        </div>
+        <img id="dt_prev" alt="" style="display:none;max-width:260px;max-height:260px;border-radius:12px;margin-top:10px">
+        <div class="row"><button id="dt_go" class="btn">Teeno se poochein</button> <span id="dt_info" class="muted"></span></div>
+      </div>
+      <div class="card"><h2>Jawab</h2><div id="dt_out" class="muted">Abhi koi test nahi hua.</div></div>
+      <div class="card"><h2>Hisaab</h2>
+        <p class="muted">Har jawab ke neeche "Sahi" ya "Ghalat" dabayein. Aakhir mein isi hisaab se faisla hoga. (Isi browser mein mehfooz rehta hai.)</p>
+        <div id="dt_score"></div></div>
+    </section>
+
+    <!-- PROMOTIONS -->
+    <section id="tab-promo" class="hide">
+      <div class="card">
+        <h2 id="promoFormTitle">Nayi promotion (Home slider)</h2>
+        <p class="muted">App ke Home par rates ke neeche ye slides chalti hain, "اشتہار" likha hota hai. Tasveer khud chhoti ho kar save hoti hai (free).</p>
+        <div class="grid">
+          <div class="full"><label>Kis ki promotion hai? (dukan ya broker ka naam likhein, list se chunein)</label>
+            <input id="p_owner" list="p_owners" autocomplete="off" placeholder="Misal: Qayyum Trader"><datalist id="p_owners"></datalist>
+            <div id="p_ownerInfo" class="muted" style="margin-top:4px"></div></div>
+          <div class="full"><label>Heading * (e.g. Al-Madina Khaad Store – DAP sasti)</label><input id="p_title" maxlength="60"></div>
+          <div class="full"><label>Chhota text (offer, pata)</label><input id="p_body" maxlength="200"></div>
+          <div><label>Phone</label><input id="p_phone"></div>
+          <div><label>WhatsApp (khali = wohi phone)</label><input id="p_wa"></div>
+          <div><label>Shuru (date)</label><input id="p_start" type="date"></div>
+          <div><label>Khatam (date, khali = hamesha)</label><input id="p_end" type="date"></div>
+          <div><label>Tarteeb (1 = pehle)</label><input id="p_order" type="number" value="1"></div>
+          <div><label><input id="p_active" type="checkbox" checked style="width:auto"> Active (chal rahi ho)</label></div>
+          <div class="full" id="p_range"></div>
+          <div class="full"><label>Tasveer (wide/lambi tasveer behtar, 2:1)</label><input id="p_img" type="file" accept="image/*"></div>
+          <div class="full"><img id="p_preview" style="display:none;max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)">
+            <div id="p_imgInfo" class="muted"></div>
+            <button id="p_imgClear" class="btn sec sm hide" type="button">Tasveer hatayein</button></div>
+        </div>
+        <div class="row"><button id="p_save" class="btn">Save</button><button id="p_cancel" class="btn sec hide">Cancel edit</button></div>
+      </div>
+      <div class="card"><h2>Promotions</h2>
+        <div class="tablewrap"><table><thead><tr><th>Tasveer</th><th>Heading</th><th>Kahan tak</th><th>Dates</th><th>Status</th><th></th></tr></thead><tbody id="p_rows"></tbody></table></div>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, getDoc, addDoc, setDoc, doc, deleteDoc, deleteField, updateDoc, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAmPaxUPwP5Vr_bOLWA3ku9E-FidEtFlhk",
+  authDomain: "kisan-guide-pk.firebaseapp.com",
+  projectId: "kisan-guide-pk",
+  storageBucket: "kisan-guide-pk.firebasestorage.app",
+  messagingSenderId: "722628094873",
+  appId: "1:722628094873:web:805c08855192d965d14108"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Same ids as the Android app.
+const CROPS = [["wheat","گندم","Wheat"],["rice","چاول (دھان)","Rice"],["maize","مکئی","Maize"],["cotton","کپاس","Cotton"],
+  ["sugarcane","گنا","Sugarcane"],["potato","آلو","Potato"],["mustard","سرسوں","Mustard"],["tomato","ٹماٹر","Tomato"],["onion","پیاز","Onion"],["other","دیگر","Other"]];
+// All districts of Pakistan (same ids as the app, generated by tools/gen_districts.py).
+const DISTRICTS = [["attock", "اٹک", "Attock"], ["bahawalnagar", "بہاولنگر", "Bahawalnagar"], ["bahawalpur", "بہاولپور", "Bahawalpur"], ["bhakkar", "بھکر", "Bhakkar"], ["chakwal", "چکوال", "Chakwal"], ["chiniot", "چنیوٹ", "Chiniot"], ["dera_ghazi_khan", "ڈیرہ غازی خان", "Dera Ghazi Khan"], ["faisalabad", "فیصل آباد", "Faisalabad"], ["gujranwala", "گوجرانوالہ", "Gujranwala"], ["gujrat", "گجرات", "Gujrat"], ["hafizabad", "حافظ آباد", "Hafizabad"], ["jampur", "جام پور", "Jampur"], ["jhang", "جھنگ", "Jhang"], ["jhelum", "جہلم", "Jhelum"], ["kasur", "قصور", "Kasur"], ["khanewal", "خانیوال", "Khanewal"], ["khushab", "خوشاب", "Khushab"], ["kot_addu", "کوٹ ادو", "Kot Addu"], ["lahore", "لاہور", "Lahore"], ["layyah", "لیہ", "Layyah"], ["lodhran", "لودھراں", "Lodhran"], ["mandi_bahauddin", "منڈی بہاؤالدین", "Mandi Bahauddin"], ["mianwali", "میانوالی", "Mianwali"], ["multan", "ملتان", "Multan"], ["murree", "مری", "Murree"], ["muzaffargarh", "مظفر گڑھ", "Muzaffargarh"], ["nankana_sahib", "ننکانہ صاحب", "Nankana Sahib"], ["narowal", "نارووال", "Narowal"], ["okara", "اوکاڑہ", "Okara"], ["pakpattan", "پاکپتن", "Pakpattan"], ["rahim_yar_khan", "رحیم یار خان", "Rahim Yar Khan"], ["rajanpur", "راجن پور", "Rajanpur"], ["rawalpindi", "راولپنڈی", "Rawalpindi"], ["sahiwal", "ساہیوال", "Sahiwal"], ["sargodha", "سرگودھا", "Sargodha"], ["sheikhupura", "شیخوپورہ", "Sheikhupura"], ["sialkot", "سیالکوٹ", "Sialkot"], ["talagang", "تلہ گنگ", "Talagang"], ["toba_tek_singh", "ٹوبہ ٹیک سنگھ", "Toba Tek Singh"], ["taunsa", "تونسہ", "Taunsa"], ["vehari", "وہاڑی", "Vehari"], ["wazirabad", "وزیرآباد", "Wazirabad"], ["badin", "بدین", "Badin"], ["dadu", "دادو", "Dadu"], ["ghotki", "گھوٹکی", "Ghotki"], ["hyderabad", "حیدرآباد", "Hyderabad"], ["jacobabad", "جیکب آباد", "Jacobabad"], ["jamshoro", "جامشورو", "Jamshoro"], ["karachi_central", "کراچی وسطی", "Karachi Central"], ["karachi_east", "کراچی شرقی", "Karachi East"], ["karachi_south", "کراچی جنوبی", "Karachi South"], ["karachi_west", "کراچی غربی", "Karachi West"], ["kashmore", "کشمور", "Kashmore"], ["keamari", "کیماڑی", "Keamari"], ["khairpur", "خیرپور", "Khairpur"], ["korangi", "کورنگی", "Korangi"], ["larkana", "لاڑکانہ", "Larkana"], ["malir", "ملیر", "Malir"], ["matiari", "مٹیاری", "Matiari"], ["mirpur_khas", "میرپور خاص", "Mirpur Khas"], ["naushahro_feroze", "نوشہرو فیروز", "Naushahro Feroze"], ["qambar_shahdadkot", "قمبر شہدادکوٹ", "Qambar Shahdadkot"], ["sanghar", "سانگھڑ", "Sanghar"], ["shaheed_benazirabad", "شہید بینظیر آباد", "Shaheed Benazirabad"], ["shikarpur", "شکارپور", "Shikarpur"], ["sujawal", "سجاول", "Sujawal"], ["sukkur", "سکھر", "Sukkur"], ["tando_allahyar", "ٹنڈو الہ یار", "Tando Allahyar"], ["tando_muhammad_khan", "ٹنڈو محمد خان", "Tando Muhammad Khan"], ["tharparkar", "تھرپارکر", "Tharparkar"], ["thatta", "ٹھٹھہ", "Thatta"], ["umerkot", "عمرکوٹ", "Umerkot"], ["abbottabad", "ایبٹ آباد", "Abbottabad"], ["allai", "الائی", "Allai"], ["bajaur", "باجوڑ", "Bajaur"], ["bannu", "بنوں", "Bannu"], ["batagram", "بٹگرام", "Batagram"], ["buner", "بونیر", "Buner"], ["central_dir", "دیر وسطی", "Central Dir"], ["charsadda", "چارسدہ", "Charsadda"], ["dera_ismail_khan", "ڈیرہ اسماعیل خان", "Dera Ismail Khan"], ["hangu", "ہنگو", "Hangu"], ["haripur", "ہری پور", "Haripur"], ["karak", "کرک", "Karak"], ["khyber", "خیبر", "Khyber"], ["kohat", "کوہاٹ", "Kohat"], ["kolai_palas", "کولئی پالس", "Kolai-Palas"], ["kurram", "کرم", "Kurram"], ["lakki_marwat", "لکی مروت", "Lakki Marwat"], ["lower_chitral", "چترال زیریں", "Lower Chitral"], ["lower_dir", "دیر زیریں", "Lower Dir"], ["lower_kohistan", "کوہستان زیریں", "Lower Kohistan"], ["lower_south_waziristan", "جنوبی وزیرستان زیریں", "Lower South Waziristan"], ["malakand", "مالاکنڈ", "Malakand"], ["mansehra", "مانسہرہ", "Mansehra"], ["mardan", "مردان", "Mardan"], ["mohmand", "مہمند", "Mohmand"], ["north_waziristan", "شمالی وزیرستان", "North Waziristan"], ["nowshera", "نوشہرہ", "Nowshera"], ["orakzai", "اورکزئی", "Orakzai"], ["peshawar", "پشاور", "Peshawar"], ["shangla", "شانگلہ", "Shangla"], ["swabi", "صوابی", "Swabi"], ["swat", "سوات", "Swat"], ["tank", "ٹانک", "Tank"], ["torghar", "تورغر", "Torghar"], ["upper_chitral", "چترال بالا", "Upper Chitral"], ["upper_dir", "دیر بالا", "Upper Dir"], ["upper_kohistan", "کوہستان بالا", "Upper Kohistan"], ["upper_south_waziristan", "جنوبی وزیرستان بالا", "Upper South Waziristan"], ["upper_swat", "سوات بالا", "Upper Swat"], ["awaran", "آواران", "Awaran"], ["barkhan", "بارکھان", "Barkhan"], ["chagai", "چاغی", "Chagai"], ["chaman", "چمن", "Chaman"], ["dera_bugti", "ڈیرہ بگٹی", "Dera Bugti"], ["duki", "دکی", "Duki"], ["gwadar", "گوادر", "Gwadar"], ["harnai", "ہرنائی", "Harnai"], ["hub", "حب", "Hub"], ["jafarabad", "جعفرآباد", "Jafarabad"], ["jhal_magsi", "جھل مگسی", "Jhal Magsi"], ["kachhi", "کچھی", "Kachhi"], ["kalat", "قلات", "Kalat"], ["karezat", "کاریزات", "Karezat"], ["kech", "کیچ", "Kech"], ["kharan", "خاران", "Kharan"], ["khuzdar", "خضدار", "Khuzdar"], ["kohlu", "کوہلو", "Kohlu"], ["lasbela", "لسبیلہ", "Lasbela"], ["loralai", "لورالائی", "Loralai"], ["mastung", "مستونگ", "Mastung"], ["musakhel", "موسیٰ خیل", "Musakhel"], ["nasirabad", "نصیرآباد", "Nasirabad"], ["nushki", "نوشکی", "Nushki"], ["panjgur", "پنجگور", "Panjgur"], ["pishin", "پشین", "Pishin"], ["qila_abdullah", "قلعہ عبداللہ", "Qilla Abdullah"], ["qila_saifullah", "قلعہ سیف اللہ", "Qila Saifullah"], ["quetta", "کوئٹہ", "Quetta"], ["sherani", "شیرانی", "Sherani"], ["sibi", "سبی", "Sibi"], ["sohbatpur", "صحبت پور", "Sohbatpur"], ["surab", "سوراب", "Surab"], ["usta_muhammad", "اوستہ محمد", "Usta Muhammad"], ["washuk", "واشک", "Washuk"], ["zhob", "ژوب", "Zhob"], ["ziarat", "زیارت", "Ziarat"], ["islamabad", "اسلام آباد", "Islamabad"], ["bagh", "باغ", "Bagh"], ["bhimber", "بھمبر", "Bhimber"], ["hattian_bala", "ہٹیاں بالا", "Hattian Bala"], ["haveli", "حویلی", "Haveli"], ["kotli", "کوٹلی", "Kotli"], ["mirpur", "میرپور", "Mirpur"], ["muzaffarabad", "مظفرآباد", "Muzaffarabad"], ["neelum", "نیلم", "Neelum"], ["poonch", "پونچھ", "Poonch"], ["sudhnoti", "سدھنوتی", "Sudhnoti"], ["astore", "استور", "Astore"], ["diamer", "دیامر", "Diamer"], ["ghanche", "گانچھے", "Ghanche"], ["ghizer", "غذر", "Ghizer"], ["gilgit", "گلگت", "Gilgit"], ["hunza", "ہنزہ", "Hunza"], ["kharmang", "کھرمنگ", "Kharmang"], ["nagar", "نگر", "Nagar"], ["shigar", "شگر", "Shigar"], ["skardu", "سکردو", "Skardu"]];
+const CATS = [["cultivation","Crop cultivation / فصل کی کاشت"],["soil","Soil preparation / زمین کی تیاری"],["seed","Seed selection / بیج"],["irrigation","Irrigation / آبپاشی"],
+  ["fertilizer","Fertilizers / کھاد"],["pest","Pest management / کیڑے"],["disease","Disease prevention / بیماریاں"],["harvesting","Harvesting / کٹائی"],["storage","Storage / ذخیرہ"]];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const UNIT_NAMES = { maund: "man", kg: "kg", bag: "bori", tora: "tora", crate: "peti", dozen: "darjan", piece: "adad" };
+const isContainer = (u) => u === "bag" || u === "tora" || u === "crate";
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+const name = (list, id) => (list.find(x => x[0] === id) || [id, id, id]);
+const fill = (sel, items, blank) => { $(sel).innerHTML = (blank ? `<option value="">${blank}</option>` : "") + items.map(i => `<option value="${i[0]}">${esc(i[1])}${i[2] ? " – " + esc(i[2]) : ""}</option>`).join(""); };
+
+fill("m_crop", CROPS); fill("m_district", DISTRICTS, "—"); fill("m_filter", CROPS, "All crops");
+fill("g_cat", CATS); fill("g_crop", CROPS, "— none —");
+$("m_date").value = today();
+
+// The button pressed last: it shows "Save ho gaya ✓" itself.
+let lastBtn = null;
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("button.btn"); if (b) lastBtn = { b, at: Date.now() }; }, true);
+function flash(text, ok = true) {
+  const m = $("msg"); m.textContent = text; m.className = "show" + (ok ? "" : " err");
+  clearTimeout(flash.t); flash.t = setTimeout(() => m.className = ok ? "" : "err", ok ? 4000 : 8000);
+  if (ok) homeSoon();
+  const l = lastBtn; lastBtn = null;
+  if (!ok || !l || Date.now() - l.at > 30000 || !/save$/i.test(l.b.id) || l.b.dataset.old) return;
+  l.b.dataset.old = "1"; let old = "";
+  setTimeout(() => { old = l.b.textContent; l.b.classList.add("saved"); l.b.textContent = "Save ho gaya ✓"; }, 0); // after the form was cleared
+  setTimeout(() => { l.b.classList.remove("saved"); if (l.b.textContent === "Save ho gaya ✓") l.b.textContent = old; delete l.b.dataset.old; }, 2500);
+}
+
+// ---------- auth ----------
+$("loginBtn").onclick = async () => {
+  const lm = $("loginMsg"); lm.className = "msg";
+  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value); }
+  catch (e) { lm.textContent = "Login fail: email ya password ghalat hai."; lm.className = "msg err"; }
+};
+$("pass").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+$("logout").onclick = () => signOut(auth);
+onAuthStateChanged(auth, (u) => {
+  $("login").classList.toggle("hide", !!u); $("app").classList.toggle("hide", !u);
+  $("logout").classList.toggle("hide", !u); $("who").classList.toggle("hide", !u);
+  $("who").textContent = u ? u.email : "";
+  if (u) Promise.allSettled([loadRates(), loadAnn(), loadGuides(), loadInputs(), loadShops(), loadReqs(), loadProducts(), loadPromos().catch(() => {}).then(loadBrokers),
+    loadTicker(), loadBadges(), loadUsers(), loadTeam(), loadRepReqs(), loadVets(), loadReviews(), loadFeed(), loadDel(), loadCfg(), loadPrem(), loadLogo()]).then(renderHome);
+});
+
+// ---------- tabs ----------
+function openTab(t) {
+  document.querySelectorAll(".tabs button").forEach(x => {
+    x.classList.toggle("on", x.dataset.tab === t); $("tab-" + x.dataset.tab).classList.toggle("hide", x.dataset.tab !== t);
+    if (x.dataset.tab === t) $("pageTitle").textContent = x.querySelector("span").textContent;
+  });
+  $("menu").classList.remove("open"); window.scrollTo(0, 0);
+  if (t === "home") renderHome();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => openTab(b.dataset.tab));
+$("menuBtn").onclick = () => $("menu").classList.toggle("open");
+document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-go]"); if (g) openTab(g.dataset.go); });
+
+// ---------- aaj ka kaam ----------
+let appCfg = {};
+function homeSoon() { clearTimeout(homeSoon.t); homeSoon.t = setTimeout(renderHome, 1200); }
+function renderHome() {
+  const d = today(), fresh = feeds.filter(f => f.status !== "seen" && !isPremReq(f)).length, noLoc = brokers.filter(b => b.active !== false && locMissing(b)).length;
+  const todo = [[brokerReqs.length, "naye broker, manzoori baqi", "brokers"], [reports.length, "broker ki shikayat", "brokers"], [reqs.length, "nayi dukan ki darkhwast", "reqs"], [prodReqs.length, "dukan ke naye products", "reqs"],
+    [vetReqs.length, "naye vet / vaccinator", "vets"], [badgeReqs.length, "neele tick ki darkhwast", "badge"], [repReqs.length, "naye mandi reporter", "team"], [fresh, "naye feedback", "feed"], [premReqs().length, "premium ki darkhwast", "prem"], [dels.filter(delDue).length, "account mitane ka waqt ho gaya", "del"], [dels.filter(x => !delDue(x)).length, "account delete karna chahte hain, rabta karein", "del"]].filter(x => x[0] > 0);
+  $("hm_todo").innerHTML = todo.map(([n, t, g]) => `<button type="button" class="todo" data-go="${g}"><b>${n}</b><span>${t}</span></button>`).join("")
+    || `<div class="card full" style="margin:0"><b>Sab kaam ho chuka hai ✓</b><br><span class="muted">Koi nayi darkhwast ya paigham baqi nahi.</span></div>`;
+  const live = promos.filter(p => p.active !== false && (!p.startDate || p.startDate <= d) && (!p.endDate || p.endDate >= d));
+  const cn = (id) => name(CROPS, id)[2], sc = String(appCfg.seasonCrops || "").split(",").filter(Boolean);
+  const last = rates.length ? rates[0].date : "";
+  const rows = [
+    ["Promotions: " + (live.length ? live.map(p => p.title).join(", ") : "koi nahi"), live.length ? (live[0].endDate ? live[0].endDate + " tak" : "hamesha") : "", "promo"],
+    ["Popup: " + (popups.filter(p => popState(p)[0] === "Chal raha hai").map(p => p.titleEn || p.titleUr).join(", ") || "koi nahi"), "", "pop"],
+    [`YouTube: ${videos.length} videos`, `${videos.filter(v => v.g !== 0).length} guide slide mein, ${videos.filter(v => v.p === 1).length} promotion ki jagah`, "yt"],
+    ["Season ki faslein: " + (sc.length ? sc.map(cn).join(", ") : "app khud chunti hai"), "", "season"],
+    [`Guides: ${guides.filter(g => g.published !== false).length} app mein`, "", "guides"],
+    [`Brokers: ${brokers.filter(b => b.active !== false).length}`, noLoc ? noLoc + " ki location baqi" : "", "brokers"],
+    ["Aap ke daale hue rates", last ? "aakhri: " + last : "koi nahi", "mandi"],
+  ];
+  $("hm_now").innerHTML = rows.map(([t, n, g]) => `<div class="now"><b>${esc(t)}</b><span class="muted">${esc(n)}</span><button type="button" class="btn sec sm" data-go="${g}">Badlein</button></div>`).join("");
+}
+
+// ---------- mandi rates ----------
+let rates = [], editRate = null;
+async function loadRates() {
+  const snap = await getDocs(query(collection(db, "mandi_rates"), orderBy("date", "desc"), limit(500)));
+  rates = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  $("mandiList").innerHTML = [...new Set(rates.map(r => r.mandi))].map(m => `<option value="${esc(m)}">`).join("");
+  $("sourceList").innerHTML = [...new Set(rates.map(r => r.source).filter(Boolean))].map(m => `<option value="${esc(m)}">`).join("");
+  renderRates(); renderStats(); loadAmis();
+}
+async function loadAmis() {
+  try {
+    const d = await getDoc(doc(db, "amis", "latest"));
+    if (!d.exists()) { $("amisStatus").textContent = "Abhi koi AMIS rate nahi aaya (server setup / cron check karein)."; return; }
+    const data = d.data(); let list = [];
+    try { list = JSON.parse(data.json).rates || []; } catch (e) {}
+    const newest = list.reduce((a, r) => r.dt > a ? r.dt : a, "");
+    const todayList = list.filter(r => r.dt === newest);
+    const mandis = new Set(todayList.map(r => r.e)).size;
+    const when = data.updatedAt ? new Date(data.updatedAt).toLocaleString("en-PK", { timeZone: "Asia/Karachi" }) : "—";
+    $("amisStatus").innerHTML = `Aakhri update: <b>${esc(when)}</b> • Tareekh: <b>${esc(newest || "—")}</b> • ${todayList.length} rates, ${mandis} mandiyan • Kul (7 din): ${list.length}<br>
+      <span class="muted">Ye rates app mein khud aa jate hain (man / 40 kg). Aap ka apna rate usi din AMIS se pehle dikhta hai.</span>`;
+  } catch (e) { $("amisStatus").textContent = "AMIS status nahi mila: " + e.message; }
+}
+function renderStats() {
+  const last = rates.length ? rates[0].date : "—";
+  const lastCount = rates.filter(r => r.date === last).length;
+  $("stats").innerHTML = [
+    [rates.length, "Kul mandi rates"],
+    [last, "Aakhri tareekh (" + lastCount + " rates)"],
+    [anns.filter(a => a.active !== false).length, "Active elaan"],
+    [guides.filter(g => g.published !== false).length, "Published guides"],
+  ].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+function renderRates() {
+  const f = $("m_filter").value;
+  $("m_rows").innerHTML = rates.filter(r => !f || r.cropId === f).map(r => `
+    <tr><td>${esc(r.date)}</td><td>${esc(name(CROPS, r.cropId)[1])}</td><td class="urdu" style="text-align:right">${esc(r.mandi)}</td>
+    <td>${esc(name(DISTRICTS, r.districtId)[2] || "")}</td>
+    <td><b>${esc(r.minRate)}${r.maxRate ? " – " + esc(r.maxRate) : ""}</b> / ${esc(UNIT_NAMES[r.unit] || "man")}${r.weightKg ? " (" + esc(r.weightKg) + " kg)" : ""}</td><td>${esc(r.source)}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-copy="${r.id}" title="Same rate, today's date">Aaj ke liye copy</button>
+      <button class="btn sec sm" data-edit="${r.id}">Edit</button> <button class="btn red sm" data-del="${r.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="7" class="muted">Abhi koi rate nahi.</td></tr>`;
+}
+$("m_filter").onchange = renderRates;
+$("m_bulk").onclick = async () => {
+  if (!rates.length) return flash("Abhi koi rate nahi.", false);
+  const last = rates[0].date, t = today();
+  if (last === t) return flash("Aaj ke rates pehle se maujood hain - unhein Edit kar lein.", false);
+  const src = rates.filter(r => r.date === last);
+  if (!confirm(`${last} ke ${src.length} rates aaj (${t}) ke liye copy karne hain?\nPhir jo rate badla ho usay Edit kar lein.`)) return;
+  try {
+    for (const r of src) {
+      const { id, ...rest } = r;
+      await addDoc(collection(db, "mandi_rates"), { ...rest, date: t, updatedAt: new Date().toISOString() });
+    }
+    flash(src.length + " rates aaj ke liye copy ho gaye ✅"); loadRates();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+function fillRate(r, asNew) {
+  $("m_crop").value = r.cropId; $("m_mandi").value = r.mandi; $("m_district").value = r.districtId || "";
+  $("m_min").value = r.minRate; $("m_max").value = r.maxRate ?? ""; $("m_unit").value = r.unit || "maund";
+  $("m_weight").value = r.weightKg ?? ""; toggleWeight();
+  $("m_date").value = asNew ? today() : r.date; $("m_source").value = r.source || "";
+  editRate = asNew ? null : r.id;
+  $("mandiFormTitle").textContent = asNew ? "Naya rate (copy) / نیا ریٹ" : "Edit rate";
+  $("m_cancel").classList.toggle("hide", asNew);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("m_rows").onclick = async (e) => {
+  const t = e.target, id = t.dataset.edit || t.dataset.del || t.dataset.copy; if (!id) return;
+  const r = rates.find(x => x.id === id);
+  if (t.dataset.edit) fillRate(r, false);
+  if (t.dataset.copy) fillRate(r, true);
+  if (t.dataset.del && confirm("Ye rate delete karna hai?")) {
+    try { await deleteDoc(doc(db, "mandi_rates", id)); flash("Rate delete ho gaya"); loadRates(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+function toggleWeight() { $("m_weightBox").style.display = isContainer($("m_unit").value) ? "" : "none"; if (!isContainer($("m_unit").value)) $("m_weight").value = ""; }
+$("m_unit").onchange = toggleWeight; toggleWeight();
+function resetRate() { editRate = null; $("m_min").value = ""; $("m_max").value = ""; $("m_date").value = today();
+  $("mandiFormTitle").textContent = "Naya rate / نیا ریٹ"; $("m_cancel").classList.add("hide"); }
+$("m_cancel").onclick = resetRate;
+$("m_save").onclick = async () => {
+  const min = parseFloat($("m_min").value), maxRaw = $("m_max").value.trim(), max = maxRaw ? parseFloat(maxRaw) : null;
+  const mandi = $("m_mandi").value.trim(), date = $("m_date").value;
+  if (!mandi || !date || !(min > 0)) return flash("Mandi, tareekh aur rate lazmi hain.", false);
+  if (max !== null && max < min) return flash("Zyada rate kam rate se chhota nahi ho sakta.", false);
+  const data = { cropId: $("m_crop").value, mandi, districtId: $("m_district").value || null, minRate: min, maxRate: max,
+    unit: $("m_unit").value, weightKg: isContainer($("m_unit").value) && parseFloat($("m_weight").value) > 0 ? parseFloat($("m_weight").value) : null,
+    date, source: $("m_source").value.trim(), updatedAt: new Date().toISOString() };
+  try {
+    if (editRate) await setDoc(doc(db, "mandi_rates", editRate), data); else await addDoc(collection(db, "mandi_rates"), data);
+    flash("Rate save ho gaya ✅"); resetRate(); loadRates();
+  } catch (err) { flash("Save nahi hua: " + err.message, false); }
+};
+
+// ---------- announcements (bell) + popups: one collection, "popup" tells them apart ----------
+let anns = [], popups = [];
+async function loadAnn() {
+  const snap = await getDocs(collection(db, "announcements"));
+  const all = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  anns = all.filter(a => !a.popup); popups = all.filter(a => a.popup);
+  $("a_rows").innerHTML = anns.map(a => `<tr><td>${esc(String(a.createdAt).slice(0,10))}</td><td class="urdu" style="text-align:right">${esc(a.titleUr)}</td>
+    <td><span class="pill ${a.active === false ? "off" : ""}">${a.active === false ? "Hidden" : "Active"}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-toggle="${a.id}">${a.active === false ? "Show" : "Hide"}</button>
+    <button class="btn red sm" data-del="${a.id}">Delete</button></td></tr>`).join("") || `<tr><td colspan="4" class="muted">Abhi koi elaan nahi.</td></tr>`;
+  renderStats(); renderPops();
+}
+$("a_save").onclick = async () => {
+  const titleUr = $("a_titleUr").value.trim(); if (!titleUr) return flash("Urdu title lazmi hai.", false);
+  try {
+    await addDoc(collection(db, "announcements"), { titleUr, bodyUr: $("a_bodyUr").value.trim(), titleEn: $("a_titleEn").value.trim(),
+      bodyEn: $("a_bodyEn").value.trim(), popup: false, active: true, createdAt: new Date().toISOString() });
+    ["a_titleUr","a_bodyUr","a_titleEn","a_bodyEn"].forEach(i => $(i).value = "");
+    flash("Elaan publish ho gaya ✅"); loadAnn();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+async function annAction(e) {
+  const t = e.target;
+  try {
+    if (t.dataset.toggle) { const a = [...anns, ...popups].find(x => x.id === t.dataset.toggle); await updateDoc(doc(db, "announcements", a.id), { active: a.active === false }); loadAnn(); }
+    if (t.dataset.del && confirm("Delete?")) {
+      const id = t.dataset.del; if (editPop && editPop.id === id) resetPop();
+      await deleteDoc(doc(db, "announcements", id)); await deleteDoc(doc(db, "branding", "ann_" + id)); loadAnn();
+    }
+    if (t.dataset.pedit) startEditPop(t.dataset.pedit);
+  } catch (err) { flash("Error: " + err.message, false); }
+}
+$("a_rows").onclick = annAction; $("pp_rows").onclick = annAction;
+
+// ---------- popups ----------
+let editPop = null, popImg = "", popImgNew = false; const popPics = {};
+const POPF = { titleUr: "pp_titleUr", bodyUr: "pp_bodyUr", titleEn: "pp_titleEn", bodyEn: "pp_bodyEn", startDate: "pp_start", endDate: "pp_end", link: "pp_link" };
+// Picture of a popup (kept apart from its text), read once per change.
+async function popPic(a) {
+  if (!a.imageAt) return "";
+  const k = a.id + a.imageAt;
+  if (!(k in popPics)) { const d = await getDoc(doc(db, "branding", "ann_" + a.id)); popPics[k] = d.exists() ? String(d.data().image || "") : ""; }
+  return popPics[k];
+}
+function popState(a) {
+  const d = today();
+  return a.active === false ? ["Band", "off"] : a.endDate && a.endDate < d ? ["Waqt khatam", "off"] : a.startDate && a.startDate > d ? ["Baari baqi", "wait"] : ["Chal raha hai", ""];
+}
+function renderPops() {
+  $("pp_rows").innerHTML = popups.map(a => { const [t, c] = popState(a); return `<div class="poprow"><img data-pic="${a.id}" alt=""><div class="tx"><b class="urdu" dir="auto">${esc(a.titleUr)}</b>${a.titleEn ? `<br>${esc(a.titleEn)}` : ""}
+    <br><span class="muted">${esc(a.startDate || String(a.createdAt).slice(0, 10))} se ${a.endDate ? esc(a.endDate) + " tak" : "hamesha"}</span></div>
+    <span class="pill ${c}">${t}</span><span class="acts"><button class="btn sec sm" data-pedit="${a.id}">Edit</button> <button class="btn sec sm" data-toggle="${a.id}">${a.active === false ? "Chalayen" : "Band karein"}</button> <button class="btn red sm" data-del="${a.id}">Delete</button></span></div>`; }).join("")
+    || `<p class="muted">Abhi koi popup nahi.</p>`;
+  popups.forEach(async a => { try { const p = await popPic(a), i = document.querySelector(`[data-pic="${a.id}"]`); if (p && i && p.startsWith("data:image/")) { i.src = p; i.style.visibility = "visible"; } } catch {} });
+}
+function showPopImg() { $("pp_prev").style.display = popImg ? "" : "none"; if (popImg) $("pp_prev").src = popImg; $("pp_imgClear").classList.toggle("hide", !popImg); }
+function resetPop() {
+  editPop = null; popImg = ""; popImgNew = false; $("pp_img").value = ""; Object.values(POPF).forEach(i => $(i).value = ""); showPopImg();
+  $("popFormTitle").textContent = "Naya popup"; $("pp_cancel").classList.add("hide"); $("pp_note").classList.add("hide"); $("pp_save").textContent = "Publish";
+}
+async function startEditPop(id) {
+  const a = popups.find(x => x.id === id); if (!a) return;
+  const pic = await popPic(a);
+  resetPop(); editPop = a; popImg = pic; showPopImg();
+  for (const k in POPF) $(POPF[k]).value = a[k] || "";
+  $("popFormTitle").textContent = "Popup edit"; $("pp_cancel").classList.remove("hide"); $("pp_note").classList.remove("hide"); $("pp_save").textContent = "Save";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("pp_cancel").onclick = resetPop;
+$("pp_imgClear").onclick = () => { popImg = ""; popImgNew = true; $("pp_img").value = ""; showPopImg(); };
+$("pp_img").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { popImg = await shrinkImage(f); popImgNew = true; showPopImg(); } catch (err) { $("pp_img").value = ""; flash(err.message, false); }
+};
+$("pp_see").onclick = () => {
+  const ur = $("pp_titleUr").value.trim(), t = ur || $("pp_titleEn").value.trim(), b = $(ur ? "pp_bodyUr" : "pp_bodyEn").value.trim();
+  if (!t) return flash("Pehle title likhein.", false);
+  const v = document.createElement("div"); v.id = "popView";
+  v.innerHTML = `<div><button class="x" type="button" aria-label="Band karein">✕</button>${popImg ? `<img src="${popImg}" alt="">` : `<div style="height:110px;background:#E1F0DE;display:flex;align-items:center;justify-content:center;font-size:48px">📢</div>`}
+    <div style="padding:16px 18px" dir="auto"><h3 style="margin:0 0 6px;font-size:20px" dir="auto">${esc(t)}</h3><p style="margin:0;line-height:1.6;white-space:pre-line" dir="auto">${esc(b)}</p>${$("pp_link").value.trim() ? `<button class="btn" type="button" style="width:100%;margin-top:14px;border-radius:24px">تفصیل دیکھیں</button>` : ""}
+    <p class="muted" style="margin:14px 0 0">☐ یہ مجھے دوبارہ نہ دکھائیں</p></div></div>`;
+  v.onclick = (e) => { if (e.target === v || e.target.className === "x") v.remove(); };
+  document.body.append(v);
+};
+$("pp_save").onclick = async () => {
+  const x = {}; for (const k in POPF) x[k] = $(POPF[k]).value.trim();
+  if (!x.titleUr) return flash("Urdu title lazmi hai.", false);
+  if (x.link && !/^https:\/\/\S+$/.test(x.link)) return flash("Link https:// se shuru ho.", false);
+  if (x.startDate && x.endDate && x.endDate < x.startDate) return flash("'Kab tak' ki tareekh 'Kab se' ke baad ki ho.", false);
+  const old = editPop, now = new Date().toISOString();
+  try {
+    const ref = old ? doc(db, "announcements", old.id) : doc(collection(db, "announcements")), pic = doc(db, "branding", "ann_" + ref.id);
+    const changed = popImgNew || !old;
+    // Picture first: the app must never find a popup whose picture is missing.
+    if (changed && popImg) await setDoc(pic, { image: popImg, updatedAt: now });
+    await setDoc(ref, { ...x, popup: true, imageAt: changed ? (popImg ? now : "") : old.imageAt || "", active: old ? old.active !== false : true, createdAt: old ? old.createdAt : now });
+    if (old && changed && !popImg) await deleteDoc(pic);
+    resetPop(); flash(old ? "Popup save ho gaya ✅" : "Popup publish ho gaya ✅"); loadAnn();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+
+// ---------- guides ----------
+let guides = [], editGuide = null;
+async function loadGuides() {
+  const snap = await getDocs(collection(db, "guides"));
+  guides = snap.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+  $("g_rows").innerHTML = guides.map(g => `<tr><td>${esc(g.updated)}</td><td class="urdu" style="text-align:right">${esc(g.titleUr)}</td>
+    <td>${esc(name(CATS, g.category)[1])}</td><td><span class="pill ${g.published === false ? "off" : ""}">${g.published === false ? "Draft" : "Published"}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-edit="${g.id}">Edit</button> <button class="btn red sm" data-del="${g.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">Abhi koi guide nahi.</td></tr>`;
+  renderStats();
+}
+function resetGuide() { editGuide = null; ["g_titleUr","g_bodyUr","g_titleEn","g_bodyEn","g_yt"].forEach(i => $(i).value = "");
+  gImg = ""; gImgNew = false; gImgAt = ""; $("g_img").value = ""; showGuideImg();
+  $("g_pub").checked = true; $("guideFormTitle").textContent = "Nayi guide / نئی گائیڈ"; $("g_cancel").classList.add("hide"); }
+$("g_cancel").onclick = resetGuide;
+// Thumbnail: kept apart from the guide (branding/guide_<id>), so the app downloads it only once.
+let gImg = "", gImgNew = false, gImgAt = "";
+function showGuideImg() {
+  const p = $("g_prev"); p.style.display = gImg ? "" : "none"; if (gImg) p.src = gImg;
+  $("g_imgInfo").textContent = gImg && gImgNew ? `Size: ${Math.round(gImg.length * 0.75 / 1024)} KB. Neeche "Save guide" dabayen.` : "";
+  $("g_imgClear").classList.toggle("hide", !gImg);
+}
+// 16:9 picture (middle part), small enough for slow mobile internet.
+function wideThumb(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const sw = Math.min(img.width, img.height * 16 / 9), sh = sw * 9 / 16;
+      for (const [w, q] of [[720, 0.8], [720, 0.68], [640, 0.62], [560, 0.55], [480, 0.5]]) {
+        const c = document.createElement("canvas"); c.width = w; c.height = Math.round(w * 9 / 16);
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, c.width, c.height);
+        const out = c.toDataURL("image/jpeg", q);
+        if (out.length <= 110000 || w === 480) { URL.revokeObjectURL(img.src); return out.length <= 350000 ? resolve(out) : reject(new Error("Tasveer bohat bari hai")); }
+      }
+    };
+    img.onerror = () => reject(new Error("Tasveer khul nahi saki"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+$("g_img").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { gImg = await wideThumb(f); gImgNew = true; showGuideImg(); } catch (err) { flash(err.message, false); }
+};
+$("g_imgClear").onclick = () => { gImg = ""; gImgNew = false; gImgAt = ""; $("g_img").value = ""; showGuideImg(); };
+$("g_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.edit) {
+    const g = guides.find(x => x.id === t.dataset.edit); editGuide = g.id;
+    gImg = ""; gImgNew = false; gImgAt = g.thumbAt || ""; $("g_img").value = ""; showGuideImg();
+    if (gImgAt) getDoc(doc(db, "branding", "guide_" + g.id)).then(d => { if (editGuide === g.id && !gImgNew && d.exists()) { gImg = d.data().image; showGuideImg(); } }).catch(() => {});
+    $("g_cat").value = g.category; $("g_crop").value = g.cropId || ""; $("g_source").value = g.source || ""; $("g_verified").value = g.verifiedBy || "";
+    $("g_titleUr").value = g.titleUr || ""; $("g_bodyUr").value = g.bodyUr || ""; $("g_titleEn").value = g.titleEn || ""; $("g_bodyEn").value = g.bodyEn || ""; $("g_yt").value = g.youtube || "";
+    $("g_pub").checked = g.published !== false; $("guideFormTitle").textContent = "Edit guide"; $("g_cancel").classList.remove("hide");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (t.dataset.del && confirm("Ye guide delete karni hai?")) {
+    try { await deleteDoc(doc(db, "guides", t.dataset.del)); await deleteDoc(doc(db, "branding", "guide_" + t.dataset.del)); flash("Guide delete ho gayi"); loadGuides(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+$("g_save").onclick = async () => {
+  const titleUr = $("g_titleUr").value.trim(), bodyUr = $("g_bodyUr").value.trim(), source = $("g_source").value.trim();
+  if (!titleUr || !bodyUr || !source) return flash("Urdu title, Urdu guide aur source lazmi hain.", false);
+  const yt = $("g_yt").value.trim();
+  if (yt && !/youtu(\.be|be\.com)\//.test(yt)) return flash("YouTube ka sahi link daalein (youtube.com ya youtu.be).", false);
+  const id = editGuide || ("g" + Date.now());
+  const thumbAt = gImgNew ? new Date().toISOString() : gImgAt;
+  const data = { id, thumbAt, youtube: yt, category: $("g_cat").value, cropId: $("g_crop").value || null, titleUr, bodyUr,
+    titleEn: $("g_titleEn").value.trim(), bodyEn: $("g_bodyEn").value.trim(), source,
+    verifiedBy: $("g_verified").value.trim(), updated: today(), published: $("g_pub").checked };
+  try {
+    // The picture first: the app must never look for one that is not there yet.
+    if (gImgNew) await setDoc(doc(db, "branding", "guide_" + id), { image: gImg, updatedAt: thumbAt });
+    await setDoc(doc(db, "guides", id), data);
+    if (!thumbAt && editGuide) await deleteDoc(doc(db, "branding", "guide_" + id));
+    flash("Guide save ho gayi ✅"); resetGuide(); loadGuides(); }
+  catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+
+// ---------- input prices ----------
+fill("i_district", DISTRICTS, "— sab zilay —"); fill("sh_district", DISTRICTS, "—");
+$("i_date").value = today();
+let inputs = [], editInput = null;
+const INPUT_CATS = { fertilizer: "Khaad", pesticide: "Dawai", seed: "Beej", fuel: "Diesel/Tel", other: "Deegar" };
+async function loadInputs() {
+  const snap = await getDocs(query(collection(db, "input_prices"), orderBy("date", "desc"), limit(500)));
+  inputs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  $("i_rows").innerHTML = inputs.map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.name)}</td><td>${esc(INPUT_CATS[p.category] || p.category)}</td>
+    <td><b>${esc(p.price)}</b> / ${esc(p.unit)}${p.packSize ? " (" + esc(p.packSize) + ")" : ""}</td><td>${esc(name(DISTRICTS, p.districtId)[2] || "Sab")}</td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-edit="${p.id}">Edit</button> <button class="btn red sm" data-del="${p.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Abhi koi rate nahi.</td></tr>`;
+}
+function resetInput() { editInput = null; $("i_price").value = ""; $("i_date").value = today();
+  $("inputFormTitle").textContent = "Naya khaad/dawai rate"; $("i_cancel").classList.add("hide"); }
+$("i_cancel").onclick = resetInput;
+$("i_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.edit) {
+    const p = inputs.find(x => x.id === t.dataset.edit); editInput = p.id;
+    $("i_name").value = p.name; $("i_cat").value = p.category; $("i_price").value = p.price; $("i_unit").value = p.unit || "bag";
+    $("i_size").value = p.packSize || ""; $("i_district").value = p.districtId || ""; $("i_date").value = p.date; $("i_source").value = p.source || "";
+    $("inputFormTitle").textContent = "Edit rate"; $("i_cancel").classList.remove("hide"); window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (t.dataset.del && confirm("Delete?")) { try { await deleteDoc(doc(db, "input_prices", t.dataset.del)); loadInputs(); } catch (err) { flash("Error: " + err.message, false); } }
+};
+$("i_save").onclick = async () => {
+  const nm = $("i_name").value.trim(), price = parseFloat($("i_price").value), date = $("i_date").value;
+  if (!nm || !(price > 0) || !date) return flash("Naam, qeemat aur tareekh lazmi hain.", false);
+  const data = { name: nm, category: $("i_cat").value, price, unit: $("i_unit").value, packSize: $("i_size").value.trim(),
+    districtId: $("i_district").value || null, date, source: $("i_source").value.trim(), updatedAt: new Date().toISOString() };
+  try {
+    if (editInput) await setDoc(doc(db, "input_prices", editInput), data); else await addDoc(collection(db, "input_prices"), data);
+    flash("Rate save ho gaya ✅"); resetInput(); loadInputs();
+  } catch (err) { flash("Save nahi hua: " + err.message, false); }
+};
+
+// ---------- suppliers ----------
+let shops = [], editShop = null;
+const SHOP_CATS = { seed: "Beej", fertilizer: "Khaad", pesticide: "Dawai", machinery: "Machinery", tractor: "Tractor", other: "Deegar" };
+async function loadShops() {
+  const snap = await getDocs(collection(db, "suppliers"));
+  shops = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  $("sh_rows").innerHTML = shops.map(x => `<tr><td>${esc(x.name)}${x.verified ? " ✔️" : ""}</td><td>${esc(SHOP_CATS[x.category] || x.category)}</td>
+    <td>${esc(name(DISTRICTS, x.districtId)[2] || "")}</td><td>${esc(x.phone)}</td>
+    <td><span class="pill ${x.active === false ? "off" : ""}">${x.active === false ? "Hidden" : "Active"}</span></td>
+    <td><button class="btn sm" data-shpro="${x.id}">📣 Promotion mein lagayen</button> <button class="btn sec sm" data-edit="${x.id}">Edit</button> <button class="btn red sm" data-del="${x.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Abhi koi dukan nahi.</td></tr>`;
+}
+function resetShop() { editShop = null; ["sh_name","sh_phone","sh_wa","sh_addr","sh_note","sh_lat","sh_lng"].forEach(i => $(i).value = ""); $("sh_hwa").value = "yes";
+  $("sh_verified").checked = false; $("sh_active").checked = true; $("shopFormTitle").textContent = "Nayi dukan / supplier"; $("sh_cancel").classList.add("hide"); }
+$("sh_cancel").onclick = resetShop;
+$("sh_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.shpro) return shopPromo(shops.find(y => y.id === t.dataset.shpro));
+  if (t.dataset.edit) {
+    const x = shops.find(y => y.id === t.dataset.edit); editShop = x.id;
+    $("sh_name").value = x.name || ""; $("sh_cat").value = x.category || "other"; $("sh_district").value = x.districtId || "";
+    $("sh_phone").value = x.phone || ""; $("sh_wa").value = x.whatsapp || ""; $("sh_hwa").value = x.hasWhatsapp === false ? "no" : "yes"; $("sh_addr").value = x.address || ""; $("sh_note").value = x.note || "";
+    $("sh_lat").value = x.lat ?? ""; $("sh_lng").value = x.lng ?? "";
+    $("sh_verified").checked = !!x.verified; $("sh_active").checked = x.active !== false;
+    $("shopFormTitle").textContent = "Edit dukan"; $("sh_cancel").classList.remove("hide"); window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (t.dataset.del && confirm("Delete?")) { try { await deleteDoc(doc(db, "suppliers", t.dataset.del)); loadShops(); } catch (err) { flash("Error: " + err.message, false); } }
+};
+$("sh_save").onclick = async () => {
+  const nm = $("sh_name").value.trim();
+  if (!nm) return flash("Naam lazmi hai.", false);
+  const data = { name: nm, category: $("sh_cat").value, districtId: $("sh_district").value || null, phone: $("sh_phone").value.trim(),
+    whatsapp: $("sh_wa").value.trim(), hasWhatsapp: $("sh_hwa").value !== "no", address: $("sh_addr").value.trim(), note: $("sh_note").value.trim(),
+    verified: $("sh_verified").checked, active: $("sh_active").checked, updatedAt: new Date().toISOString() };
+  const la = parseFloat($("sh_lat").value), lo = parseFloat($("sh_lng").value);
+  if (!isNaN(la) && !isNaN(lo)) { data.lat = la; data.lng = lo; }
+  try {
+    if (editShop) await setDoc(doc(db, "suppliers", editShop), data); else await addDoc(collection(db, "suppliers"), data);
+    flash("Dukan save ho gayi ✅"); resetShop(); loadShops();
+  } catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+
+// ---------- shop requests ----------
+let reqs = [];
+const mapLink = (la, lo) => `https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
+async function loadReqs() {
+  const snap = await getDocs(collection(db, "shop_requests"));
+  reqs = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending")
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const c = $("reqCount"), n = reqs.length + prodReqs.length; c.textContent = n; c.style.display = n ? "" : "none";
+  $("rq_rows").innerHTML = reqs.map(r => `<tr>
+    <td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
+    <td><b>${esc(r.shopName)}</b><br><span class="muted">${esc(r.ownerName)}</span>${r.items ? `<br><span class="muted">${esc(r.items)}</span>` : ""}</td>
+    <td>${esc(SHOP_CATS[r.category] || r.category)}</td>
+    <td>${esc(name(DISTRICTS, r.districtId)[2] || "")}<br><span class="muted">${esc(r.address)}</span></td>
+    <td>${esc(r.phone)}${r.hasWhatsapp === false ? `<br><span class="muted">WhatsApp: Nahi (sirf call)</span>` : (r.whatsapp ? `<br><span class="muted">WA: ${esc(r.whatsapp)}</span>` : `<br><span class="muted">WA: isi number par</span>`)}</td>
+    <td>${typeof r.lat === "number" && typeof r.lng === "number" ? `<a href="${mapLink(r.lat, r.lng)}" target="_blank" rel="noopener">🗺️ Map par dekhein</a>` : `<span class="muted">nahi di</span>`}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-ok="${r.id}">✅ Approve</button> <button class="btn red sm" data-no="${r.id}">Reject</button></td></tr>`).join("")
+    || `<tr><td colspan="7" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
+}
+$("rq_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.ok) {
+    const r = reqs.find(x => x.id === t.dataset.ok); if (!r) return;
+    const data = { name: r.shopName, category: r.category || "other", districtId: r.districtId || null, phone: r.phone || "",
+      whatsapp: r.whatsapp || "", hasWhatsapp: r.hasWhatsapp !== false, address: r.address || "", note: [r.ownerName, r.items].filter(Boolean).join(" • "),
+      verified: false, active: true, updatedAt: new Date().toISOString() };
+    if (typeof r.lat === "number" && typeof r.lng === "number") { data.lat = r.lat; data.lng = r.lng; }
+    try {
+      await addDoc(collection(db, "suppliers"), data);
+      await deleteDoc(doc(db, "shop_requests", r.id));
+      flash("Dukan approve ho gayi ✅ (Dukanen tab mein edit kar sakte hain)"); loadReqs(); loadShops();
+    } catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.no && confirm("Ye darkhwast reject (delete) karein?")) {
+    try { await deleteDoc(doc(db, "shop_requests", t.dataset.no)); flash("Reject ho gayi."); loadReqs(); }
+    catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+
+// ---------- app settings ----------
+const HOME_CROPS = CROPS.filter(c => c[0] !== "other");
+fill("hs_1", HOME_CROPS, "— app khud chune —"); fill("hs_2", HOME_CROPS, "—");
+$("hs_save").onclick = async () => {
+  const v = [...new Set([$("hs_1").value, $("hs_2").value].filter(Boolean))].join(",");
+  try { await setDoc(doc(db, "config", "app"), { seasonCrops: v }, { merge: true }); flash(v ? "Faslein save ho gayi ✅" : "Ab app mahine ke hisab se faslein chunegi ✅"); loadCfg(); }
+  catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+const isVideoLink = (u) => /^https?:\/\/((www\.|m\.)?youtube\.com\/(watch\?\S*v=|shorts\/|live\/|embed\/)|youtu\.be\/)[\w-]{11}/.test(u);
+// Videos: one list in config/app.homeVideos, newest first. { u: link, t: Urdu, e: English, g: guide slide, p: promotion place }
+let videos = [], editVideo = -1;
+const videoId = (u) => (String(u).match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/) || [])[1] || "";
+function showVideos() {
+  $("yv_n").textContent = videos.length;
+  $("yv_rows").innerHTML = videos.map((v, i) => `<div style="display:flex;gap:14px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)">
+    <a href="https://www.youtube.com/watch?v=${esc(videoId(v.u))}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(videoId(v.u))}/mqdefault.jpg" alt="" style="width:176px;height:99px;object-fit:cover;border-radius:10px;background:#dfe8db"></a>
+    <div style="flex:1;min-width:200px"><b>${esc(v.t || v.e)}</b>${v.t && v.e ? `<br><span class="muted">${esc(v.e)}</span>` : ""}
+      <label style="display:block;margin-top:8px"><input type="checkbox" style="width:auto" data-vg="${i}" ${v.g !== 0 ? "checked" : ""}> Farming Guide slide mein</label>
+      <label style="display:block;margin-top:4px"><input type="checkbox" style="width:auto" data-vp="${i}" ${v.p === 1 ? "checked" : ""}> Promotion ki jagah</label></div>
+    <div style="white-space:nowrap"><button class="btn sec sm" data-ve="${i}">Edit</button> <button class="btn red sm" data-vd="${i}">Delete</button></div></div>`).join("")
+    || `<p class="muted">Abhi koi video nahi. Upar link daal kar add karein.</p>`;
+}
+function resetVideo() { editVideo = -1; ["yv_link", "yv_ur", "yv_en"].forEach(i => $(i).value = ""); $("yv_title").textContent = "▶️ Nayi video lagayen"; $("yv_save").textContent = "Video add karein"; $("yv_cancel").classList.add("hide"); }
+// Saves the new list; the screen changes only when it really was saved.
+async function saveVideos(list, msg) {
+  try { await setDoc(doc(db, "config", "app"), { homeVideos: JSON.stringify(list) }, { merge: true }); videos = list; showVideos(); flash(msg); return true; }
+  catch (err) { showVideos(); flash("Save nahi hui: " + err.message, false); return false; }
+}
+$("yv_cancel").onclick = resetVideo;
+$("yv_save").onclick = async () => {
+  const u = $("yv_link").value.trim(), t = $("yv_ur").value.trim(), e = $("yv_en").value.trim();
+  if (!isVideoLink(u) || !videoId(u)) return flash("YouTube video ka sahi link daalein (channel ka link nahi).", false);
+  if (!t && !e) return flash("Video ka naam likhein (Urdu ya English).", false);
+  if (videos.some((v, i) => i !== editVideo && videoId(v.u) === videoId(u))) return flash("Ye video pehle se list mein hai.", false);
+  const list = videos.map(v => ({ ...v }));
+  if (editVideo >= 0) list[editVideo] = { ...list[editVideo], u, t, e }; else list.unshift({ u, t, e, g: 1, p: 0 });
+  if (await saveVideos(list, "Video save ho gayi ✅")) resetVideo();
+};
+$("yv_rows").onclick = async (ev) => {
+  const d = ev.target.dataset, list = videos.map(v => ({ ...v }));
+  if (d.vg !== undefined) { list[d.vg].g = ev.target.checked ? 1 : 0; await saveVideos(list, "Save ho gaya ✅"); }
+  else if (d.vp !== undefined) { list[d.vp].p = ev.target.checked ? 1 : 0; await saveVideos(list, ev.target.checked ? "Ab ye video promotion ki jagah chalegi ✅" : "Promotion ki jagah se hat gayi ✅"); }
+  else if (d.ve !== undefined) { const v = videos[d.ve]; editVideo = +d.ve; $("yv_link").value = v.u; $("yv_ur").value = v.t || ""; $("yv_en").value = v.e || "";
+    $("yv_title").textContent = "Video badlein"; $("yv_save").textContent = "Save"; $("yv_cancel").classList.remove("hide"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else if (d.vd !== undefined && confirm("Ye video app se hata dein? (YouTube par rahegi)")) { list.splice(+d.vd, 1); if (await saveVideos(list, "Video hat gayi")) resetVideo(); }
+};
+
+// ---------- Crop Doctor test ----------
+const DOCS = { gemma: "Cloudflare: Gemma", qwen: "Cloudflare: Qwen", plantnet: "Pl@ntNet" };
+let dtImg = "", dtScore = {};
+try { dtScore = JSON.parse(localStorage.getItem("kd_doc_score") || "{}"); } catch {}
+fill("dt_crop", [...HOME_CROPS, ["other", "دوسری فصل", "Other"]]);
+$("dt_crop").onchange = () => $("dt_otherBox").classList.toggle("hide", $("dt_crop").value !== "other");
+function showScore() {
+  $("dt_score").innerHTML = `<div class="tablewrap"><table><thead><tr><th>AI</th><th>Sahi</th><th>Ghalat</th></tr></thead><tbody>${Object.keys(DOCS).map(k => `<tr><td>${DOCS[k]}</td><td>${(dtScore[k] || [0, 0])[0]}</td><td>${(dtScore[k] || [0, 0])[1]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+showScore();
+// Same size as the app sends: longest side 1024, JPEG.
+function leafPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src); resolve(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => reject(new Error("Tasveer khul nahi saki")); img.src = URL.createObjectURL(file);
+  });
+}
+$("dt_img").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { dtImg = await leafPhoto(f); $("dt_prev").src = dtImg; $("dt_prev").style.display = ""; } catch (err) { flash(err.message, false); }
+};
+const dtList = (h, a) => Array.isArray(a) && a.filter(Boolean).length ? `<p><b>${h}:</b> ${a.filter(Boolean).map(esc).join("، ")}</p>` : "";
+function dtAnswer(k, r) {
+  if (!r.ok) return `<p style="color:#b3261e">Jawab nahi mila: ${esc(r.error || "")}</p>`;
+  const a = r.answer || {};
+  const body = k === "plantnet"
+    ? ((a.results || []).map(x => `<p><b>${esc(x.name)}</b> – ${Math.round(x.score * 100)}%</p>`).join("") || "<p>Kuch nahi pehchana.</p>") + (a.left != null ? `<p class="muted">Aaj ${esc(a.left)} photo baqi</p>` : "")
+    : `<p style="font-size:18px"><b>${a.is_plant === false ? "Paudha nahi pehchana" : a.healthy ? "Sehatmand" : esc(a.problem)}</b> <span class="pill">${esc(a.confidence || "")}</span></p>
+       ${dtList("Nishaniyan", a.signs)}${a.cause ? `<p><b>Wajah:</b> ${esc(a.cause)}</p>` : ""}${dtList("Desi ilaaj", a.organic)}${dtList("Dawai", a.chemical)}${dtList("Bachao", a.prevention)}${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}`;
+  return body + `<div class="row"><button class="btn sm" data-ok="${k}">Sahi</button> <button class="btn red sm" data-no="${k}">Ghalat</button> <span class="muted">${(r.ms / 1000).toFixed(1)} second</span></div>`;
+}
+$("dt_go").onclick = async () => {
+  const base = $("c_ai").value.trim().replace(/\/+$/, "");
+  if (!base) return flash("Settings mein AI server ka address nahi hai.", false);
+  if (!dtImg) return flash("Pehle photo chunein.", false);
+  const other = $("dt_crop").value === "other";
+  if (other && !$("dt_other").value.trim()) return flash("Fasal ya paude ka naam likhein.", false);
+  const btn = $("dt_go"); btn.disabled = true; $("dt_info").textContent = "Pooch raha hai, 1 minute tak lag sakta hai...";
+  const real = $("dt_real").value.trim();
+  $("dt_out").className = ""; $("dt_out").innerHTML = (real ? `<p><b>Asal bimari:</b> ${esc(real)}</p>` : "") + Object.keys(DOCS).map(k => `<div style="border-top:1px solid var(--line);padding:12px 0"><h3 style="margin:0 0 6px">${DOCS[k]}</h3><div id="dt_${k}" class="${$("dt_lang").value === "ur" && k !== "plantnet" ? "urdu" : ""}" dir="auto">...</div></div>`).join("");
+  try {
+    const token = await auth.currentUser.getIdToken(), crop = other ? $("dt_other").value.trim() : name(CROPS, $("dt_crop").value)[2], lang = $("dt_lang").value, image = dtImg.split(",")[1];
+    await Promise.all(Object.keys(DOCS).map(async (k) => {
+      let r;
+      try { const x = await fetch(base + "/doctor-test", { method: "POST", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: JSON.stringify({ who: k, image, crop, lang }) }); r = await x.json(); }
+      catch { r = { ok: false, error: "Server tak nahi pahuncha. Naya worker.js deploy kiya?" }; }
+      $("dt_" + k).innerHTML = dtAnswer(k, r);
+    }));
+  } catch (err) { flash("Error: " + err.message, false); }
+  btn.disabled = false; $("dt_info").textContent = "";
+};
+$("dt_out").onclick = (e) => {
+  const k = e.target.dataset.ok || e.target.dataset.no; if (!k) return;
+  const v = dtScore[k] || [0, 0]; v[e.target.dataset.ok ? 0 : 1]++; dtScore[k] = v;
+  try { localStorage.setItem("kd_doc_score", JSON.stringify(dtScore)); } catch {}
+  e.target.parentElement.querySelectorAll("button").forEach(x => x.disabled = true); showScore();
+};
+
+async function loadCfg() {
+  const snap = await getDocs(collection(db, "config"));
+  const c = (snap.docs.find(d => d.id === "app") || { data: () => ({}) }).data();
+  const sc = String(c.seasonCrops || "").split(","); appCfg = c; $("hs_1").value = sc[0] || ""; $("hs_2").value = sc[1] || "";
+  try { videos = JSON.parse(c.homeVideos || "[]"); } catch { videos = []; }
+  showVideos();
+  $("c_yt").value = c.youtubeChannel || ""; $("c_ai").value = c.aiUrl || ""; $("c_aig").value = c.aiGoogleUrl || ""; $("c_link").value = c.appLink || "";
+  $("u_ver").value = c.latestVersion || ""; $("u_must").checked = !!c.minVersion;
+  $("u_info").textContent = c.minVersion ? `Zaroori: ${c.minVersion} se purani app band hai.` : c.latestVersion ? `${String(c.latestAt || "").slice(0, 10)} ko likha gaya.` : "Abhi koi ittila nahi.";
+}
+$("u_save").onclick = async () => {
+  const v = $("u_ver").value.trim(), must = $("u_must").checked;
+  if (v && !/^\d+\.\d+\.\d+$/.test(v)) return flash("Version aise likhein: 0.33.0", false);
+  if (must && !v) return flash("Zaroori update ke liye version likhein.", false);
+  if (must && !confirm(`${v} se purani app HAR user ke phone par band ho jayegi. Kya ${v} Play Store par live hai aur aap pakka karna chahte hain?`)) return;
+  const same = v && v === appCfg.latestVersion && appCfg.latestAt;
+  try {
+    await setDoc(doc(db, "config", "app"), { latestVersion: v, latestAt: v ? (same ? appCfg.latestAt : new Date().toISOString()) : "", minVersion: must ? v : "" }, { merge: true });
+    flash(v ? "Update ki ittila save ho gayi ✅" : "Update ki ittila hata di ✅"); loadCfg();
+  } catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+$("c_save").onclick = async () => {
+  const yt = $("c_yt").value.trim(), ai = $("c_ai").value.trim().replace(/\/+$/, ""), link = $("c_link").value.trim(), aig = $("c_aig").value.trim();
+  if (link && !/^https:\/\/\S+$/.test(link)) return flash("App ka link https:// se shuru ho.", false);
+  if (yt && !/^https:\/\/(www\.|m\.)?youtube\.com\/|^https:\/\/youtu\.be\//.test(yt)) return flash("YouTube link https://www.youtube.com/... se shuru ho.", false);
+  if (ai && !/^https:\/\//.test(ai)) return flash("AI server address https:// se shuru ho.", false);
+  if (aig && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(aig)) return flash("Google raasta link https://script.google.com/macros/s/ se shuru aur /exec par khatam ho.", false);
+  try { await setDoc(doc(db, "config", "app"), { youtubeChannel: yt, aiUrl: ai, aiGoogleUrl: aig, appLink: link, updatedAt: new Date().toISOString() }, { merge: true }); flash("Settings save ho gayi ✅"); }
+  catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+$("c_test").onclick = async () => {
+  await testAi();
+  const g = $("c_aig").value.trim();
+  if (!g) return;
+  const m = $("c_msg"), first = m.textContent;
+  m.textContent = first + " | Google raasta check ho raha hai...";
+  try { const j = await (await fetch(g)).json(); m.textContent = first + (j.ok ? " | ✅ Google raasta bhi chal raha hai." : " | ❌ Google raasta worker tak nahi pahuncha: " + (j.error || j.worker)); }
+  catch { m.textContent = first + " | ❌ Google raasta nahi khula. Deploy mein Who has access: Anyone hai?"; }
+};
+async function testAi() {
+  const ai = $("c_ai").value.trim().replace(/\/+$/, "");
+  if (!ai) return $("c_msg").textContent = "Pehle address likhein.";
+  $("c_msg").textContent = "Check ho raha hai...";
+  try {
+    let ok = false;
+    try { const r = await fetch(ai); const j = await r.json(); ok = !!j.ok;
+      if (ok) { $("c_msg").textContent = "✅ AI server chal raha hai. " + (j.version ? (j.limits ? "Roz ki hadd (LIMITS) bhi lagi hui hai ✅" : "⚠️ LIMITS juda hua nahi: roz ki hadd server par nahi lag rahi.") : "⚠️ Purana worker.js hai, naya deploy karein."); return; } }
+    catch { await fetch(ai, { mode: "no-cors" }); ok = true; } // reachable (browser hides the reply)
+    $("c_msg").textContent = ok ? "✅ AI server chal raha hai." : "❌ Jawab ajeeb hai.";
+  } catch { $("c_msg").textContent = "❌ Server tak nahi pahunch saka. Address check karein."; }
+}
+
+// ---------- logo inside the app ----------
+let logoData = "";
+// Square PNG, small enough for one Firestore document.
+function squareLogo(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const m = Math.min(img.width, img.height);
+      for (const n of [384, 320, 256, 192]) {
+        const c = document.createElement("canvas"); c.width = c.height = n;
+        c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, n, n);
+        for (const [t, q] of [["image/png"], ["image/jpeg", 0.88]]) {
+          const out = c.toDataURL(t, q);
+          if (out.length <= 160000) { URL.revokeObjectURL(img.src); return resolve(out); }
+        }
+      }
+      reject(new Error("Tasveer bohat bari hai"));
+    };
+    img.onerror = () => reject(new Error("Tasveer khul nahi saki"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+function showLogo(src, text) { const p = $("lg_prev"); p.style.display = src ? "" : "none"; if (src) p.src = src; $("lg_info").textContent = text; }
+async function loadLogo() {
+  try {
+    const d = await getDoc(doc(db, "branding", "logo"));
+    showLogo(d.exists() ? d.data().image : "", d.exists() ? "Abhi ye logo laga hua hai." : "Abhi app ka apna logo laga hua hai.");
+  } catch (err) { showLogo("", "Logo nahi khula (rules publish kiye?): " + err.message); }
+}
+$("lg_file").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { logoData = await squareLogo(f); showLogo(logoData, "Naya logo. Lagane ke liye neeche button dabayen."); } catch (err) { flash(err.message, false); }
+};
+$("lg_save").onclick = async () => {
+  if (!logoData) return flash("Pehle tasveer chunein.", false);
+  try {
+    await setDoc(doc(db, "branding", "logo"), { image: logoData, updatedAt: new Date().toISOString() });
+    await setDoc(doc(db, "config", "app"), { logoAt: new Date().toISOString() }, { merge: true });
+    logoData = ""; $("lg_file").value = ""; flash("Logo badal gaya ✅ (app agli dafa khulne par nazar aayega)"); loadLogo();
+  } catch (err) { flash("Save nahi hua: " + err.message, false); }
+};
+$("lg_reset").onclick = async () => {
+  if (!confirm("App ka apna logo wapis lagayen?")) return;
+  try {
+    await setDoc(doc(db, "config", "app"), { logoAt: "" }, { merge: true });
+    await deleteDoc(doc(db, "branding", "logo")); logoData = ""; flash("App ka apna logo wapis aa gaya ✅"); loadLogo();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+
+// ---------- premium ----------
+let premList = [];
+const premLive = (p) => p.active !== false && (!p.until || p.until >= today());
+async function loadPrem() {
+  try {
+    const snap = await getDocs(collection(db, "premium"));
+    premList = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.since || "").localeCompare(String(a.since || "")));
+  } catch (err) { $("pm_rows").innerHTML = `<tr><td colspan="5" class="muted">Naye firestore.rules publish karein, phir ye list chalegi.</td></tr>`; return; }
+  $("pm_rows").innerHTML = premList.map(p => `<tr><td><b>${esc(p.name || "—")}</b><br><span class="muted">${esc(p.email || "")}</span></td>
+    <td>${esc(p.since || "")}</td><td>${p.until ? esc(p.until) : "Hamesha"} <span class="pill ${premLive(p) ? "" : "off"}">${premLive(p) ? "Chal raha hai" : "Khatam"}</span></td>
+    <td>${esc(p.note || "")}</td><td><button class="btn red sm" data-pmdel="${p.id}">Hatayen</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">Abhi koi premium member nahi.</td></tr>`;
+}
+const premLabel = (u) => `${u.name || "—"} • ${u.email || ""} • ${u.phone || ""} • #${u.id.slice(0, 6)}`;
+function fillPremUsers() { $("pm_users").innerHTML = users.filter(isLoggedIn).map(u => `<option value="${esc(premLabel(u))}"></option>`).join(""); }
+function addMonths(ymd, n) {
+  const [y, m, d] = ymd.split("-").map(Number), last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+}
+$("pm_save").onclick = async () => {
+  const q = $("pm_user").value.trim(), n = parseInt($("pm_len").value, 10);
+  const u = users.find(x => isLoggedIn(x) && (premLabel(x) === q || (x.email && x.email.toLowerCase() === q.toLowerCase())));
+  if (!u) return flash("List mein se user chunein (login wala).", false);
+  const old = premList.find(p => p.id === u.id && premLive(p) && p.until);
+  const until = n ? addMonths(old ? old.until : today(), n) : ""; // still running: the new months are added
+  if (!confirm(`${u.name || u.email} ko premium dein? ${until ? "Tareekh: " + until + " tak" : "Hamesha ke liye"}`)) return;
+  try {
+    await setDoc(doc(db, "premium", u.id), { name: u.name || "", email: u.email || "", since: today(), until, active: true,
+      note: $("pm_note").value.trim(), updatedAt: new Date().toISOString() });
+    $("pm_user").value = ""; $("pm_note").value = ""; flash("Premium lag gaya ⭐"); loadPrem();
+  } catch (err) { flash("Save nahi hua: " + err.message, false); }
+};
+$("pm_rows").onclick = async (e) => {
+  const id = e.target.dataset.pmdel;
+  if (id && confirm("Is user ka premium khatam karein?")) {
+    try { await deleteDoc(doc(db, "premium", id)); flash("Premium hata diya."); loadPrem(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+
+// Requests sent from the app's Premium page arrive as feedback with this start.
+const isPremReq = (f) => String(f.text || "").startsWith("⭐ Premium request");
+const premReqs = () => feeds.filter(f => isPremReq(f) && f.status !== "seen");
+function contact(p, email, text) {
+  const ph = digits(p), t = encodeURIComponent(text || "");
+  return `${ph ? `<a href="tel:${ph}">📞 ${esc(p)}</a><br><a href="https://wa.me/${waNum(p)}?text=${t}" target="_blank" rel="noopener">💬 WhatsApp</a><br>` : ""}${email ? `<a href="mailto:${esc(email)}?subject=Kisan%20Dost&body=${t}">✉️ ${esc(email)}</a>` : ""}`;
+}
+function renderPremReqs() {
+  $("pm_reqs").innerHTML = premReqs().map(f => `<tr><td><b>${esc(f.name || "—")}</b></td><td>${contact(f.phone, f.email, "Assalam o alaikum! Kisan Guide Premium ke bare mein baat karni thi.")}</td>
+    <td>${esc(String(f.createdAt || "").slice(0, 10))}</td><td style="white-space:nowrap"><button class="btn sm" data-prpick="${f.id}">Chunein</button> <button class="btn sec sm" data-prdone="${f.id}">Ho gaya</button></td></tr>`).join("")
+    || `<tr><td colspan="4" class="muted">Abhi koi darkhwast nahi.</td></tr>`;
+}
+$("pm_reqs").onclick = async (e) => {
+  const t = e.target, f = feeds.find(x => x.id === (t.dataset.prpick || t.dataset.prdone)); if (!f) return;
+  if (t.dataset.prpick) {
+    const u = users.find(x => x.id === f.uid);
+    if (!u) return flash("Is user ne profile share nahi ki, email se talash karein.", false);
+    $("pm_user").value = premLabel(u); window.scrollTo(0, 0); return;
+  }
+  try { await updateDoc(doc(db, "feedback", f.id), { status: "seen" }); f.status = "seen"; renderPremReqs(); renderFeed(); flash("Ho gaya ✅"); homeSoon(); }
+  catch (err) { flash("Error: " + err.message, false); }
+};
+
+// ---------- account delete (15 days after the request) ----------
+let dels = [];
+const DEL_DAYS = 15;
+const DEL_WHY = { problem: "App mein masla", notuseful: "Kaam ki nahi", other_account: "Doosra account bana liya", privacy: "Data nahi rakhna", other: "Koi aur wajah" };
+const delDate = (x) => { const t = x.at && x.at.toDate ? x.at.toDate() : new Date(x.at || Date.now()); return new Date(t.getTime() + DEL_DAYS * 864e5); };
+const delDue = (x) => Date.now() > delDate(x).getTime();
+async function loadDel() {
+  try {
+    const snap = await getDocs(collection(db, "delete_requests"));
+    dels = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => delDate(a) - delDate(b));
+  } catch (err) { $("dl_rows").innerHTML = `<tr><td colspan="5" class="muted">Naye firestore.rules publish karein, phir ye list chalegi.</td></tr>`; return; }
+  $("delCount").style.display = dels.length ? "" : "none"; $("delCount").textContent = dels.length;
+  $("dl_rows").innerHTML = dels.map(x => {
+    const due = delDue(x), left = Math.ceil((delDate(x) - Date.now()) / 864e5);
+    const msg = `Assalam o alaikum${x.name ? " " + x.name : ""}! Aap ne Kisan Guide ka account delete karne ki darkhwast di hai. Agar koi masla aa raha hai to batayein, hum hal kar dete hain.`;
+    const act = x.cleaned
+      ? `<a class="btn sec sm" href="https://console.firebase.google.com/project/kisan-guide-pk/authentication/users" target="_blank" rel="noopener">2) Login mitayen</a> <button class="btn sm" data-dlend="${x.id}">3) Ho gaya</button>`
+      : (due ? `<button class="btn red sm" data-dlgo="${x.id}">1) Data mita dein</button>` : `<span class="muted">Abhi intezar</span>`);
+    return `<tr><td><b>${esc(x.name || "—")}</b><br><span class="muted">${esc(x.email || "")}</span></td><td>${esc(DEL_WHY[x.reason] || x.reason || "")}${x.text ? `<br><span class="muted">${esc(x.text)}</span>` : ""}</td>
+      <td style="white-space:nowrap">${contact(x.phone, x.email, msg)}</td><td>${esc(delDate(x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}<br><span class="pill ${due ? "off" : ""}">${due ? "Waqt ho gaya" : left + " din baqi"}</span></td><td>${act}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="muted">Koi account delete nahi karna chahta 👍</td></tr>`;
+}
+// Everything of one user: documents named by his id + everything he sent.
+const DEL_DOCS = ["profiles", "brokers", "vets", "verified", "premium", "staff"];
+const DEL_SENT = ["broker_requests", "vet_requests", "badge_requests", "reporter_requests", "feedback", "reviews", "reports"];
+async function wipeUser(uid) {
+  const st = await getDoc(doc(db, "staff", uid)), shop = st.exists() ? st.data().supplierId : "";
+  for (const id of ["main", "photo"]) await deleteDoc(doc(db, "users", uid, "backup", id)); // first: the rules check the 15 days here
+  for (const c of DEL_DOCS) await deleteDoc(doc(db, c, uid));
+  for (const c of DEL_SENT) {
+    const snap = await getDocs(query(collection(db, c), where("uid", "==", uid)));
+    for (const d of snap.docs) await deleteDoc(doc(db, c, d.id));
+  }
+  const rt = await getDocs(query(collection(db, "mandi_rates"), where("reporterUid", "==", uid)));
+  for (const d of rt.docs) await deleteDoc(doc(db, "mandi_rates", d.id));
+  if (shop) {
+    const pr = await getDocs(query(collection(db, "products"), where("supplierId", "==", shop)));
+    for (const d of pr.docs) await deleteDoc(doc(db, "products", d.id));
+    await deleteDoc(doc(db, "suppliers", shop));
+  }
+}
+$("dl_rows").onclick = async (e) => {
+  const { dlgo, dlend } = e.target.dataset, x = dels.find(d => d.id === (dlgo || dlend)); if (!x) return;
+  try {
+    if (dlgo) {
+      if (!confirm(`${x.name || x.email} ka SAARA data (backup, tasveer, profile, broker/vet record, reviews) hamesha ke liye mita dein? Wapas nahi aayega.`)) return;
+      await wipeUser(x.id); await updateDoc(doc(db, "delete_requests", x.id), { cleaned: true, name: "", phone: "", text: "" });
+      flash("Data mit gaya ✅ Ab login mitayen."); await loadDel(); loadBrokers(); loadUsers(); homeSoon();
+    } else {
+      if (!confirm("Firebase mein login mita diya? Ye naam list se hat jayega.")) return;
+      await deleteDoc(doc(db, "delete_requests", x.id)); flash("Kaam mukammal ✅"); await loadDel(); homeSoon();
+    }
+  } catch (err) { flash("Nahi hua: " + err.message, false); }
+};
+
+// ---------- users ----------
+let users = [];
+const ROLES = { farmer: "🌾 Kisan", shopkeeper: "🏪 Dukandaar", both: "🌾🏪 Dono", other: "👤 Deegar", broker: "🤝 Aarhti" };
+const LAND = { own: "apni", lease: "theka", both: "apni+theka" };
+const WATER_NAMES = { tubewell: "tubewell", canal: "nehar", both: "tubewell+nehar", rain: "barani" };
+const water = (w) => String(w || "").split(",").filter(Boolean).map(x => WATER_NAMES[x] || x).join("+");
+const cropNames = (ids) => String(ids || "").split(",").filter(Boolean).map(id => name(CROPS, id)[2]).join(", ");
+const digits = (p) => String(p || "").replace(/[^0-9]/g, "");
+const waNum = (p) => { const d = digits(p); return d.startsWith("0") ? "92" + d.slice(1) : d; };
+fill("u_district", DISTRICTS, "Sab zilay");
+async function loadUsers() {
+  const snap = await getDocs(collection(db, "profiles"));
+  users = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  const count = (f) => users.filter(f).length;
+  // Clickable filter chips: click = show only these, click again = remove the filter.
+  const chip = (t, n, f) => `<button type="button" class="pill uchip" data-f="${f}" style="font-size:14px;padding:6px 12px;cursor:pointer;border:1px solid #c8e6c9">${t}: <b>${n}</b></button>`;
+  $("u_stats").innerHTML = chip("Kul app users", users.length, "all") + chip("🔐 Login wale", count(isLoggedIn), "login:in") +
+    chip("👤 Bina login", count(u => !isLoggedIn(u)), "login:guest") + chip("Profile bhari", count(filled), "filled") +
+    Object.entries(ROLES).map(([k, v]) => chip(v, count(u => u.role === k), "role:" + k)).join("") +
+    DISTRICTS.map(d => [d[2], count(u => u.district === d[0]), d[0]]).filter(x => x[1] > 0)
+      .sort((a, b) => b[1] - a[1]).map(x => chip(x[0], x[1], "district:" + x[2])).join("");
+  renderUsers();
+  fillPremUsers();
+}
+const filled = (u) => !!(u.name || u.phone);
+const isLoggedIn = (u) => !!u.provider && u.provider !== "anonymous";
+function filteredUsers() {
+  const q = $("u_q").value.trim().toLowerCase(), r = $("u_role").value, d = $("u_district").value, f = $("u_filled").checked;
+  const lg = $("u_login").value;
+  return users.filter(u => (!f || filled(u)) && (!r || u.role === r) && (!d || u.district === d) &&
+    (!lg || (lg === "in" ? isLoggedIn(u) : !isLoggedIn(u))) &&
+    (!q || [u.name, u.village, u.tehsil, u.phone, u.email, u.shopName].join(" ").toLowerCase().includes(q)));
+}
+function renderUsers() {
+  markChips();
+  $("u_rows").innerHTML = filteredUsers().map(u => {
+    const farm = [u.acres ? `${esc(u.acres)} acre` : "", LAND[u.landType] || "", water(u.water), cropNames(u.crops)].filter(Boolean).join(" • ");
+    const shop = [u.shopName, u.shopItems].filter(Boolean).map(esc).join(" • ");
+    const ph = digits(u.phone);
+    const login = u.provider === "anonymous" ? "bina login" : (u.provider === "password" ? "email login" : "google login");
+    const isV = verifiedList.some(v => v.id === u.id);
+    const vBtn = isV ? ` <span title="Verified">✔️</span>` : (u.provider && u.provider !== "anonymous" ? ` <button class="btn sec sm" data-uver="${u.id}" title="Neela tick lagayen">✔ Verify</button>` : "");
+    return `<tr><td><b>${esc(u.name || "—")}</b>${vBtn} <span class="pill ${u.provider === "anonymous" ? "off" : ""}" style="font-size:11px">${login}</span><br><span class="muted">${esc(u.email || "")}</span>${u.about ? `<br><span class="muted">${esc(u.about)}</span>` : ""}</td>
+      <td>${esc(ROLES[u.role] || "—")}${u.occupation ? `<br><span class="muted">${esc(u.occupation)}</span>` : ""}${u.experience ? `<br><span class="muted">${esc(u.experience)} saal</span>` : ""}</td>
+      <td>${esc(name(DISTRICTS, u.district)[2] || "")}${u.tehsil ? `, ${esc(u.tehsil)}` : ""}${u.village ? `<br><span class="muted">${esc(u.village)}</span>` : ""}</td>
+      <td>${farm ? esc(farm) : ""}${farm && shop ? "<br>" : ""}${shop}</td>
+      <td style="white-space:nowrap">${ph ? `<a href="tel:${ph}">📞 ${esc(u.phone)}</a><br><a href="https://wa.me/${waNum(u.phone)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ""}
+        ${u.email ? `<br><a href="mailto:${esc(u.email)}">✉️ Email</a>` : ""}</td>
+      <td>${esc(String(u.updatedAt || "").slice(0, 10))}${u.appVersion ? `<br><span class="muted">v${esc(u.appVersion)}</span>` : ""}</td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Abhi koi user nahi.</td></tr>`;
+}
+["u_q", "u_role", "u_district", "u_filled", "u_login"].forEach(id => $(id).addEventListener("input", renderUsers));
+// Chip click → set the matching filter box (or clear it if already chosen).
+$("u_stats").onclick = (e) => {
+  const b = e.target.closest(".uchip"); if (!b) return;
+  const [k, v] = b.dataset.f.split(":");
+  if (k === "all") {
+    $("u_q").value = ""; $("u_role").value = ""; $("u_district").value = ""; $("u_login").value = ""; $("u_filled").checked = false;
+  } else if (k === "filled") {
+    $("u_filled").checked = !$("u_filled").checked;
+  } else {
+    const box = { login: "u_login", role: "u_role", district: "u_district" }[k];
+    $(box).value = $(box).value === v ? "" : v;
+    // Guests usually have an empty profile: show them all.
+    if (k === "login" && $(box).value === "guest") $("u_filled").checked = false;
+  }
+  renderUsers();
+};
+function markChips() {
+  const cur = { login: $("u_login").value, role: $("u_role").value, district: $("u_district").value };
+  const none = !cur.login && !cur.role && !cur.district && !$("u_filled").checked && !$("u_q").value.trim();
+  document.querySelectorAll("#u_stats .uchip").forEach(b => {
+    const [k, v] = b.dataset.f.split(":");
+    const on = k === "all" ? none : (k === "filled" ? $("u_filled").checked : cur[k] === v);
+    b.style.background = on ? "#2E7D32" : ""; b.style.color = on ? "#fff" : "";
+  });
+  const n = filteredUsers().length;
+  $("u_count") && ($("u_count").textContent = `Neeche ${n} user`);
+}
+$("u_rows").onclick = async (e) => {
+  const id = e.target.dataset.uver; if (!id) return;
+  const u = users.find(x => x.id === id); if (!u) return;
+  if (!confirm(`${u.name || "Is user"} ko neela tick (verified) dein? Pehle phone par tasdeeq kar lein.`)) return;
+  try { await makeVerified(u.id, u); flash("Neela tick lag gaya ✅"); loadBadges(); }
+  catch (err) { flash("Error: " + err.message, false); }
+};
+$("u_csv").onclick = () => {
+  const cols = ["name","email","phone","role","occupation","district","tehsil","village","acres","landType","water","crops","experience","shopName","shopItems","about","provider","appVersion","updatedAt"];
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = "\uFEFF" + [cols.join(","), ...filteredUsers().map(u => cols.map(c => q(c === "crops" ? cropNames(u.crops) : u[c])).join(","))].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `kisan-guide-users-${today()}.csv`; a.click();
+};
+
+
+// ---------- ticker (chalti line) ----------
+let tickLines = [], editTick = null;
+async function loadTicker() {
+  const snap = await getDocs(collection(db, "ticker"));
+  tickLines = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0));
+  $("t_rows").innerHTML = tickLines.map(t => `<tr><td>${esc(t.order ?? "")}</td>
+    <td><span class="urdu">${esc(t.textUr)}</span>${t.textEn ? `<br><span class="muted">${esc(t.textEn)}</span>` : ""}</td>
+    <td><span class="pill ${t.active === false ? "off" : ""}">${t.active === false ? "Hidden" : "Active"}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-tedit="${t.id}">Edit</button>
+    <button class="btn sec sm" data-ttog="${t.id}">${t.active === false ? "Show" : "Hide"}</button>
+    <button class="btn red sm" data-tdel="${t.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="4" class="muted">Abhi koi khabar nahi.</td></tr>`;
+}
+function resetTick() { editTick = null; $("t_ur").value = ""; $("t_en").value = ""; $("t_order").value = tickLines.length + 1;
+  $("t_active").checked = true; $("tickFormTitle").textContent = "Aik line ki khabar / ایک لائن کی خبر"; $("t_cancel").classList.add("hide"); }
+$("t_cancel").onclick = resetTick;
+$("t_save").onclick = async () => {
+  const ur = $("t_ur").value.trim(), en = $("t_en").value.trim();
+  if (!ur) return flash("Urdu text lazmi hai.", false);
+  const data = { textUr: ur, textEn: en, order: parseInt($("t_order").value, 10) || 0, active: $("t_active").checked,
+    updatedAt: new Date().toISOString() };
+  try {
+    if (editTick) await setDoc(doc(db, "ticker", editTick), data); else await addDoc(collection(db, "ticker"), data);
+    flash("Line save ho gayi ✅"); resetTick(); loadTicker();
+  } catch (err) { flash("Save nahi hua: " + err.message, false); }
+};
+$("t_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.tedit) {
+    const x = tickLines.find(y => y.id === t.dataset.tedit); if (!x) return;
+    editTick = x.id; $("t_ur").value = x.textUr || ""; $("t_en").value = x.textEn || ""; $("t_order").value = x.order ?? 0;
+    $("t_active").checked = x.active !== false; $("tickFormTitle").textContent = "Line edit"; $("t_cancel").classList.remove("hide");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (t.dataset.ttog) {
+    const x = tickLines.find(y => y.id === t.dataset.ttog); if (!x) return;
+    try { await updateDoc(doc(db, "ticker", x.id), { active: x.active === false }); loadTicker(); }
+    catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.tdel && confirm("Ye line delete karein?")) {
+    try { await deleteDoc(doc(db, "ticker", t.dataset.tdel)); loadTicker(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+
+// ---------- verified badge ----------
+let badgeReqs = [], verifiedList = [];
+async function loadBadges() {
+  const [rq, vf] = await Promise.all([getDocs(collection(db, "badge_requests")), getDocs(collection(db, "verified"))]);
+  badgeReqs = rq.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending")
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  verifiedList = vf.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  const c = $("badgeCount"); c.textContent = badgeReqs.length; c.style.display = badgeReqs.length ? "" : "none";
+  $("b_rows").innerHTML = badgeReqs.map(r => {
+    const ph = digits(r.phone);
+    const already = verifiedList.some(v => v.id === r.uid);
+    return `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
+    <td><b>${esc(r.name)}</b>${already ? " ✔️" : ""}<br><span class="muted">${esc(r.email || "")}</span>${r.shopName ? `<br>🏪 ${esc(r.shopName)}` : ""}${r.about ? `<br><span class="muted">${esc(r.about)}</span>` : ""}</td>
+    <td>${esc(ROLES[r.role] || r.role || "")}<br><span class="muted">${esc(name(DISTRICTS, r.districtId)[2] || "")}</span></td>
+    <td style="white-space:nowrap">${ph ? `<a href="tel:${ph}">📞 ${esc(r.phone)}</a><br><a href="https://wa.me/${waNum(r.phone)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ""}</td>
+    <td>${String(r.photo || "").startsWith("data:image/") ? `<img src="${esc(r.photo)}" data-big="${r.id}" style="width:70px;height:70px;object-fit:cover;border-radius:8px;cursor:zoom-in">` : `<span class="muted">nahi</span>`}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-bok="${r.id}">✅ Approve</button> <button class="btn red sm" data-bno="${r.id}">Reject</button></td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
+  $("v_rows").innerHTML = verifiedList.map(v => `<tr><td><b>${esc(v.name)}</b> ✔️</td><td>${esc(ROLES[v.role] || v.role || "")}</td>
+    <td>${esc(name(DISTRICTS, v.districtId)[2] || "")}</td><td>${esc(v.shopName || "")}</td><td>${esc(v.since || "")}</td>
+    <td><button class="btn red sm" data-vdel="${v.id}">Hatayen</button></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Abhi koi verified member nahi.</td></tr>`;
+  if (users.length) renderUsers();
+}
+async function makeVerified(uid, p) {
+  await setDoc(doc(db, "verified", uid), { name: String(p.name || "").trim() || "Kisan", role: p.role || "",
+    districtId: p.districtId || p.district || "", shopName: p.shopName || "", since: today(), active: true });
+}
+$("b_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.big) { const r = badgeReqs.find(x => x.id === t.dataset.big); if (r) window.open().document.write(`<img src="${esc(r.photo)}" style="max-width:100%">`); }
+  if (t.dataset.bok) {
+    const r = badgeReqs.find(x => x.id === t.dataset.bok); if (!r) return;
+    if (!r.uid) return flash("Is darkhwast mein user id nahi.", false);
+    try { await makeVerified(r.uid, r); await deleteDoc(doc(db, "badge_requests", r.id));
+      flash("Neela tick lag gaya ✅ (app refresh par nazar aayega)"); loadBadges(); }
+    catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.bno && confirm("Ye darkhwast reject (delete) karein?")) {
+    try { await deleteDoc(doc(db, "badge_requests", t.dataset.bno)); flash("Reject ho gayi."); loadBadges(); }
+    catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+$("v_rows").onclick = async (e) => {
+  const id = e.target.dataset.vdel;
+  if (id && confirm("Is user ka neela tick hata dein?")) {
+    try { await deleteDoc(doc(db, "verified", id)); flash("Tick hata diya."); loadBadges(); }
+    catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+
+
+// ---------- products (shop owners) ----------
+let prodReqs = [], prods = [];
+const shopName = (id) => (shops.find(x => x.id === id) || {}).name || "(dukan hata di gayi)";
+async function loadProducts() {
+  if (!shops.length) await loadShops().catch(() => {});
+  const [rq, pd] = await Promise.all([getDocs(collection(db, "product_requests")), getDocs(collection(db, "products"))]);
+  prodReqs = rq.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending")
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  prods = pd.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => shopName(a.supplierId).localeCompare(shopName(b.supplierId)));
+  const money = (p, u) => typeof p === "number" ? `Rs ${p.toLocaleString("en-PK")}${u ? " / " + esc(u) : ""}` : "—";
+  $("pr_rows").innerHTML = prodReqs.map(r => `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td><td>${esc(shopName(r.supplierId))}</td>
+    <td><b>${esc(r.name)}</b>${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ""}</td><td>${money(r.price, r.unit)}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-pok="${r.id}">✅ Approve</button> <button class="btn red sm" data-pno="${r.id}">Reject</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
+  $("pd_rows").innerHTML = prods.map(p => `<tr><td>${esc(shopName(p.supplierId))}</td><td><b>${esc(p.name)}</b>${p.note ? `<br><span class="muted">${esc(p.note)}</span>` : ""}</td>
+    <td>${money(p.price, p.unit)}</td><td><button class="btn red sm" data-pdel="${p.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="4" class="muted">Abhi koi product nahi.</td></tr>`;
+  const c = $("reqCount"), n = reqs.length + prodReqs.length; c.textContent = n; c.style.display = n ? "" : "none";
+}
+$("pr_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.pok) {
+    const r = prodReqs.find(x => x.id === t.dataset.pok); if (!r) return;
+    const data = { supplierId: r.supplierId, name: r.name, unit: r.unit || "", note: r.note || "", ownerUid: r.ownerUid || "",
+      active: true, updatedAt: new Date().toISOString() };
+    if (typeof r.price === "number") data.price = r.price;
+    try { await addDoc(collection(db, "products"), data); await deleteDoc(doc(db, "product_requests", r.id));
+      flash("Product approve ho gayi ✅"); loadProducts(); }
+    catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.pno && confirm("Ye darkhwast reject (delete) karein?")) {
+    try { await deleteDoc(doc(db, "product_requests", t.dataset.pno)); loadProducts(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+$("pd_rows").onclick = async (e) => {
+  const id = e.target.dataset.pdel;
+  if (id && confirm("Ye product delete karein?")) {
+    try { await deleteDoc(doc(db, "products", id)); loadProducts(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+
+// ---------- team (reporters / shop owners) ----------
+let team = [], teamUser = null;
+async function loadTeam() {
+  if (!shops.length) await loadShops().catch(() => {});
+  const snap = await getDocs(collection(db, "staff"));
+  team = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  $("tm_districts").innerHTML = DISTRICTS.map(d => `<option value="${d[0]}">${esc(d[2])} – ${esc(d[1])}</option>`).join("");
+  $("tm_shop").innerHTML = shops.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
+  $("tm_rows").innerHTML = team.map(m => `<tr><td><b>${esc(m.name || "—")}</b><br><span class="muted">${esc(m.email || "")}</span></td>
+    <td>${m.role === "shop" ? "🏪 Dukandaar" : (m.role === "broker" ? "🤝 Broker" : "📝 Mandi reporter")}</td>
+    <td>${m.role === "shop" ? esc(shopName(m.supplierId)) : (m.role === "broker" ? "Brokers tab dekhein" : (m.districts || []).map(d => esc(name(DISTRICTS, d)[2] || d)).join(", "))}</td>
+    <td><span class="pill ${m.active === false ? "off" : ""}">${m.active === false ? "Band" : "Active"}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-mtog="${m.id}">${m.active === false ? "Chalu" : "Band"} karein</button>
+      <button class="btn red sm" data-mdel="${m.id}">Hatayen</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">Abhi team mein koi nahi.</td></tr>`;
+}
+function fillTeamUsers() {
+  $("tm_users").innerHTML = users.filter(u => u.provider && u.provider !== "anonymous")
+    .map(u => `<option value="${esc(u.email || u.name || u.id)}">${esc(u.name || "")} ${esc(ROLES[u.role] || "")}</option>`).join("");
+}
+$("tm_user").addEventListener("focus", fillTeamUsers);
+$("tm_user").addEventListener("input", () => {
+  const q = $("tm_user").value.trim().toLowerCase();
+  teamUser = users.find(u => u.provider && u.provider !== "anonymous" && [u.email, u.name, u.id].some(v => String(v || "").toLowerCase() === q)) || null;
+  $("tm_pick").textContent = teamUser ? `✅ ${teamUser.name || ""} (${teamUser.email || teamUser.id}) – ${name(DISTRICTS, teamUser.district)[2] || ""}` : (q ? "User nahi mila – pehle woh app mein login kare." : "");
+});
+$("tm_role").onchange = () => { const shop = $("tm_role").value === "shop";
+  $("tm_shopBox").classList.toggle("hide", !shop); $("tm_distBox").classList.toggle("hide", shop); };
+$("tm_save").onclick = async () => {
+  if (!teamUser) return flash("Pehle list se user chunein.", false);
+  const role = $("tm_role").value;
+  const data = { name: teamUser.name || "", email: teamUser.email || "", role, active: true, updatedAt: new Date().toISOString() };
+  if (role === "reporter") {
+    data.districts = [...$("tm_districts").selectedOptions].map(o => o.value);
+    if (!data.districts.length) return flash("Kam az kam aik zila chunein.", false);
+  } else {
+    data.supplierId = $("tm_shop").value;
+    if (!data.supplierId) return flash("Dukan chunein (pehle Dukanen tab mein dukan bani ho).", false);
+  }
+  try { await setDoc(doc(db, "staff", teamUser.id), data); flash("Team mein add ho gaya ✅ (app mein More → dobara kholein)");
+    $("tm_user").value = ""; teamUser = null; $("tm_pick").textContent = ""; loadTeam(); }
+  catch (err) { flash("Error: " + err.message, false); }
+};
+$("tm_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.mtog) { const m = team.find(x => x.id === t.dataset.mtog); if (!m) return;
+    try { await updateDoc(doc(db, "staff", m.id), { active: m.active === false }); loadTeam(); } catch (err) { flash("Error: " + err.message, false); } }
+  if (t.dataset.mdel && confirm("Is bande ko team se hata dein?")) {
+    try { await deleteDoc(doc(db, "staff", t.dataset.mdel)); loadTeam(); } catch (err) { flash("Error: " + err.message, false); } }
+};
+
+
+// ---------- brokers ----------
+let brokerReqs = [], brokers = [], reports = [];
+const cropList = (a) => (Array.isArray(a) ? a : []).map(c => (CROPS.find(x => x[0] === c) || [c, c])[1]).join(", ");
+const PLACES = { mandi: "Mandi", shop: "Apni dukan", both: "Dono" };
+const placeOf = (b) => PLACES[b.place] ? b.place : "mandi"; // older brokers: mandi
+let brFilter = "all";
+const brokerWhere = (b) => { const p = placeOf(b); return [p !== "mandi" ? [b.village, b.city].filter(Boolean).join(", ") : "", p !== "shop" && b.mandi ? b.mandi + (/mandi|منڈی/i.test(b.mandi) ? "" : " mandi") : ""].filter(Boolean).join(" + "); };
+// lat/lng = dukan (ya mandi, agar sirf mandi mein ho); mandiLat/mandiLng = "Dono" walon ki mandi.
+const shopMissing = (b) => placeOf(b) !== "mandi" && typeof b.lat !== "number";
+const mandiMissing = (b) => placeOf(b) === "mandi" ? typeof b.lat !== "number" : placeOf(b) === "both" && typeof b.mandiLat !== "number";
+const locMissing = (b) => shopMissing(b) || mandiMissing(b);
+function brokerLoc(b) {
+  const p = placeOf(b), one = (t, miss, la, lo) => `<div style="white-space:nowrap">${t}: ${miss ? `<span style="color:#8A5200;font-weight:600">baqi</span>` : `<a href="${mapLink(la, lo)}" target="_blank" rel="noopener">Map ✓</a>`}</div>`;
+  return (p !== "mandi" ? one("Dukan", shopMissing(b), b.lat, b.lng) : "") + (p !== "shop" ? one("Mandi", mandiMissing(b), p === "both" ? b.mandiLat : b.lat, p === "both" ? b.mandiLng : b.lng) : "");
+}
+$("br_chips").onclick = (e) => { const k = e.target.dataset.brf; if (k) { brFilter = k; showBrokers(); } };
+$("br_rows").onchange = async (e) => {
+  const b = brokers.find(x => x.id === e.target.dataset.brplace); if (!b) return;
+  const to = e.target.value, from = placeOf(b), up = { place: to };
+  // The saved location moves to the right place (one point = lat/lng, "both" = shop there, mandi apart).
+  if (from === "mandi" && to === "both" && typeof b.lat === "number") Object.assign(up, { mandiLat: b.lat, mandiLng: b.lng, lat: deleteField(), lng: deleteField() });
+  if (from === "both" && to === "mandi") Object.assign(up, typeof b.mandiLat === "number" ? { lat: b.mandiLat, lng: b.mandiLng } : { lat: deleteField(), lng: deleteField() }, { mandiLat: deleteField(), mandiLng: deleteField() });
+  if (from === "both" && to === "shop") Object.assign(up, { mandiLat: deleteField(), mandiLng: deleteField() });
+  if ((from === "mandi" && to === "shop") || (from === "shop" && to === "mandi")) Object.assign(up, { lat: deleteField(), lng: deleteField() });
+  try { await updateDoc(doc(db, "brokers", b.id), up); flash("Badal gaya ✅"); } catch (err) { flash("Error: " + err.message, false); }
+  loadBrokers();
+};
+async function loadBrokers() {
+  const [rq, br, rp] = await Promise.all([getDocs(collection(db, "broker_requests")), getDocs(collection(db, "brokers")), getDocs(collection(db, "reports"))]);
+  brokerReqs = rq.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending")
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  brokers = br.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.firm || a.name).localeCompare(String(b.firm || b.name)));
+  reports = rp.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  showBrokers();
+}
+function showBrokers() {
+  const repBy = {};
+  for (const r of reports) (repBy[r.brokerId] = repBy[r.brokerId] || new Set()).add(r.uid || r.id);
+  const c = $("brokerCount"), n = brokerReqs.length + reports.length; c.textContent = n; c.style.display = n ? "" : "none";
+  const ph = (p) => digits(p) ? `<a href="tel:${digits(p)}">📞 ${esc(p)}</a>` : "";
+  $("br_rq").innerHTML = brokerReqs.map(r => `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
+    <td><b>${esc(r.firm)}</b><br>${esc(r.name)}<br><span class="muted">${esc(r.email || "")}</span></td>
+    <td><b>${PLACES[r.place] || PLACES.mandi}</b><br>${esc(brokerWhere(r))}<br><span class="muted">${esc([r.tehsil, name(DISTRICTS, r.districtId)[2]].filter(Boolean).join(", "))}</span><br><span class="muted">${esc(r.address || "")}</span></td>
+    <td>${esc(cropList(r.crops))}${r.openFrom ? `<br><span class="muted">🕘 ${esc(r.openFrom)}–${esc(r.openTo || "")}</span>` : ""}</td>
+    <td style="white-space:nowrap">${ph(r.phone)}${r.hasWhatsapp === false ? `<br><span class="muted">WhatsApp: Nahi</span>` : (r.whatsapp ? `<br>WA: ${esc(r.whatsapp)}` : `<br><span class="muted">WA: isi number par</span>`)}</td>
+    <td>${brokerLoc(r)}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-brok="${r.id}">✅ Approve</button> <button class="btn red sm" data-brno="${r.id}">Reject</button></td></tr>`).join("")
+    || `<tr><td colspan="7" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
+  const now = Date.now();
+  const kinds = { all: ["Sab", () => true], mandi: ["Mandi", b => placeOf(b) === "mandi"], shop: ["Apni dukan", b => placeOf(b) === "shop"], both: ["Dono", b => placeOf(b) === "both"], loc: ["Location baqi", locMissing], off: ["Chhupe hue", b => b.active === false] };
+  $("br_chips").innerHTML = Object.entries(kinds).map(([k, [t, f]]) => `<button type="button" data-brf="${k}" class="${brFilter === k ? "on" : ""}">${t} ${brokers.filter(f).length}</button>`).join("");
+  $("br_rows").innerHTML = brokers.filter(kinds[brFilter][1]).map(b => {
+    const rates = Object.entries(b.rates || {}).filter(([, v]) => v && v.t && now - Date.parse(v.t) < 48 * 3600e3)
+      .map(([k, v]) => `${esc((CROPS.find(x => x[0] === k) || [k, k])[1])}: Rs ${Number(v.p).toLocaleString("en-PK")}`).join("<br>");
+    return `<tr><td><b>${esc(b.firm || "")}</b>${b.verified ? " ✔️" : ""}<br>${esc(b.name)}</td>
+    <td><select data-brplace="${b.id}" style="width:auto;padding:5px 8px;font-size:13.5px">${Object.entries(PLACES).map(([k, t]) => `<option value="${k}" ${placeOf(b) === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <br>${esc(brokerWhere(b))}<br><span class="muted">${esc([b.tehsil, name(DISTRICTS, b.districtId)[2]].filter(Boolean).join(", "))}</span></td>
+    <td>${brokerLoc(b)}${typeof b.lat === "number" || typeof b.mandiLat === "number" ? `<br><button class="btn sec sm" data-brloc="${b.id}" title="Purani location hat jayegi, broker ko app mein dobara lagane ka paigham jayega">Dobara mangein</button>` : ""}</td>
+    <td>${rates || `<span class="muted">—</span>`}</td><td style="white-space:nowrap">${ph(b.phone)}</td>
+    <td><span class="pill ${b.active === false ? "off" : ""}">${b.active === false ? "Chhupa" : "Active"}</span>
+      ${(repBy[b.id]?.size || 0) >= 3 ? `<br><span class="pill off" title="3+ logon ki shikayat: app mein khud chhup gaya">🙈 ${repBy[b.id].size} shikayatein – app mein chhupa</span>` : (repBy[b.id]?.size ? `<br><span class="muted">⚠️ ${repBy[b.id].size} shikayat</span>` : "")}
+      ${b.hasWhatsapp === false ? `<br><span class="muted">WhatsApp: Nahi</span>` : ""}${b.openFrom ? `<br><span class="muted">🕘 ${esc(b.openFrom)}–${esc(b.openTo || "")}</span>` : ""}</td>
+    <td><button class="btn sm" data-brpro="${b.id}" ${brokerPromo(b.id) ? "disabled" : ""}>${brokerPromo(b.id) ? "📣 Promotion chal rahi hai" : "📣 Promotion mein lagayen"}</button>
+      <button class="btn sec sm" data-brver="${b.id}">${b.verified ? "Tick hatayen" : "✔ Verified"}</button>
+      <button class="btn sec sm" data-brtog="${b.id}">${b.active === false ? "Dikhayen" : "Chhupayen"}</button>
+      <button class="btn red sm" data-brdel="${b.id}">Delete</button></td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="muted">Is mein koi broker nahi.</td></tr>`;
+  $("br_rep").innerHTML = reports.map(r => `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td><td>${esc(r.brokerName || r.brokerId)}</td>
+    <td>${esc(r.reason)}</td><td style="white-space:nowrap"><button class="btn red sm" data-rpdel="${r.id}">Hatayen</button>
+      <button class="btn sec sm" data-rpall="${esc(r.brokerId)}" title="Is broker ki sab shikayatein hata dein (wapis list mein aa jayega)">Sab hatayen + wapis dikhayen</button></td></tr>`).join("")
+    || `<tr><td colspan="4" class="muted">Koi shikayat nahi.</td></tr>`;
+}
+$("br_rq").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.brok) {
+    const r = brokerReqs.find(x => x.id === t.dataset.brok); if (!r || !r.uid) return;
+    const data = { name: r.name || "", firm: r.firm || "", mandi: r.mandi || "", districtId: r.districtId || "", crops: r.crops || [],
+      phone: r.phone || "", whatsapp: r.whatsapp || "", hasWhatsapp: r.hasWhatsapp !== false, openFrom: r.openFrom || "", openTo: r.openTo || "",
+      address: r.address || "", verified: false, active: true, rates: {}, ratesAt: "", since: today(),
+      place: PLACES[r.place] ? r.place : "mandi", tehsil: r.tehsil || "", city: r.city || "", village: r.village || "" };
+    if (typeof r.lat === "number" && typeof r.lng === "number") { data.lat = r.lat; data.lng = r.lng; }
+    if (typeof r.mandiLat === "number" && typeof r.mandiLng === "number") { data.mandiLat = r.mandiLat; data.mandiLng = r.mandiLng; }
+    try {
+      await setDoc(doc(db, "brokers", r.uid), data);
+      await setDoc(doc(db, "staff", r.uid), { name: r.name || "", email: r.email || "", role: "broker", active: true, updatedAt: new Date().toISOString() });
+      await deleteDoc(doc(db, "broker_requests", r.id));
+      flash("Broker approve ho gaya ✅"); loadBrokers(); loadTeam();
+    } catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.brno && confirm("Ye darkhwast reject (delete) karein?")) {
+    try { await deleteDoc(doc(db, "broker_requests", t.dataset.brno)); loadBrokers(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+// ---------- promotion: kitne km tak ----------
+const TOWNS = [["Abbottabad",34.1688,73.2215],["Abdul Hakim",30.553,72.128],["Ahmadpur East",29.143,71.258],["Alipur",29.382,70.911],["Alipur Chatha",32.267,73.815],["Allai",34.83,73.06],["Arifwala",30.291,73.066],["Astore",35.366,74.857],["Attock",33.7667,72.3667],["Awaran",26.456,65.231],["Badin",24.656,68.837],["Badomalhi",31.99,74.664],["Bagh",33.981,73.776],["Bahawalnagar",29.998,73.253],["Bahawalpur",29.398,71.675],["Bajaur",34.68,71.53],["Bannu",32.9889,70.6056],["Barkhan",29.897,69.525],["Basirpur",30.578,73.839],["Batagram",34.678,73.023],["Bhakkar",31.627,71.065],["Bhalwal",32.266,72.898],["Bhimber",32.975,74.079],["Buner",34.51,72.48],["Burewala",30.167,72.65],["Central Dir",34.99,71.86],["Chagai",28.888,64.406],["Chak Jhumra",31.568,73.183],["Chakwal",32.933,72.854],["Chaman",30.921,66.451],["Charsadda",34.1453,71.7308],["Chichawatni",30.53,72.692],["Chiniot",31.721,72.978],["Chishtian",29.797,72.858],["Choa Saidan Shah",32.72,72.986],["Chunian",30.966,73.979],["Dadu",26.7319,67.775],["Daska",32.324,74.35],["Depalpur",30.67,73.653],["Dera Bugti",29.03,69.15],["Dera Ghazi Khan",30.046,70.64],["Dera Ismail Khan",31.8314,70.9019],["Diamer",35.42,74.1],["Dinga",32.641,73.72],["Duki",30.153,68.572],["Dunyapur",29.803,71.743],["Eminabad",32.042,74.26],["Faisalabad",31.416,73.09],["Farooqabad",31.75,73.8],["Fatehpur",31.178,71.205],["Fort Abbas",29.193,72.855],["Ghakhar Mandi",32.303,74.146],["Ghanche",35.16,76.33],["Ghizer",36.17,73.76],["Ghotki",28.006,69.316],["Gilgit",35.9208,74.308],["Gojra",31.149,72.683],["Gujar Khan",33.254,73.304],["Gujranwala",32.156,74.187],["Gujrat",32.574,74.075],["Gwadar",25.1264,62.3225],["Hafizabad",32.071,73.688],["Hangu",33.531,71.059],["Haripur",33.9946,72.9106],["Harnai",30.1,67.94],["Haroonabad",29.612,73.138],["Hasan Abdal",33.82,72.69],["Hasilpur",29.692,72.546],["Hattian Bala",34.17,73.74],["Haveli",33.88,74.09],["Haveli Lakha",30.451,73.694],["Hazro",33.91,72.492],["Hub",25.05,66.89],["Hujra Shah Muqeem",30.742,73.823],["Hunza",36.31,74.62],["Hyderabad",25.396,68.3578],["Islamabad",33.6844,73.0479],["Jacobabad",28.2769,68.4514],["Jafarabad",28.37,68.35],["Jahanian",30.039,71.817],["Jalalpur Jattan",32.641,74.206],["Jalalpur Pirwala",29.505,71.222],["Jampur",29.642,70.595],["Jamshoro",25.43,68.28],["Jaranwala",31.333,73.419],["Jauharabad",32.29,72.282],["Jhal Magsi",28.61,67.49],["Jhang",31.27,72.317],["Jhelum",32.934,73.731],["Kabirwala",30.405,71.863],["Kacha Khuh",30.395,72.13],["Kachhi",29.47,67.65],["Kahror Pacca",29.624,71.914],["Kalat",29.027,66.59],["Kalurkot",32.155,71.266],["Kamalia",30.727,72.646],["Kamoke",31.975,74.223],["Kanganpur",30.765,74.123],["Karachi Central",24.93,67.04],["Karachi East",24.9,67.1],["Karachi South",24.86,67.01],["Karachi West",24.95,66.98],["Karak",33.116,71.093],["Karezat",30.62,67.3],["Kashmore",28.245,69.18],["Kassowal",30.48,72.53],["Kasur",31.119,74.45],["Keamari",24.83,66.97],["Kech",26.0023,63.044],["Khairpur",27.5295,68.7592],["Khairpur Tamewali",29.581,72.238],["Khanewal",30.302,71.932],["Khanpur",28.647,70.657],["Kharan",28.583,65.416],["Kharmang",34.93,76.05],["Khudian",30.99,74.28],["Khushab",32.2967,72.3525],["Khuzdar",27.8,66.6167],["Khyber",34.0,71.35],["Kohat",33.5869,71.4429],["Kohlu",29.896,69.253],["Kolai-Palas",35.03,73.15],["Korangi",24.83,67.13],["Kot Addu",30.469,70.967],["Kot Chutta",29.883,70.65],["Kot Lakhpat",31.465,74.34],["Kot Momin",32.188,73.03],["Kot Radha Kishan",31.171,74.101],["Kotli",33.518,73.902],["Kurram",33.8996,70.1012],["Lahore",31.558,74.351],["Lahore (Multan Road)",31.47,74.26],["Lahore (Singhpura)",31.583,74.36],["Lakki Marwat",32.607,70.911],["Lala Musa",32.701,73.957],["Lalian",31.825,72.801],["Larkana",27.557,68.2264],["Lasbela",25.807,66.622],["Layyah",30.961,70.939],["Liaquatpur",28.935,70.945],["Lodhran",29.534,71.632],["Loralai",30.3705,68.598],["Lower Chitral",35.851,71.786],["Lower Dir",34.84,71.84],["Lower Kohistan",35.03,72.95],["Lower South Waziristan",32.3,69.57],["Mailsi",29.801,72.174],["Malakand",34.6178,71.9725],["Malakwal",32.554,73.213],["Malir",24.95,67.2],["Mamu Kanjan",30.83,72.799],["Manawala",31.588,73.689],["Mandi Bahauddin",32.587,73.491],["Mansehra",34.33,73.2],["Mardan",34.1986,72.0404],["Mastung",29.7997,66.8455],["Matiari",25.597,68.446],["Mian Channu",30.441,72.357],["Mianwali",32.578,71.528],["Minchinabad",30.164,73.569],["Mirpur",33.148,73.751],["Mirpur Khas",25.5276,69.0111],["Mitha Tiwana",32.245,72.106],["Mohmand",34.33,71.4],["Multan",30.197,71.478],["Muridke",31.803,74.258],["Murree",33.907,73.3943],["Musakhel",30.86,69.82],["Muzaffarabad",34.37,73.471],["Muzaffargarh",30.073,71.194],["Nagar",36.26,74.7],["Nankana Sahib",31.45,73.707],["Narang Mandi",31.904,74.516],["Narowal",32.102,74.873],["Nasirabad",28.547,68.223],["Naushahro Feroze",26.8401,68.1227],["Neelum",34.58,73.9],["North Waziristan",33.0,70.07],["Nowshera",34.0153,71.9747],["Nowshera Virkan",31.963,73.971],["Nushki",29.555,66.022],["Okara",30.81,73.452],["Orakzai",33.67,70.96],["Pakpattan",30.343,73.389],["Panjgur",26.964,64.094],["Pasrur",32.263,74.663],["Pattoki",31.02,73.853],["Peshawar",34.0151,71.5249],["Phool Nagar",31.202,73.949],["Phularwan",32.36,73.0],["Pinanwal",32.6,73.2],["Pindi Bhattian",31.898,73.273],["Piplan",32.285,71.36],["Pir Mahal",30.767,72.435],["Pishin",30.581,66.995],["Poonch",33.8578,73.7604],["Qadirpur Raan",30.292,71.672],["Qambar Shahdadkot",27.586,68.001],["Qila Didar Singh",32.135,74.01],["Qila Saifullah",30.7,68.36],["Qilla Abdullah",30.73,66.66],["Quaidabad",32.33,71.917],["Quetta",30.1798,66.975],["Rahim Yar Khan",28.42,70.303],["Raiwind",31.249,74.215],["Rajanpur",29.104,70.33],["Rawalpindi",33.597,73.048],["Renala Khurd",30.879,73.599],["Sadiqabad",28.309,70.127],["Safdarabad",31.67,73.55],["Sahiwal",30.666,73.102],["Sambrial",32.478,74.353],["Samundri",31.063,72.955],["Sanghar",26.0465,68.9481],["Sangla Hill",31.717,73.383],["Sarai Alamgir",32.905,73.755],["Sargodha",32.086,72.674],["Shah Jiwana",31.52,72.17],["Shaheed Benazirabad",26.2442,68.41],["Shakargarh",32.264,75.16],["Shangla",34.9014,72.6439],["Shehr Sultan",29.575,71.022],["Sheikhupura",31.713,73.986],["Sherani",31.3,69.85],["Shigar",35.42,75.73],["Shikarpur",27.9556,68.6382],["Shorkot",30.83,72.08],["Shujabad",29.881,71.293],["Sialkot",32.493,74.531],["Sibi",29.543,67.877],["Sillanwali",31.825,72.541],["Skardu",35.2971,75.6333],["Sohbatpur",28.52,68.54],["Sudhnoti",33.715,73.686],["Sujawal",24.606,68.071],["Sukheke",31.865,73.509],["Sukkur",27.7052,68.8574],["Surab",28.49,66.26],["Swabi",34.12,72.47],["Swat",34.77,72.36],["Talagang",32.928,72.416],["Tandlianwala",31.034,73.133],["Tando Allahyar",25.46,68.719],["Tando Muhammad Khan",25.123,68.535],["Tank",32.217,70.383],["Taunsa",30.7043,70.6505],["Taunsa Sharif",30.704,70.651],["Tharparkar",24.74,69.8],["Thatta",24.7461,67.9243],["Toba Tek Singh",30.971,72.483],["Torghar",34.62,72.93],["Umerkot",25.3616,69.7363],["Upper Chitral",36.27,72.25],["Upper Dir",35.2058,71.8761],["Upper Kohistan",35.29,73.29],["Upper South Waziristan",32.45,69.85],["Upper Swat",34.93,72.47],["Usta Muhammad",28.18,68.04],["Vehari",30.044,72.356],["Warburton",31.55,73.83],["Washuk",27.73,64.79],["Wazirabad",32.443,74.12],["Yazman",29.121,71.745],["Zhob",31.3417,69.4486],["Ziarat",30.382,67.725]];
+function kmBetween(a, b, c, d) {
+  const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+}
+const nearTown = (la, lo) => TOWNS.reduce((m, t) => { const k = kmBetween(la, lo, t[1], t[2]); return k < m[1] ? [t[0], k] : m; }, ["", 1e9])[0];
+// Google Maps ka poora link, "30.67, 73.65", ya shehar ka naam -> {lat, lng}; warna {err}.
+function readPlace(text) {
+  let t = String(text || "").trim(); if (!t) return { err: "" };
+  const town = TOWNS.find(x => x[0].toLowerCase() === t.toLowerCase()); if (town) return { lat: town[1], lng: town[2] };
+  if (/goo\.gl\//i.test(t)) return { err: "Chhota link nahi chalta. Isay browser mein kholein, phir upar address bar ka poora link copy karein. Ya sirf shehar ka naam likhein." };
+  try { t = decodeURIComponent(t); } catch (e) {}
+  const N = "(-?\\d{1,3}\\.\\d+)", m = t.match(new RegExp("!3d" + N + "!4d" + N)) || t.match(new RegExp("[?&](?:q|query|ll|destination|center)=(?:loc:)?" + N + ",[\\s+]*" + N))
+    || t.match(new RegExp("@" + N + "," + N)) || t.match(new RegExp("(?:^|/)" + N + ",[\\s+]*" + N));
+  if (!m) return { err: "Jagah nahi mili. Google Maps ka poora link, ya list se shehar ka naam likhein." };
+  const lat = +m[1], lng = +m[2];
+  return lat > 22 && lat < 38 && lng > 60 && lng < 78 ? { lat, lng } : { err: "Ye jagah Pakistan se bahar hai." };
+}
+const rangeText = (x) => x.km > 0 ? `${x.km} km<br><span class="muted">${esc(nearTown(x.lat, x.lng))}</span>` : "Poora Pakistan";
+// The question under every promotion form. get() = fields to save, or null (and a message).
+function rangeBox(id) {
+  const box = $(id); let pick = "20", fixed = null, who = "";
+  box.innerHTML = `<div class="rg_place"><label>Dukan ki jagah * (Google Maps ka link, ya shehar ka naam)</label><input class="rg_in" list="rg_towns" autocomplete="off" placeholder="Link paste karein, ya Depalpur"></div>
+    <div class="rg_auto hide" style="background:#e8f5e9;border-radius:10px;padding:10px 12px">📍 <span class="rg_who"></span> <button type="button" class="btn sec sm" data-rgown="1">Jagah khud likhein</button></div>
+    <label style="margin-top:12px;font-weight:700">Kitne kilometer tak dikhani hai?</label>
+    <div class="chips rg_chips" role="group">${[["10", "10 km"], ["20", "20 km"], ["30", "30 km"], ["50", "50 km"], ["own", "Custom"], ["all", "Poora Pakistan"]].map(([v, n]) => `<button type="button" class="btn sec sm" data-km="${v}">${n}</button>`).join(" ")}</div>
+    <div class="rg_own hide" style="margin-top:8px"><input class="rg_num" type="number" min="1" max="500" value="25" style="width:110px;display:inline-block"> km <span class="muted">1 se 500 tak koi bhi number likhein</span></div>
+    <p class="rg_say" style="background:#e8f5e9;border-radius:10px;padding:10px 12px;margin:10px 0 0"></p>`;
+  const q = (c) => box.querySelector(c), place = () => fixed || readPlace(q(".rg_in").value);
+  const kmNow = () => pick === "own" ? Number(q(".rg_num").value) : Number(pick);
+  const okKm = (k) => Number.isInteger(k) && k >= 1 && k <= 500;
+  function show() {
+    box.querySelectorAll("[data-km]").forEach(b => { const on = b.dataset.km === pick; b.classList.toggle("sec", !on); b.setAttribute("aria-pressed", on); b.style.cssText = on ? "background:#2e7d32;color:#fff;border-color:#2e7d32" : ""; });
+    q(".rg_own").classList.toggle("hide", pick !== "own"); q(".rg_place").classList.toggle("hide", pick === "all" || !!fixed);
+    q(".rg_auto").classList.toggle("hide", pick === "all" || !fixed);
+    if (fixed) q(".rg_who").innerHTML = `Location khud aa gayi: <b>${esc(nearTown(fixed.lat, fixed.lng))}</b>${who ? ` (${esc(who)} ne khud di thi)` : ""}`;
+    const p = place(), k = kmNow();
+    q(".rg_say").innerHTML = pick === "all" ? "Poore Pakistan mein sab ko dikhegi."
+      : !okKm(k) ? "Kilometer 1 se 500 tak likhein."
+      : typeof p.lat !== "number" ? esc(p.err || "Pehle dukan ki jagah likhein.")
+      : `Dukan (<b>${esc(nearTown(p.lat, p.lng))}</b>) ke gird <b>${k} km</b> ke andar walon ko dikhegi. Bahar kisi ko nahi. <a href="${mapLink(p.lat, p.lng)}" target="_blank" rel="noopener">Map par dekhein</a>`;
+  }
+  box.addEventListener("input", show);
+  box.addEventListener("click", (e) => {
+    if (e.target.dataset.rgown) { q(".rg_in").value = `${fixed.lat}, ${fixed.lng}`; fixed = null; show(); q(".rg_in").select(); return; }
+    const v = e.target.dataset.km; if (v) { pick = v; show(); if (v === "own") q(".rg_num").select(); } });
+  return {
+    // x = saved promotion, at = known place of a broker
+    set(x, at, name) {
+      // A place typed by hand for this promotion stays.
+      fixed = at && (!x || typeof x.lat !== "number" || kmBetween(x.lat, x.lng, at.lat, at.lng) < 0.05) ? at : null; who = name || ""; q(".rg_num").value = 25;
+      q(".rg_in").value = x && typeof x.lat === "number" ? `${x.lat}, ${x.lng}` : "";
+      pick = !x ? "20" : !(x.km > 0) ? "all" : ["10", "20", "30", "50"].includes(String(x.km)) ? String(x.km) : "own";
+      if (pick === "own") q(".rg_num").value = x.km;
+      show();
+    },
+    // Another shop/broker was chosen: only the place changes, not the km.
+    place(at, name) { fixed = at || null; who = name || ""; q(".rg_in").value = ""; show(); },
+    get() {
+      if (pick === "all") return {};
+      const k = kmNow(), p = place();
+      if (!okKm(k)) { flash("Kilometer 1 se 500 tak likhein.", false); return null; }
+      if (typeof p.lat !== "number") { flash(p.err || "Dukan ki jagah lazmi hai (ya Poora Pakistan chunein).", false); return null; }
+      return { lat: p.lat, lng: p.lng, km: k };
+    },
+  };
+}
+document.body.insertAdjacentHTML("beforeend", `<datalist id="rg_towns">${TOWNS.map(x => `<option value="${esc(x[0])}">`).join("")}</datalist>`);
+const pRange = rangeBox("p_range"), bpRange = rangeBox("bp_range");
+// The place of a broker: his shop, else his mandi.
+const brokerAt = (b) => typeof b.lat === "number" && typeof b.lng === "number" ? { lat: b.lat, lng: b.lng }
+  : typeof b.mandiLat === "number" && typeof b.mandiLng === "number" ? { lat: b.mandiLat, lng: b.mandiLng } : null;
+
+// ---------- promotion: kis ki hai ----------
+let pOwner = null; // { kind: "broker" | "shop", x }
+const ownerName = (o) => o.kind === "broker" ? o.x.firm || o.x.name || "" : o.x.name || "";
+const ownerAt = (o) => o.kind === "broker" ? brokerAt(o.x) : typeof o.x.lat === "number" && typeof o.x.lng === "number" ? { lat: o.x.lat, lng: o.x.lng } : null;
+function ownerList() {
+  const seen = {};
+  return [...shops.filter(x => x.active !== false).map(x => ({ kind: "shop", x })), ...brokers.filter(x => x.active !== false).map(x => ({ kind: "broker", x }))].map(o => {
+    let label = `${ownerName(o)} (${[o.kind === "shop" ? "dukan" : "broker", o.x.tehsil || name(DISTRICTS, o.x.districtId)[2]].filter(Boolean).join(", ")})`;
+    seen[label] = (seen[label] || 0) + 1; if (seen[label] > 1) label += " " + (o.x.phone || seen[label]);
+    return { ...o, label };
+  });
+}
+function fillOwners() { $("p_owners").innerHTML = ownerList().map(o => `<option value="${esc(o.label)}">`).join(""); }
+function ownerNote() {
+  const o = pOwner;
+  $("p_ownerInfo").textContent = !o ? "Dukan ya broker app mein nahi hai to khali chhor dein, sab kuch khud likhein."
+    : ownerAt(o) ? "" : `${ownerName(o)} ne apni location nahi di. Neeche jagah khud likhein.`;
+}
+function chooseOwner(o) {
+  pOwner = o; ownerNote();
+  if (!o) return pRange.place(null);
+  const x = o.x;
+  $("p_owner").value = (ownerList().find(y => y.kind === o.kind && y.x.id === x.id) || {}).label || ownerName(o);
+  $("p_title").value = ownerName(o).slice(0, 60);
+  $("p_body").value = (o.kind === "broker" ? ["Broker", brokerWhere(x).split(" + ")[0]].filter(Boolean).join(", ") : x.address || "").slice(0, 200);
+  $("p_phone").value = x.phone || ""; $("p_wa").value = x.hasWhatsapp === false ? "" : x.whatsapp || "";
+  pRange.place(ownerAt(o), ownerName(o));
+}
+$("p_owner").onfocus = fillOwners;
+$("p_owner").oninput = () => {
+  const v = $("p_owner").value.trim(), o = ownerList().find(y => y.label === v);
+  if (o) chooseOwner(o); else if (pOwner) chooseOwner(null);
+};
+$("p_owner").onchange = () => { if ($("p_owner").value.trim() && !pOwner) $("p_ownerInfo").textContent = "Ye naam list mein nahi mila. List se chunein, ya khali chhor kar neeche khud likhein."; };
+// The shop / broker of a saved promotion.
+function promoOwner(p) {
+  const b = p.brokerUid && brokers.find(y => y.id === p.brokerUid); if (b) return { kind: "broker", x: b };
+  const h = p.shopId && shops.find(y => y.id === p.shopId); return h ? { kind: "shop", x: h } : null;
+}
+// Button in the list of shops: a new promotion, or the running one.
+function shopPromo(x) {
+  const d = today(), old = promos.find(p => p.shopId === x.id && p.active !== false && (!p.endDate || p.endDate >= d));
+  openTab("promo");
+  if (old) { openPromo(old); return flash("Is dukan ki promotion pehle se lagi hai, yahan badal lein."); }
+  resetPromo(); chooseOwner({ kind: "shop", x });
+}
+
+// A broker's running or coming promotion (promotions are loaded before the brokers).
+function brokerPromo(uid) { const d = today(); return promos.find(p => p.brokerUid === uid && p.active !== false && (!p.endDate || p.endDate >= d)); }
+let bpBroker = null, bpImg = "";
+function bpClose() { bpBroker = null; bpImg = ""; $("bp_card").classList.add("hide"); $("bp_img").value = ""; $("bp_prev").style.display = "none"; }
+function bpOpen(b) {
+  bpClose(); bpBroker = b;
+  $("bp_name").textContent = b.firm || b.name; $("bp_title").value = b.firm || b.name;
+  $("bp_body").value = ["Broker", brokerWhere(b).split(" + ")[0]].filter(Boolean).join(", ");
+  $("bp_start").value = today(); $("bp_end").value = new Date(Date.now() + 7 * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+  bpRange.set(null, brokerAt(b), b.firm || b.name);
+  $("bp_card").classList.remove("hide"); $("bp_card").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("bp_cancel").onclick = bpClose;
+$("bp_img").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { bpImg = await shrinkImage(f); $("bp_prev").src = bpImg; $("bp_prev").style.display = ""; } catch (err) { flash(err.message, false); }
+};
+$("bp_save").onclick = async () => {
+  const b = bpBroker, title = $("bp_title").value.trim(), st = $("bp_start").value, en = $("bp_end").value;
+  if (!b) return; if (!title) return flash("Heading lazmi hai.", false);
+  if (st && en && en < st) return flash("Kab tak ki date kab se se pehle nahi ho sakti.", false);
+  const range = bpRange.get(); if (!range) return;
+  try {
+    await addDoc(collection(db, "promotions"), { title, body: $("bp_body").value.trim(), phone: b.phone || "", whatsapp: b.hasWhatsapp === false ? "" : (b.whatsapp || ""),
+      startDate: st, endDate: en, order: 1, active: true, image: bpImg, brokerUid: b.id, ...range, updatedAt: new Date().toISOString() });
+    bpClose(); flash("Promotion lag gayi ✅ (Promotions mein badal ya hata sakte hain)"); await loadPromos(); loadBrokers();
+  } catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+$("br_rows").onclick = async (e) => {
+  const pro = brokers.find(x => x.id === e.target.dataset.brpro); if (pro) return bpOpen(pro);
+  const again = brokers.find(x => x.id === e.target.dataset.brloc);
+  if (again) {
+    if (!confirm("Is broker ki purani location hata dein? Us ki app usay dobara lagane ka kahegi.")) return;
+    try { await updateDoc(doc(db, "brokers", again.id), { lat: deleteField(), lng: deleteField(), mandiLat: deleteField(), mandiLng: deleteField() }); flash("Location hat gayi, broker se dobara maangi jayegi ✅"); } catch (err) { flash("Error: " + err.message, false); }
+    return loadBrokers();
+  }
+  const t = e.target, b = brokers.find(x => x.id === (t.dataset.brver || t.dataset.brtog || t.dataset.brdel)); if (!b) return;
+  try {
+    if (t.dataset.brver) await updateDoc(doc(db, "brokers", b.id), { verified: !b.verified });
+    if (t.dataset.brtog) await updateDoc(doc(db, "brokers", b.id), { active: b.active === false });
+    if (t.dataset.brdel) {
+      if (!confirm("Ye broker app se poori tarah hata dein?")) return;
+      await deleteDoc(doc(db, "brokers", b.id));
+      await deleteDoc(doc(db, "staff", b.id)).catch(() => {});
+      loadTeam();
+    }
+    loadBrokers();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+$("br_rep").onclick = async (e) => {
+  const id = e.target.dataset.rpdel, all = e.target.dataset.rpall;
+  try {
+    if (id) await deleteDoc(doc(db, "reports", id));
+    if (all) {
+      if (!confirm("Is broker ki SAB shikayatein hata dein? Woh 10 minute mein app ki list mein wapis aa jayega.")) return;
+      for (const r of reports.filter(x => x.brokerId === all)) await deleteDoc(doc(db, "reports", r.id));
+      flash("Shikayatein hat gayin ✅ 10 minute mein broker wapis nazar aayega.");
+    }
+    if (id || all) loadBrokers();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+
+// ---------- vets (vaccinator / animal doctor) ----------
+let vetReqs = [], vets = [];
+const vetKind = (k) => k === "doctor" ? "🩺 Doctor" : "💉 Vaccinator";
+async function loadVets() {
+  try {
+    const [rq, vt] = await Promise.all([getDocs(collection(db, "vet_requests")), getDocs(collection(db, "vets"))]);
+    vetReqs = rq.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending")
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    vets = vt.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  } catch (err) { $("vt_rq").innerHTML = `<tr><td colspan="7" class="muted">Load nahi hua: ${esc(err.message)} (Firestore rules update kiye?)</td></tr>`; return; }
+  const c = $("vetCount"); c.textContent = vetReqs.length; c.style.display = vetReqs.length ? "" : "none";
+  const ph = (p) => digits(p) ? `<a href="tel:${digits(p)}">📞 ${esc(p)}</a>` : "";
+  const wa = (r) => r.hasWhatsapp === false ? `<br><span class="muted">WhatsApp: Nahi</span>` : (r.whatsapp ? `<br>WA: ${esc(r.whatsapp)}` : `<br><span class="muted">WA: isi number par</span>`);
+  $("vt_rq").innerHTML = vetReqs.map(r => `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
+    <td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.email || "")}</span></td>
+    <td>${vetKind(r.kind)}<br><span class="muted">${esc(name(DISTRICTS, r.districtId)[2] || "")}</span><br><span class="muted">${esc(r.address || "")}</span></td>
+    <td>${esc(r.services || "")}</td><td style="white-space:nowrap">${ph(r.phone)}${wa(r)}</td>
+    <td>${typeof r.lat === "number" ? `<a href="${mapLink(r.lat, r.lng)}" target="_blank" rel="noopener">🗺️ Map</a>` : `<span class="muted">nahi</span>`}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-vtok="${r.id}">✅ Approve</button> <button class="btn red sm" data-vtno="${r.id}">Reject</button></td></tr>`).join("")
+    || `<tr><td colspan="7" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
+  $("vt_rows").innerHTML = vets.map(v => `<tr><td><b>${esc(v.name)}</b>${v.verified ? " ✔️" : ""}<br><span class="muted">${esc(v.services || "")}</span></td>
+    <td>${vetKind(v.kind)}<br><span class="muted">${esc(name(DISTRICTS, v.districtId)[2] || "")}</span></td>
+    <td style="white-space:nowrap">${ph(v.phone)}${wa(v)}</td>
+    <td><span class="pill ${v.active === false ? "off" : ""}">${v.active === false ? "Chhupa" : "Active"}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-vtver="${v.id}">${v.verified ? "Tick hatayen" : "✔ Verified"}</button>
+      <button class="btn sec sm" data-vttog="${v.id}">${v.active === false ? "Dikhayen" : "Chhupayen"}</button>
+      <button class="btn red sm" data-vtdel="${v.id}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">Abhi koi nahi.</td></tr>`;
+}
+$("vt_rq").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.vtok) {
+    const r = vetReqs.find(x => x.id === t.dataset.vtok); if (!r || !r.uid) return;
+    const data = { name: r.name || "", kind: r.kind === "doctor" ? "doctor" : "vaccinator", districtId: r.districtId || "",
+      phone: r.phone || "", whatsapp: r.whatsapp || "", hasWhatsapp: r.hasWhatsapp !== false, services: r.services || "",
+      address: r.address || "", verified: false, active: true, since: today() };
+    if (typeof r.lat === "number" && typeof r.lng === "number") { data.lat = r.lat; data.lng = r.lng; }
+    try {
+      await setDoc(doc(db, "vets", r.uid), data);
+      await deleteDoc(doc(db, "vet_requests", r.id));
+      flash("Approve ho gaya ✅"); loadVets();
+    } catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.vtno && confirm("Ye darkhwast reject (delete) karein?")) {
+    try { await deleteDoc(doc(db, "vet_requests", t.dataset.vtno)); loadVets(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+$("vt_rows").onclick = async (e) => {
+  const t = e.target, v = vets.find(x => x.id === (t.dataset.vtver || t.dataset.vttog || t.dataset.vtdel)); if (!v) return;
+  try {
+    if (t.dataset.vtver) await updateDoc(doc(db, "vets", v.id), { verified: !v.verified });
+    if (t.dataset.vttog) await updateDoc(doc(db, "vets", v.id), { active: v.active === false });
+    if (t.dataset.vtdel) {
+      if (!confirm("Ye app se poori tarah hata dein?")) return;
+      await deleteDoc(doc(db, "vets", v.id));
+    }
+    loadVets();
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+
+// ---------- feedback (advice + contact messages from the app) ----------
+let feeds = [], feedBox = "";
+const FB_BOX = { advice: "💡 Mashware", contact: "📨 Rabta / Raye" };
+const FB_KIND = { idea: "💡 Mashwara", problem: "🛠️ Masla", question: "❓ Sawal", praise: "👍 Tareef" };
+const fbTime = (t) => { const d = new Date(t); return isNaN(d) ? "—" : d.toLocaleString("en-PK", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" }); };
+async function loadFeed() {
+  try {
+    const snap = await getDocs(query(collection(db, "feedback"), orderBy("createdAt", "desc"), limit(500)));
+    feeds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    $("fb_status").textContent = "";
+  } catch (err) { feeds = []; $("fb_status").textContent = "Feedback load nahi hui: " + err.message + " (Nayi firestore.rules publish karein)"; }
+  renderFeed();
+}
+function renderFeed() {
+  renderPremReqs();
+  const fresh = feeds.filter(f => f.status !== "seen" && !isPremReq(f)).length, c = $("feedCount");
+  c.textContent = fresh; c.style.display = fresh ? "" : "none";
+  $("fb_boxes").innerHTML = [["", "Sab"], ...Object.entries(FB_BOX)].map(([k, v]) => {
+    const all = feeds.filter(f => !k || f.box === k), n = all.filter(f => f.status !== "seen").length;
+    return `<button type="button" class="btn ${feedBox === k ? "" : "sec"} sm" data-fbox="${k}">${v} (${all.length}${n ? ", " + n + " naye" : ""})</button>`;
+  }).join("");
+  const kind = $("fb_kind").value, st = $("fb_state").value, q = $("fb_q").value.trim().toLowerCase();
+  const list = feeds.filter(f => (!feedBox || f.box === feedBox) && (!kind || f.kind === kind) &&
+    (!st || (st === "seen") === (f.status === "seen")) &&
+    (!q || [f.text, f.name, f.phone, f.email].join(" ").toLowerCase().includes(q)));
+  $("fb_rows").innerHTML = list.map(f => {
+    const ph = digits(f.phone), seen = f.status === "seen";
+    return `<tr style="${seen ? "opacity:.65" : "background:#f3fbf3"}"><td style="white-space:nowrap">${esc(fbTime(f.createdAt))}<br><span class="muted">v${esc(f.appVersion || "")}</span></td>
+      <td>${esc(FB_KIND[f.kind] || f.kind)}<br><span class="muted">${esc(FB_BOX[f.box] || "")}</span></td>
+      <td dir="auto" style="min-width:220px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7">${esc(f.text)}</td>
+      <td>${esc(f.name || "—")}<br><span class="muted">${esc(name(DISTRICTS, f.districtId)[2] || "")}</span></td>
+      <td style="white-space:nowrap">${ph ? `<a href="tel:${ph}">📞 ${esc(f.phone)}</a><br><a href="https://wa.me/${waNum(f.phone)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : `<span class="muted">number nahi diya</span>`}
+        ${f.email ? `<br><span class="muted">${esc(f.email)}</span>` : ""}</td>
+      <td style="white-space:nowrap"><button class="btn sec sm" data-fbseen="${esc(f.id)}">${seen ? "Naya karein" : "✔ Dekh liya"}</button>
+        <button class="btn red sm" data-fbdel="${esc(f.id)}">Delete</button></td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Abhi koi paigham nahi.</td></tr>`;
+}
+$("fb_boxes").onclick = (e) => { const b = e.target.closest("[data-fbox]"); if (b) { feedBox = b.dataset.fbox; renderFeed(); } };
+["fb_kind", "fb_state", "fb_q"].forEach(id => $(id).addEventListener("input", renderFeed));
+$("fb_rows").onclick = async (e) => {
+  const t = e.target, f = feeds.find(x => x.id === (t.dataset.fbseen || t.dataset.fbdel)); if (!f) return;
+  try {
+    if (t.dataset.fbseen) { const s = f.status === "seen" ? "new" : "seen"; await updateDoc(doc(db, "feedback", f.id), { status: s }); f.status = s; renderFeed(); }
+    else if (confirm("Ye paigham delete kar dein?")) { await deleteDoc(doc(db, "feedback", f.id)); feeds = feeds.filter(x => x !== f); renderFeed(); flash("Paigham delete ho gaya ✅"); }
+  } catch (err) { flash("Error: " + err.message, false); }
+};
+
+// ---------- reviews ----------
+let reviews = [];
+async function loadReviews() {
+  try {
+    const [rv, sm] = await Promise.all([getDocs(collection(db, "reviews")), getDoc(doc(db, "summary", "community"))]);
+    reviews = rv.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const at = sm.exists() ? String(sm.data().updatedAt || "") : "";
+    $("rv_status").textContent = at ? `Server ne aakhri dafa hisaab kiya: ${at.slice(0, 16).replace("T", " ")} (UTC)` :
+      "Server ne abhi tak hisaab nahi kiya (Cloudflare Worker update karein).";
+  } catch (err) { $("rv_status").textContent = "Reviews load nahi huay: " + err.message + " (Firestore rules update kiye?)"; }
+  renderReviews();
+}
+function reviewTarget(r) {
+  if (r.type === "vet") { const v = vets.find(x => x.id === r.targetId); return "🩺 " + (v ? v.name : r.targetId); }
+  if (r.type === "broker") { const b = brokers.find(x => x.id === r.targetId); return "🤝 " + (b ? (b.firm || b.name) : r.targetId); }
+  const sh = (typeof shops !== "undefined" ? shops : []).find(x => x.id === r.targetId);
+  return "🏪 " + (sh ? sh.name : r.targetId);
+}
+function renderReviews() {
+  const t = $("rv_type").value, st = $("rv_stars").value;
+  const list = reviews.filter(r => (!t || r.type === t) && (!st || (st === "low" ? r.stars <= 2 : !!r.text)));
+  $("rv_rows").innerHTML = list.map(r => `<tr><td>${esc(String(r.at || "").slice(0, 10))}</td><td>${esc(reviewTarget(r))}</td>
+    <td style="white-space:nowrap">${"⭐".repeat(Math.max(1, Math.min(5, Number(r.stars) || 0)))}</td><td>${esc(r.text || "")}</td>
+    <td>${esc(r.name || "")}</td><td><button class="btn red sm" data-rvdel="${esc(r.id)}">Delete</button></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Abhi koi review nahi.</td></tr>`;
+}
+["rv_type", "rv_stars"].forEach(id => $(id).addEventListener("input", renderReviews));
+$("rv_rows").onclick = async (e) => {
+  const id = e.target.dataset.rvdel; if (!id || !confirm("Ye review delete kar dein?")) return;
+  try { await deleteDoc(doc(db, "reviews", id)); flash("Review delete ho gaya ✅ (10 minute mein app se bhi hat jayega)"); loadReviews(); }
+  catch (err) { flash("Error: " + err.message, false); }
+};
+
+
+// ---------- reporter applications ----------
+let repReqs = [];
+async function loadRepReqs() {
+  const snap = await getDocs(collection(db, "reporter_requests"));
+  repReqs = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending")
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const c = $("teamCount"); c.textContent = repReqs.length; c.style.display = repReqs.length ? "" : "none";
+  $("rr_rows").innerHTML = repReqs.map(r => `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
+    <td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.email || "")}</span>${r.about ? `<br><span class="muted">${esc(r.about)}</span>` : ""}</td>
+    <td>${esc(name(DISTRICTS, r.districtId)[2] || "")}<br><span class="urdu">${esc(r.mandi || "")}</span></td>
+    <td style="white-space:nowrap">${digits(r.phone) ? `<a href="tel:${digits(r.phone)}">📞 ${esc(r.phone)}</a>` : ""}</td>
+    <td>${r.daily ? "✅ Haan" : "Nahi"}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-rrok="${r.id}">✅ Approve</button> <button class="btn red sm" data-rrno="${r.id}">Reject</button></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
+}
+$("rr_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.rrok) {
+    const r = repReqs.find(x => x.id === t.dataset.rrok); if (!r || !r.uid) return;
+    try {
+      await setDoc(doc(db, "staff", r.uid), { name: r.name || "", email: r.email || "", role: "reporter",
+        districts: r.districtId ? [r.districtId] : [], active: true, updatedAt: new Date().toISOString() });
+      await deleteDoc(doc(db, "reporter_requests", r.id));
+      flash("Reporter ban gaya ✅"); loadRepReqs(); loadTeam();
+    } catch (err) { flash("Error: " + err.message, false); }
+  }
+  if (t.dataset.rrno && confirm("Ye darkhwast reject (delete) karein?")) {
+    try { await deleteDoc(doc(db, "reporter_requests", t.dataset.rrno)); loadRepReqs(); } catch (err) { flash("Error: " + err.message, false); }
+  }
+};
+
+let promos = [], editPromo = null, promoImg = "";
+// Shrinks a picture to a small JPEG data URL (Firestore doc limit is 1 MB).
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height, maxW = 1000;
+      let q = 0.78, out = "";
+      for (let i = 0; i < 8; i++) {
+        const sc = Math.min(1, maxW / w);
+        const c = document.createElement("canvas"); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", q);
+        if (out.length <= 180000) break;
+        if (q > 0.5) q -= 0.1; else maxW = Math.round(maxW * 0.8);
+      }
+      URL.revokeObjectURL(img.src);
+      out.length <= 400000 ? resolve(out) : reject(new Error("Tasveer bohat bari hai"));
+    };
+    img.onerror = () => reject(new Error("Tasveer khul nahi saki"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+function showPromoImg() {
+  const p = $("p_preview");
+  p.style.display = promoImg ? "" : "none"; if (promoImg) p.src = promoImg;
+  $("p_imgInfo").textContent = promoImg ? `Size: ${Math.round(promoImg.length * 0.75 / 1024)} KB` : "";
+  $("p_imgClear").classList.toggle("hide", !promoImg);
+}
+$("p_img").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { promoImg = await shrinkImage(f); showPromoImg(); } catch (err) { flash(err.message, false); }
+};
+$("p_imgClear").onclick = () => { promoImg = ""; $("p_img").value = ""; showPromoImg(); };
+async function loadPromos() {
+  const snap = await getDocs(collection(db, "promotions"));
+  promos = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0));
+  const t = today();
+  $("p_rows").innerHTML = promos.map(x => {
+    const live = x.active !== false && (!x.startDate || x.startDate <= t) && (!x.endDate || x.endDate >= t);
+    return `<tr><td>${x.image ? `<img src="${esc(x.image)}" style="height:44px;border-radius:6px">` : "—"}</td>
+    <td><b>${esc(x.title)}</b><br><span class="muted">${esc(x.body || "")}</span></td>
+    <td>${rangeText(x)}</td>
+    <td>${esc(x.startDate || "…")} → ${esc(x.endDate || "…")}</td>
+    <td><span class="pill ${live ? "" : "off"}">${live ? "Chal rahi" : "Band"}</span></td>
+    <td style="white-space:nowrap"><button class="btn sec sm" data-edit="${x.id}">Edit</button> <button class="btn red sm" data-del="${x.id}">Delete</button></td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">Abhi koi promotion nahi.</td></tr>`;
+}
+function resetPromo() { editPromo = null; promoImg = ""; ["p_title","p_body","p_phone","p_wa","p_end","p_img"].forEach(i => $(i).value = "");
+  $("p_start").value = today(); $("p_order").value = 1; $("p_active").checked = true; pOwner = null; $("p_owner").value = ""; ownerNote(); pRange.set(null); showPromoImg();
+  $("promoFormTitle").textContent = "Nayi promotion (Home slider)"; $("p_cancel").classList.add("hide"); }
+resetPromo();
+$("p_cancel").onclick = resetPromo;
+function openPromo(x) {
+  editPromo = x.id; pOwner = promoOwner(x); fillOwners(); ownerNote();
+  $("p_owner").value = pOwner ? (ownerList().find(y => y.kind === pOwner.kind && y.x.id === pOwner.x.id) || {}).label || ownerName(pOwner) : "";
+  $("p_title").value = x.title || ""; $("p_body").value = x.body || ""; $("p_phone").value = x.phone || ""; $("p_wa").value = x.whatsapp || "";
+  $("p_start").value = x.startDate || ""; $("p_end").value = x.endDate || ""; $("p_order").value = x.order ?? 1;
+  $("p_active").checked = x.active !== false; pRange.set(x, pOwner && ownerAt(pOwner), pOwner && ownerName(pOwner)); promoImg = x.image || ""; $("p_img").value = ""; showPromoImg();
+  $("promoFormTitle").textContent = "Edit promotion"; $("p_cancel").classList.remove("hide"); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("p_rows").onclick = async (e) => {
+  const t = e.target;
+  if (t.dataset.edit) openPromo(promos.find(y => y.id === t.dataset.edit));
+  if (t.dataset.del && confirm("Delete?")) { try { await deleteDoc(doc(db, "promotions", t.dataset.del)); loadPromos(); } catch (err) { flash("Error: " + err.message, false); } }
+};
+// Whose promotion. A removed shop/broker that is no longer in the list keeps its link while nothing was chosen.
+function ownerIds() {
+  if (pOwner) return pOwner.kind === "broker" ? { brokerUid: pOwner.x.id } : { brokerUid: "", shopId: pOwner.x.id };
+  const old = promos.find(x => x.id === editPromo); return { brokerUid: old && !promoOwner(old) ? old.brokerUid || "" : "" };
+}
+$("p_save").onclick = async () => {
+  const title = $("p_title").value.trim();
+  if (!title) return flash("Heading lazmi hai.", false);
+  const st = $("p_start").value, en = $("p_end").value;
+  if (st && en && en < st) return flash("Khatam ki date shuru se pehle nahi ho sakti.", false);
+  const range = pRange.get(); if (!range) return;
+  const data = { title, body: $("p_body").value.trim(), phone: $("p_phone").value.trim(), whatsapp: $("p_wa").value.trim(),
+    startDate: st, endDate: en, order: parseInt($("p_order").value, 10) || 0, active: $("p_active").checked,
+    image: promoImg, ...ownerIds(), ...range, updatedAt: new Date().toISOString() };
+  try {
+    if (editPromo) await setDoc(doc(db, "promotions", editPromo), data); else await addDoc(collection(db, "promotions"), data);
+    flash("Promotion save ho gayi ✅"); resetPromo(); await loadPromos(); loadBrokers();
+  } catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+</script>
+</body>
+</html>
