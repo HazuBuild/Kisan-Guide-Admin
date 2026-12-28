@@ -77,16 +77,67 @@
   .stat { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .stat b { display:block; font-size:22px; color:var(--gd); }
   .stat span { font-size:12px; color:var(--mut); }
+
+  /* ---- three looks of the frame (Settings > Dashboard ka design). The pages are the same. ---- */
+  header { background:#17552A; flex-wrap:wrap; padding:12px 24px; }
+  header h1 { flex:1 1 200px; }
+  #findBox { position:relative; flex:2 1 300px; max-width:560px; }
+  #findBox input { height:44px; border:0; border-radius:12px; padding:0 16px; font-size:15.5px; }
+  #findList { position:absolute; left:0; right:0; top:50px; background:#fff; border-radius:14px; box-shadow:0 10px 30px #0004; overflow:hidden; z-index:40; }
+  #findList button { display:block; width:100%; text-align:left; border:0; background:#fff; padding:12px 16px; font:inherit; font-size:15.5px; color:#1d261d; cursor:pointer; border-top:1px solid var(--line); }
+  #findList button:hover, #findList button:focus { background:#EAF3E8; } #findList small { display:block; color:var(--mut); font-size:13.5px; opacity:1; }
+  header .hb { min-height:42px; padding:0 16px; border-radius:10px; border:1px solid #ffffffa0; background:transparent; color:#fff; font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; }
+  main { padding:24px 32px 90px; }
+  #pageTitle { font-size:26px; margin:0 0 4px; } #pageHint { color:var(--mut); font-size:15px; margin:0 0 18px; }
+  .pill.n { background:#FBD98A; color:#4D2B00; font-weight:700; font-size:13px; }
+  .tabs { background:#fff; border-right:1px solid var(--line); width:280px; padding:18px 14px 30px; }
+  .tabs button { color:#1d261d; min-height:44px; } .tabs button:hover { background:#EDF3EB; }
+  .tabs .gb { font-size:16.5px; font-weight:700; min-height:52px; border-radius:12px; } .tabs .gb svg { width:23px; height:23px; }
+  .tabs .gb.on { background:#17552A; color:#fff; } .tabs .gi { margin:4px 0 10px 32px; } .tabs .gi button svg { display:none; }
+  .tabs .gi button.on { background:#E1EFE0; font-weight:700; } .tabs .gi button { font-size:15.5px; }
+  #topTabs { display:none; } #sibs { display:none; }
+  body[data-look="1"] #menu, body[data-look="3"] #menu, body[data-look="1"] #menuBtn, body[data-look="3"] #menuBtn { display:none; }
+  body[data-look="1"] main, body[data-look="3"] main { max-width:1264px; margin:0 auto; }
+  body[data-look="1"] #sibs.show, body[data-look="3"] #sibs.show { display:flex; }
+  #sibs { flex-wrap:wrap; gap:9px; margin-bottom:20px; align-items:center; }
+  #sibs button { min-height:46px; padding:0 17px; border-radius:12px; border:1px solid #CFD7CC; background:#fff; font:inherit; font-size:15.5px; font-weight:600; color:#1d261d; cursor:pointer; }
+  #sibs button.on { background:#17552A; border-color:#17552A; color:#fff; } #sibs button.back { background:#17552A; color:#fff; border:0; margin-right:10px; }
+  #sibs button.back.on { opacity:1; } body[data-look="3"] #sibs .back { display:none; }
+  body[data-look="3"] #topTabs.show { display:flex; flex-wrap:wrap; gap:5px; background:#17552A; padding:0 24px; }
+  #topTabs button { min-height:50px; padding:0 18px; border:0; border-radius:13px 13px 0 0; background:none; color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+  #topTabs button:hover { background:#ffffff1c; } #topTabs button.on { background:var(--bg); color:#1d261d; }
+  .khane { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:18px; margin-bottom:20px; }
+  .khana { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px 10px; }
+  .khana .kh { display:flex; gap:12px; align-items:center; margin-bottom:10px; } .khana .kh i { width:44px; height:44px; flex:none; border-radius:12px; background:#E1EFE0; color:#17552A; display:flex; align-items:center; justify-content:center; }
+  .khana .kh svg { width:24px; height:24px; } .khana .kh b { font-size:18.5px; display:block; } .khana .kh span { color:var(--mut); font-size:14px; }
+  .khana button { display:flex; align-items:center; gap:10px; width:100%; min-height:45px; border:0; border-top:1px solid #EDF0EB; background:none; font:inherit; font-size:16px; font-weight:500; color:#17552A; text-align:left; cursor:pointer; padding:0 4px; }
+  .khana button:hover { background:#F1F6EF; } .khana button span:first-child { flex:1; } .khana button::after { content:"›"; color:#7A877C; font-size:21px; }
+  body:not([data-look="1"]) #hm_tiles { display:none; }
+  .gcard { min-height:100px; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:#fff; text-align:left; font:inherit; cursor:pointer; color:#1d261d; } .gcard:hover { border-color:#17552A; }
+  .gcard b { font-size:18px; display:block; margin-bottom:5px; } .gcard span { color:var(--mut); font-size:15px; }
+  .todo { background:#FFF4DA; border:1px solid #EFCF85; } .todo b { color:#8A4B00; } .todo span { color:#1d261d; font-weight:600; font-size:15px; }
+  .dak { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; } .dak .dl { flex:1 1 360px; min-width:0; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; } .dak .dd { flex:1.3 1 420px; min-width:0; }
+  .dl button { display:flex; align-items:center; gap:13px; width:100%; min-height:74px; padding:10px 16px; border:0; border-bottom:1px solid #EDF0EB; background:#fff; font:inherit; text-align:left; cursor:pointer; color:#1d261d; }
+  .dl button:hover { background:#F6FAF5; } .dl button.on { background:#E6F1E4; } .dl .k { flex:none; width:100px; text-align:center; font-size:13.5px; font-weight:700; border-radius:8px; padding:6px 4px; }
+  .dl .t { flex:1; min-width:0; } .dl .t b { display:block; font-size:16.5px; } .dl .t span, .dl .w { color:var(--mut); font-size:14px; }
+  .dd h2 { font-size:23px; margin:4px 0 12px; } .dd img { max-width:100%; max-height:260px; border-radius:14px; display:block; margin-bottom:12px; cursor:zoom-in; } .dd p { margin:0 0 6px; font-size:16px; line-height:1.55; }
+  .dd .btn { font-size:16px; padding:13px 22px; font-weight:600; text-decoration:none; }
+  .looks { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; } .looks button { border:2px solid var(--line); border-radius:16px; background:#fff; padding:16px; text-align:left; font:inherit; cursor:pointer; color:#1d261d; }
+  .looks button.on { border-color:#17552A; background:#EEF6EC; } .looks b { display:block; font-size:17px; margin-bottom:4px; } .looks span { color:var(--mut); font-size:14.5px; line-height:1.45; }
+  @media (max-width:860px) { header { padding:10px 14px; gap:9px; } main { padding:16px 14px 90px; } header h1 { flex:1 1 0; font-size:16.5px; } header .hb { padding:0 11px; } #findBox { order:5; flex-basis:100%; max-width:none; } .tabs { width:auto; border:0; } body[data-look="3"] #topTabs.show { padding:0 8px; } #topTabs button { padding:0 12px; font-size:15px; } }
 </style>
 </head>
 <body>
 <header>
   <button id="menuBtn" aria-label="Menu">☰</button>
   <h1>Kisan Guide Dashboard <small>Developed by HaZu</small></h1>
+  <div id="findBox" class="hide"><input id="find" autocomplete="off" aria-label="Dhoondein" placeholder="Kya karna hai? Misal: popup, dukan, rate"><div id="findList" class="hide"></div></div>
+  <button id="lookBtn" class="hb hide" type="button">Design</button>
   <span id="who" class="hide"></span>
-  <button id="logout" class="btn sec sm hide" style="background:#fff">Logout</button>
+  <button id="logout" class="hb hide">Logout</button>
 </header>
 
+<nav id="topTabs" aria-label="Khane"></nav>
 <div class="wrap">
   <!-- LOGIN -->
   <div id="login" class="card">
@@ -104,6 +155,7 @@
   <div id="app" class="hide">
     <nav class="tabs" id="menu">
       <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /></svg><span>Aaj ka kaam</span></button>
+      <button data-tab="dak"><span>Darkhwastein</span><span id="dakCount" class="pill" style="display:none"></span></button>
       <div class="grp">Rates</div>
       <button data-tab="mandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l18 0" /><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /><path d="M5 21l0 -10.15" /><path d="M19 21l0 -10.15" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg><span>Mandi rates</span></button>
       <button data-tab="inputs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 3l6 0" /><path d="M10 9l4 0" /><path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6" /></svg><span>Khaad / dawai rates</span></button>
@@ -134,11 +186,19 @@
       <button data-tab="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 12h10" /><path d="M3 7v-2a2 2 0 0 1 2 -2h2" /><path d="M3 17v2a2 2 0 0 0 2 2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M17 21h2a2 2 0 0 0 2 -2v-2" /></svg><span>Crop Doctor test</span></button>
     </nav>
     <main>
-    <h1 id="pageTitle">Aaj ka kaam</h1>
+    <div id="sibs"></div>
+      <h1 id="pageTitle">Aaj ka kaam</h1>
+      <p id="pageHint"></p>
+
+    <!-- ALL REQUESTS IN ONE PLACE -->
+    <section id="tab-dak" class="hide"><div id="dak"></div></section>
+    <!-- PAGES OF ONE GROUP (look 3) -->
+    <section id="tab-grp" class="hide"><div id="grp" class="khane"></div></section>
 
     <!-- AAJ KA KAAM -->
     <section id="tab-home">
-      <div id="hm_todo" class="grid" style="margin-bottom:16px"></div>
+      <div id="hm_todo" class="grid" style="margin-bottom:18px"></div>
+      <div id="hm_tiles" class="khane"></div>
       <div class="card"><h2>App mein abhi kya chal raha hai</h2><div id="hm_now"></div></div>
     </section>
 
@@ -194,7 +254,7 @@
     <section id="tab-pop" class="hide">
       <div class="card">
         <h2 id="popFormTitle">Naya popup</h2>
-        <p class="muted">App khulte hi bara sa samne aata hai. Baghair tick band karein to din mein aik dafa, kul 3 dafa. "Dobara na dikhayein" par tick ho to phir nahi. Kisi bhi cheez ka ho sakta hai: khabar, mela, offer, Eid Mubarak.</p>
+        <p class="muted">App khulte hi bara sa samne aata hai. Baghair tick band karein to app 10 dafa aur kholne ke baad (aur kisi doosre din) dobara aata hai, kul 3 dafa. <b>Ghanti 🔔 mein bhi khud para rehta hai</b>, taake band karne ke baad bhi dekha ja sake. "Dobara na dikhayein" par tick ho to phir nahi. Kisi bhi cheez ka ho sakta hai: khabar, mela, offer, Eid Mubarak.</p>
         <div class="grid">
           <div class="full"><label>Title (Urdu) *</label><input id="pp_titleUr" class="urdu"></div>
           <div class="full"><label>Detail (Urdu)</label><textarea id="pp_bodyUr" class="urdu"></textarea></div>
@@ -508,6 +568,7 @@
 
     <!-- APP SETTINGS (config/app) -->
     <section id="tab-cfg" class="hide">
+      <div class="card"><h2>Dashboard ka design</h2><p class="muted">Jo pasand ho us par dabayein. Safhe aur data wahi rehta hai, sirf shakal badalti hai. Pasand isi computer par yaad rehti hai.</p><div class="looks" id="looks"></div></div>
       <div class="card"><h2>App settings</h2>
         <p class="muted">Yahan badalne se app khud update ho jati hai (naya APK nahi chahiye).</p>
         <div class="grid">
@@ -675,6 +736,8 @@ $("logout").onclick = () => signOut(auth);
 onAuthStateChanged(auth, (u) => {
   $("login").classList.toggle("hide", !!u); $("app").classList.toggle("hide", !u);
   $("logout").classList.toggle("hide", !u); $("who").classList.toggle("hide", !u);
+  ["findBox", "lookBtn"].forEach(i => $(i).classList.toggle("hide", !u)); $("topTabs").classList.toggle("show", !!u);
+  if (u) openTab(look === "3" ? "dak" : "home");
   $("who").textContent = u ? u.email : "";
   if (u) Promise.allSettled([loadRates(), loadAnn(), loadGuides(), loadInputs(), loadShops(), loadReqs(), loadTeam().catch(() => {}).then(loadProducts), loadPromoReqs(), loadPromos().catch(() => {}).then(loadBrokers),
     loadTicker(), loadBadges(), loadUsers(), loadRepReqs(), loadVets(), loadReviews(), loadFeed(), loadDel(), loadCfg(), loadPrem(), loadLogo()]).then(renderHome);
@@ -682,25 +745,163 @@ onAuthStateChanged(auth, (u) => {
 
 // ---------- tabs ----------
 function openTab(t) {
-  document.querySelectorAll(".tabs button").forEach(x => {
-    x.classList.toggle("on", x.dataset.tab === t); $("tab-" + x.dataset.tab).classList.toggle("hide", x.dataset.tab !== t);
-    if (x.dataset.tab === t) $("pageTitle").textContent = x.querySelector("span").textContent;
-  });
+  document.querySelectorAll("main > section").forEach(x => x.classList.toggle("hide", x.id !== "tab-" + t));
+  document.querySelectorAll(".tabs button[data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === t));
+  if (t !== "grp") { curGroup = groupOf(t); openG = curGroup[0]; $("pageTitle").textContent = pageName(t); $("pageHint").textContent = PAGE_HINT[t] || ""; }
+  curTab = t; drawFrame();
+  if (t === "dak") renderDak();
   $("menu").classList.remove("open"); window.scrollTo(0, 0);
   if (t === "home") renderHome();
 }
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => openTab(b.dataset.tab));
+document.querySelectorAll(".tabs button[data-tab]").forEach(b => b.onclick = () => openTab(b.dataset.tab));
+
+// ---------- frame: groups, search and the three looks ----------
+// [id, name, what it is for, icon, pages]
+const GROUPS = [
+  ["home", "Aaj ka kaam", "", "M3 11l9-8 9 8M5 9v11h14V9M10 20v-6h4v6", ["home"]],
+  ["dak", "Darkhwastein", "Sab nayi darkhwastein aik jagah", "M3 13h5l2 3h4l2-3h5M3 13l3-8h12l3 8v6H3z", ["dak"]],
+  ["rates", "Rates", "App mein rate daalein", "M4 19V9M10 19V5M16 19v-7M21 19H3", ["mandi", "inputs"]],
+  ["apphome", "App ka Home", "Kisan ko app khol kar kya dikhe", "M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2", ["promo", "preq", "pop", "ann", "season", "yt", "guides"]],
+  ["biz", "Dukanein aur karobar", "Dukan, broker, janwaron ke doctor", "M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6", ["shops", "reqs", "goods", "brokers", "vets"]],
+  ["log", "Log", "App chalane wale aur aap ki team", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-6", ["users", "team", "prem", "badge", "del"]],
+  ["raaye", "Raaye", "Log kya keh rahe hain", "M4 5h16v11H9l-5 4z", ["feed", "reviews"]],
+  ["set", "Settings", "Design, logo, number, nayi update", "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6", ["cfg", "doc"]],
+];
+const PAGE_HINT = {
+  dak: "Jo jawab ka intezar kar rahi hain. Naam par dabayein, phir faisla karein.", mandi: "Mandi mein fasal ka aaj ka rate daalein", inputs: "Khaad aur dawai ki qeemat",
+  promo: "Home par chalne wale ishtihar", preq: "Dukandaar aur aarhti ne promotion mangi hai", pop: "App khulte hi samne aane wala bara elaan", ann: "App ki ghanti mein aane wali khabar",
+  season: "Home par pehle kaunsi faslein aayein", yt: "Home par YouTube video", guides: "Kheti ki maloomat ke mazmoon", shops: "App mein lagi hui dukanein: nayi lagayein ya badlein",
+  reqs: "Jo log apni dukan app mein lagwana chahte hain", goods: "Dukandaaron ne kya kya lagaya hai, dawai ki manzoori", brokers: "Aarhti aur beopari", vets: "Janwaron ke doctor aur teeka lagane wale",
+  users: "Jo log app chala rahe hain", team: "Mandi reporter, dukandaar aur broker", prem: "Jin ko Crop Doctor ki zyada photo milti hain", badge: "Tasdeeq shuda log (blue tick)", del: "Jo apna account mitana chahte hain",
+  feed: "Logon ke bheje hue paigham", reviews: "Dukan aur broker par sitare aur raaye", cfg: "Dashboard ka design, logo, number, nayi update", doc: "Crop Doctor theek chal raha hai ya nahi",
+};
+const PAGE_WORDS = { ann: "news notification khabar ghanti", pop: "elaan announcement eid", promo: "ishtihar ad sponsor", cfg: "logo version update link whatsapp", users: "log kisan", badge: "blue tick verified", goods: "product cheez spray", brokers: "arhti aarhti beopari", vets: "doctor janwar", del: "mitana", mandi: "rate bhao fasal", inputs: "rate khaad dawai yuria", team: "reporter role", feed: "shikayat paigham", shops: "dukan shop", reqs: "dukan approve manzoori", preq: "promotion approve manzoori", prem: "photo", doc: "ai photo" };
+const LOOKS = [["1", "Bare khane", "Pehle safhe par har cheez naam se samne"], ["2", "Saaf menu", "Menu baayein taraf, naam dabane par khulta hai"], ["3", "Darkhwast pehle", "Khulte hi darkhwastein, khane upar"]];
+const groupOf = (t) => GROUPS.find(g => g[4].includes(t)) || GROUPS[0];
+const tabBtn = (t) => document.querySelector(`.tabs button[data-tab="${t}"]`);
+const pageName = (t) => tabBtn(t).querySelector("span").textContent;
+const pageCount = (t) => { const p = tabBtn(t).querySelector(".pill"); return p && p.style.display !== "none" ? +p.textContent || 0 : 0; };
+const groupCount = (g) => g[4].reduce((n, t) => n + pageCount(t), 0);
+const num = (n) => n ? `<span class="pill n">${n}</span>` : "";
+const gIcon = (g) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${g[3]}"/></svg>`;
+let curTab = "home", curGroup = GROUPS[0], openG = "home";
+let look = "1"; try { look = localStorage.getItem("kg_look") || "1"; } catch (_) {}
+if (!LOOKS.some(l => l[0] === look)) look = "1";
+// The menu: the page buttons move into their groups.
+(() => {
+  const menu = $("menu"), btn = {};
+  menu.querySelectorAll("button[data-tab]").forEach(b => btn[b.dataset.tab] = b);
+  menu.innerHTML = "";
+  for (const g of GROUPS) {
+    const gb = document.createElement("button"), gi = document.createElement("div"), solo = g[4].length === 1;
+    gb.type = "button"; gb.className = "gb"; gb.dataset.g = g[0]; gi.className = "gi"; gi.dataset.gi = g[0];
+    gb.onclick = () => { if (solo) return openTab(g[4][0]); openG = openG === g[0] ? "" : g[0]; drawFrame(); };
+    g[4].forEach(t => { gi.append(btn[t]); });
+    menu.append(gb, gi);
+  }
+})();
+function drawFrame() {
+  document.body.dataset.look = look;
+  for (const g of GROUPS) {
+    const gb = document.querySelector(`[data-g="${g[0]}"]`), solo = g[4].length === 1;
+    gb.innerHTML = `${gIcon(g)}<span>${g[1]}</span>${num(groupCount(g))}`; gb.classList.toggle("on", g === curGroup);
+    document.querySelector(`[data-gi="${g[0]}"]`).classList.toggle("hide", solo || openG !== g[0]);
+  }
+  $("topTabs").innerHTML = GROUPS.map(g => `<button type="button" data-top="${g[0]}" class="${g === curGroup ? "on" : ""}">${g[1]} ${g[0] === "dak" ? num(groupCount(g)) : ""}</button>`).join("");
+  const many = curGroup[4].length > 1 && curTab !== "grp";
+  $("sibs").classList.toggle("show", curTab !== "home" && (many || look === "1"));
+  $("sibs").innerHTML = `<button type="button" class="back" data-go="home">‹ Sab khane</button>` + (many ? curGroup[4].map(t => `<button type="button" data-go="${t}" class="${t === curTab ? "on" : ""}">${esc(pageName(t))} ${num(pageCount(t))}</button>`).join("") : "");
+  $("hm_tiles").innerHTML = GROUPS.filter(g => g[4].length > 1).map(g => `<div class="khana"><div class="kh"><i>${gIcon(g)}</i><div><b>${g[1]}</b><span>${g[2]}</span></div></div>${g[4].map(t => `<button type="button" data-go="${t}"><span>${esc(pageName(t))}</span>${num(pageCount(t))}</button>`).join("")}</div>`).join("");
+  $("looks").innerHTML = LOOKS.map(([k, n, d]) => `<button type="button" data-look="${k}" class="${k === look ? "on" : ""}"><b>${k}. ${n}${k === look ? " ✓" : ""}</b><span>${d}</span></button>`).join("");
+}
+$("topTabs").onclick = (e) => {
+  const b = e.target.closest("[data-top]"); if (!b) return;
+  const g = GROUPS.find(x => x[0] === b.dataset.top);
+  if (g[4].length === 1) return openTab(g[4][0]);
+  curGroup = g; openTab("grp"); $("pageTitle").textContent = g[1]; $("pageHint").textContent = g[2];
+  $("grp").innerHTML = g[4].map(t => `<button type="button" class="gcard" data-go="${t}"><b>${esc(pageName(t))} ${num(pageCount(t))}</b><span>${PAGE_HINT[t] || ""}</span></button>`).join("");
+};
+$("looks").onclick = (e) => {
+  const b = e.target.closest("[data-look]"); if (!b) return;
+  look = b.dataset.look; try { localStorage.setItem("kg_look", look); } catch (_) {}
+  drawFrame(); flash("Design badal gaya ✅");
+};
+$("lookBtn").onclick = () => openTab("cfg");
+// Counts change when lists are loaded: groups follow by themselves.
+{ let wait = 0; const ob = new MutationObserver(() => { clearTimeout(wait); wait = setTimeout(drawFrame, 60); });
+  document.querySelectorAll(".tabs button[data-tab] .pill").forEach(p => ob.observe(p, { childList: true, attributes: true, attributeFilter: ["style"] })); }
+// Search: page names, what they are for and other words for them.
+$("find").oninput = () => {
+  const q = $("find").value.trim().toLowerCase().split(/\s+/).filter(Boolean), box = $("findList");
+  const hit = q.length ? GROUPS.flatMap(g => g[4].map(t => [t, g])).filter(([t, g]) => { const s = `${pageName(t)} ${PAGE_HINT[t] || ""} ${PAGE_WORDS[t] || ""} ${g[1]}`.toLowerCase(); return q.every(w => s.includes(w)); })
+    .sort((a, b) => pageName(b[0]).toLowerCase().includes(q[0]) - pageName(a[0]).toLowerCase().includes(q[0])).slice(0, 7) : [];
+  box.classList.toggle("hide", !q.length);
+  box.innerHTML = hit.map(([t]) => `<button type="button" data-go="${t}">${esc(pageName(t))}<small>${PAGE_HINT[t] || ""}</small></button>`).join("") || `<button type="button" disabled>Kuch nahi mila, doosra lafz likhein</button>`;
+};
+$("find").onkeydown = (e) => { if (e.key === "Enter") { const b = $("findList").querySelector("[data-go]"); if (b) b.click(); } if (e.key === "Escape") { $("find").value = ""; $("find").oninput(); } };
+document.addEventListener("click", (e) => { if (!e.target.closest("#findBox") || e.target.closest("#findList [data-go]")) { $("find").value = ""; $("findList").classList.add("hide"); } });
+
+// ---------- all requests in one place ----------
+// The buttons here press the real buttons of each page, so nothing is done twice.
+let dakSel = "";
+const DAK_COLOR = { Promotion: "#FBE3B0", "Nayi dukan": "#CFE6D0", Dawai: "#F6CFC9", Broker: "#E6D8CC", Reporter: "#CFE0F4", Vet: "#D5EAEA", "Neela tick": "#D3DEFA", Premium: "#F2E2F5", Shikayat: "#F6CFC9", "Account delete": "#E3E3E3" };
+const zilaOf = (id) => name(DISTRICTS, id)[2] || "";
+function dakItems() {
+  const L = [], add = (kind, r, x) => L.push({ kind, key: kind + ":" + (r.id || ""), when: toDate(r.createdAt), phone: r.phone, wa: r.hasWhatsapp === false ? "" : (r.whatsapp || r.phone), lines: [], ...x });
+  preqs.filter(r => r.status === "pending").forEach(r => add("Promotion", r, { title: r.name, sub: `${r.days} din, ${r.km > 0 ? r.km + " km" : "poora zila"} ${zilaOf(r.districtId)}`, pic: r.image, lines: [r.text ? "Tasveer par alfaz: " + r.text : "Sirf tasveer, koi alfaz nahi", "Pehle call kar ke qeemat batayein. Paise mil jayein to Manzoor dabayein."], ok: `[data-pqok="${CSS.escape(r.id)}"]`, no: `[data-pqno="${CSS.escape(r.id)}"]` }));
+  reqs.forEach(r => add("Nayi dukan", r, { title: r.shopName, sub: `${kindsOf(r).map(c => SHOP_CATS[c]).join(" + ")}, ${zilaOf(r.districtId)}`, lines: ["Maalik: " + (r.ownerName || ""), r.address || "", r.items || "", "Manzoor karte hi maalik ke app mein My shop khul jayega."], ok: `#tab-reqs [data-ok="${CSS.escape(r.id)}"]`, no: `#tab-reqs [data-no="${CSS.escape(r.id)}"]` }));
+  prods.filter(isPendingProd).forEach(p => { const s = shops.find(x => x.id === p.supplierId) || {}; add("Dawai", p, { title: p.name, sub: shopName(p.supplierId), phone: s.phone, wa: s.hasWhatsapp === false ? "" : (s.whatsapp || s.phone), pid: p.imageAt ? p.id : "", at: p.imageAt, lines: [typeof p.price === "number" ? `Rs ${p.price.toLocaleString("en-PK")}${p.unit ? " / " + p.unit : ""}` : "Qeemat nahi likhi", p.note || "", "Manzoori ke baad hi app mein nazar aayegi."], ok: `[data-gdok="${CSS.escape(p.id)}"]`, no: `[data-gddel="${CSS.escape(p.id)}"]`, noText: "Hatayein" }); });
+  brokerReqs.forEach(r => add("Broker", r, { title: r.firm || r.name, sub: brokerWhere(r), lines: ["Naam: " + (r.name || ""), "Kharidta hai: " + cropList(r.crops), r.address || "", [r.tehsil, zilaOf(r.districtId)].filter(Boolean).join(", ")], ok: `[data-brok="${CSS.escape(r.id)}"]`, no: `[data-brno="${CSS.escape(r.id)}"]`, go: "brokers" }));
+  repReqs.forEach(r => add("Reporter", r, { title: r.name, sub: `${r.mandi || ""}, ${zilaOf(r.districtId)}`, lines: [r.daily ? "Roz mandi jata hai" : "Roz mandi nahi jata", r.about || "", r.email || ""], ok: `[data-rrok="${CSS.escape(r.id)}"]`, no: `[data-rrno="${CSS.escape(r.id)}"]` }));
+  vetReqs.forEach(r => add("Vet", r, { title: r.name, sub: zilaOf(r.districtId), lines: [r.services || "", r.address || ""], ok: `[data-vtok="${CSS.escape(r.id)}"]`, no: `[data-vtno="${CSS.escape(r.id)}"]`, go: "vets" }));
+  badgeReqs.forEach(r => add("Neela tick", r, { title: r.name, sub: ROLES[r.role] || r.role || "", pic: r.photo, lines: [r.shopName || "", r.about || "", zilaOf(r.districtId)], ok: `[data-bok="${CSS.escape(r.id)}"]`, no: `[data-bno="${CSS.escape(r.id)}"]` }));
+  premReqs().forEach(r => add("Premium", r, { title: r.name || r.email || "User", sub: "Zyada photo mangta hai", go: "prem" }));
+  reports.forEach(r => add("Shikayat", r, { title: ((x) => x.firm || x.name || "Broker")(brokers.find(b => b.id === r.brokerId) || {}), sub: String(r.reason || ""), phone: "", wa: "", go: "brokers" }));
+  prodReports.forEach(r => add("Shikayat", r, { title: (prods.find(p => p.id === r.productId) || {}).name || "Cheez", sub: PROD_WHY[r.reason] || "", phone: "", wa: "", go: "goods" }));
+  dels.forEach(r => add("Account delete", { ...r, createdAt: r.createdAt || r.at }, { title: r.name || r.email || "User", sub: delDue(r) ? "Waqt ho gaya, data mitayein" : "Pehle rabta karein", go: "del" }));
+  return L.sort((a, b) => b.when - a.when);
+}
+const agoText = (d) => { const m = Math.round((Date.now() - d) / 6e4); return d.getTime() < 1e9 ? "" : m < 60 ? Math.max(m, 1) + " min" : m < 1440 ? Math.round(m / 60) + " ghante" : Math.round(m / 1440) + " din"; };
+function renderDak() {
+  const L = dakItems(), c = $("dakCount"); if (c.textContent !== String(L.length)) c.textContent = L.length; c.style.display = L.length ? "" : "none";
+  if (curTab !== "dak") return;
+  const x = L.find(i => i.key === dakSel) || L[0];
+  if (!x) { $("dak").innerHTML = `<div class="card"><h2>Sab kaam ho chuka hai ✓</h2><span class="muted">Koi darkhwast jawab ka intezar nahi kar rahi.</span></div>`; return; }
+  dakSel = x.key;
+  const wa = digits(x.wa) ? `<a class="btn sec" href="https://wa.me/${waNum(x.wa)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
+  $("dak").innerHTML = `<div class="dak"><div class="dl">${L.map(i => `<button type="button" data-dak="${esc(i.key)}" class="${i === x ? "on" : ""}"><span class="k" style="background:${DAK_COLOR[i.kind]}">${i.kind}</span><span class="t"><b>${esc(i.title)}</b><span>${esc(i.sub)}</span></span><span class="w">${agoText(i.when)}</span></button>`).join("")}</div>
+    <div class="dd card"><div class="muted">${x.kind}</div><h2>${esc(x.title)}</h2>
+      ${String(x.pic || "").startsWith("data:image/") ? `<img src="${esc(x.pic)}" alt="Bheji hui tasveer" data-dakpic="1">` : x.pid ? `<img data-pic="${esc(x.pid)}" data-at="${esc(x.at)}" alt="Cheez ki tasveer" style="visibility:hidden">` : ""}
+      <p><b>${esc(x.sub)}</b></p>${x.lines.filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}${digits(x.phone) ? `<p>Phone: <b>${esc(x.phone)}</b></p>` : ""}
+      <div class="row">${x.ok ? `<button type="button" class="btn" data-dakdo="ok">Manzoor</button>` : ""}${digits(x.phone) ? `<a class="btn sec" href="tel:${digits(x.phone)}">Call</a>` : ""}${wa}
+        ${x.go ? `<button type="button" class="btn sec" data-go="${x.go}">Poori tafseel</button>` : ""}${x.no ? `<button type="button" class="btn red" data-dakdo="no">${x.noText || "Mana karein"}</button>` : ""}</div></div></div>`;
+  $("dak").querySelectorAll("img[data-pic]").forEach(prodPic);
+}
+$("dak").onclick = (e) => {
+  const b = e.target.closest("[data-dak]"), d = e.target.dataset;
+  if (b) { dakSel = b.dataset.dak; renderDak(); if (window.innerWidth < 860) $("dak").querySelector(".dd").scrollIntoView({ behavior: "smooth" }); return; }
+  if (d.dakpic) return bigPic(e.target.src);
+  if (!d.dakdo) return;
+  const x = dakItems().find(i => i.key === dakSel); if (!x) return renderDak();
+  // The page of the products shows only a part of the list: show all first.
+  if (x.kind === "Dawai") { gdFilter = "all"; gdMax = 1e6; $("gd_q").value = ""; $("gd_shop").value = ""; renderProducts(); }
+  const real = document.querySelector(x[d.dakdo]);
+  if (!real) return flash("Page refresh kar ke dobara koshish karein.", false);
+  real.click(); [900, 2500, 5000].forEach(t => setTimeout(renderDak, t));
+};
+
 $("menuBtn").onclick = () => $("menu").classList.toggle("open");
-document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-go]"); if (g) openTab(g.dataset.go); });
+document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-go]"); if (g) { if (g.dataset.dk) { const i = dakItems().find(x => x.kind === g.dataset.dk); if (i) dakSel = i.key; } openTab(g.dataset.go); } });
 
 // ---------- aaj ka kaam ----------
 let appCfg = {};
 function homeSoon() { clearTimeout(homeSoon.t); homeSoon.t = setTimeout(renderHome, 1200); }
 function renderHome() {
+  renderDak();
   const d = today(), fresh = feeds.filter(f => f.status !== "seen" && !isPremReq(f)).length, noLoc = brokers.filter(b => b.active !== false && locMissing(b)).length;
-  const todo = [[brokerReqs.length, "naye broker, manzoori baqi", "brokers"], [reports.length, "broker ki shikayat", "brokers"], [reqs.length, "nayi dukan ki darkhwast", "reqs"], [preqs.filter(x => x.status === "pending").length, "promotion ki darkhwast", "preq"], [prods.filter(isPendingProd).length, "dawai / spray, manzoori baqi", "goods"], [prodReports.length, "cheez ki shikayat", "goods"], [prods.filter(p => !isPendingProd(p) && isFreshProd(p)).length, "nayi cheezein, abhi nahi dekhi", "goods"],
-    [vetReqs.length, "naye vet / vaccinator", "vets"], [badgeReqs.length, "neele tick ki darkhwast", "badge"], [repReqs.length, "naye mandi reporter", "team"], [fresh, "naye feedback", "feed"], [premReqs().length, "premium ki darkhwast", "prem"], [dels.filter(delDue).length, "account mitane ka waqt ho gaya", "del"], [dels.filter(x => !delDue(x)).length, "account delete karna chahte hain, rabta karein", "del"]].filter(x => x[0] > 0);
-  $("hm_todo").innerHTML = todo.map(([n, t, g]) => `<button type="button" class="todo" data-go="${g}"><b>${n}</b><span>${t}</span></button>`).join("")
+  const todo = [[brokerReqs.length, "naye broker, manzoori baqi", "brokers", "Broker"], [reports.length, "broker ki shikayat", "brokers"], [reqs.length, "nayi dukan ki darkhwast", "reqs", "Nayi dukan"], [preqs.filter(x => x.status === "pending").length, "promotion ki darkhwast", "preq", "Promotion"], [prods.filter(isPendingProd).length, "dawai / spray, manzoori baqi", "goods", "Dawai"], [prodReports.length, "cheez ki shikayat", "goods"], [prods.filter(p => !isPendingProd(p) && isFreshProd(p)).length, "nayi cheezein, abhi nahi dekhi", "goods"],
+    [vetReqs.length, "naye vet / vaccinator", "vets", "Vet"], [badgeReqs.length, "neele tick ki darkhwast", "badge", "Neela tick"], [repReqs.length, "naye mandi reporter", "team", "Reporter"], [fresh, "naye feedback", "feed"], [premReqs().length, "premium ki darkhwast", "prem"], [dels.filter(delDue).length, "account mitane ka waqt ho gaya", "del"], [dels.filter(x => !delDue(x)).length, "account delete karna chahte hain, rabta karein", "del"]].filter(x => x[0] > 0);
+  $("hm_todo").innerHTML = todo.map(([n, t, g, k]) => `<button type="button" class="todo" data-go="${k ? "dak" : g}"${k ? ` data-dk="${k}"` : ""}><b>${n}</b><span>${t}</span></button>`).join("")
     || `<div class="card full" style="margin:0"><b>Sab kaam ho chuka hai ✓</b><br><span class="muted">Koi nayi darkhwast ya paigham baqi nahi.</span></div>`;
   const live = promos.filter(p => p.active !== false && (!p.startDate || p.startDate <= d) && (!p.endDate || p.endDate >= d));
   const cn = (id) => name(CROPS, id)[2], sc = String(appCfg.seasonCrops || "").split(",").filter(Boolean);
@@ -1461,6 +1662,8 @@ const WATER_NAMES = { tubewell: "tubewell", canal: "nehar", both: "tubewell+neha
 const water = (w) => String(w || "").split(",").filter(Boolean).map(x => WATER_NAMES[x] || x).join("+");
 const cropNames = (ids) => String(ids || "").split(",").filter(Boolean).map(id => name(CROPS, id)[2]).join(", ");
 const digits = (p) => String(p || "").replace(/[^0-9]/g, "");
+// Call + WhatsApp links of a team member; without WhatsApp only Call.
+const contactOf = (r) => `${digits(r.phone) ? `<a href="tel:${digits(r.phone)}">📞 ${esc(r.phone)}</a>` : ""}${r.hasWhatsapp && digits(r.whatsapp || r.phone) ? `<br><a href="https://wa.me/${waNum(r.whatsapp || r.phone)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : r.hasWhatsapp === false ? `<br><span class="muted">WhatsApp nahi</span>` : ""}`;
 const waNum = (p) => { const d = digits(p); return d.startsWith("0") ? "92" + d.slice(1) : d; };
 fill("u_district", DISTRICTS, "Sab zilay");
 async function loadUsers() {
@@ -1835,7 +2038,7 @@ async function loadTeam() {
   team = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
   $("tm_districts").innerHTML = DISTRICTS.map(d => `<option value="${d[0]}">${esc(d[2])} – ${esc(d[1])}</option>`).join("");
   $("tm_shop").innerHTML = shops.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
-  $("tm_rows").innerHTML = team.map(m => `<tr><td><b>${esc(m.name || "—")}</b><br><span class="muted">${esc(m.email || "")}</span></td>
+  $("tm_rows").innerHTML = team.map(m => `<tr><td><b>${esc(m.name || "—")}</b><br><span class="muted">${esc(m.email || "")}</span>${m.phone ? `<div>${contactOf(m)}</div>` : ""}</td>
     <td>${rolesOf(m).map(r => `<div style="white-space:nowrap;margin:3px 0">${esc(ROLE_NAMES[r] || r)}${rolesOf(m).length > 1 ? ` <button class="btn sec sm" data-mrole="${m.id}|${esc(r)}" title="Sirf ye kaam hatayen">✕</button>` : ""}</div>`).join("")}</td>
     <td>${rolesOf(m).map(r => `<div style="margin:8px 0">${r === "shop" ? esc(shopName(m.supplierId)) : r === "broker" ? "Brokers tab dekhein" : (m.districts || []).map(d => esc(name(DISTRICTS, d)[2] || d)).join(", ")}</div>`).join("")}</td>
     <td><span class="pill ${m.active === false ? "off" : ""}">${m.active === false ? "Band" : "Active"}</span></td>
@@ -2313,7 +2516,7 @@ async function loadRepReqs() {
   $("rr_rows").innerHTML = repReqs.map(r => `<tr><td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
     <td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.email || "")}</span>${r.about ? `<br><span class="muted">${esc(r.about)}</span>` : ""}</td>
     <td>${esc(name(DISTRICTS, r.districtId)[2] || "")}<br><span class="urdu">${esc(r.mandi || "")}</span></td>
-    <td style="white-space:nowrap">${digits(r.phone) ? `<a href="tel:${digits(r.phone)}">📞 ${esc(r.phone)}</a>` : ""}</td>
+    <td style="white-space:nowrap">${contactOf(r)}</td>
     <td>${r.daily ? "✅ Haan" : "Nahi"}</td>
     <td style="white-space:nowrap"><button class="btn sm" data-rrok="${r.id}">✅ Approve</button> <button class="btn red sm" data-rrno="${r.id}">Reject</button></td></tr>`).join("")
     || `<tr><td colspan="6" class="muted">Koi nayi darkhwast nahi.</td></tr>`;
@@ -2323,7 +2526,7 @@ $("rr_rows").onclick = async (e) => {
   if (t.dataset.rrok) {
     const r = repReqs.find(x => x.id === t.dataset.rrok); if (!r || !r.uid) return;
     try {
-      await giveRole(r.uid, "reporter", { name: r.name || "", email: r.email || "", districts: r.districtId ? [r.districtId] : [] });
+      await giveRole(r.uid, "reporter", { name: r.name || "", email: r.email || "", districts: r.districtId ? [r.districtId] : [], phone: r.phone || "", whatsapp: r.whatsapp || "", hasWhatsapp: r.hasWhatsapp ?? null });
       await deleteDoc(doc(db, "reporter_requests", r.id));
       flash("Reporter ban gaya ✅"); loadRepReqs(); loadTeam();
     } catch (err) { flash("Error: " + err.message, false); }
