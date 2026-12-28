@@ -301,9 +301,7 @@
         <h2 id="shopFormTitle">Nayi dukan / supplier</h2>
         <div class="grid">
           <div><label>Naam *</label><input id="sh_name"></div>
-          <div><label>Qisam</label><select id="sh_cat">
-            <option value="seed">Beej</option><option value="fertilizer">Khaad</option><option value="pesticide">Spray / Dawai</option>
-            <option value="machinery">Machinery / Auzaar</option><option value="tractor">Tractor service</option><option value="other">Deegar</option></select></div>
+          <div class="full"><label>Kya kya bechte hain (jitni qismein hon sab chunein)</label><div class="chips" id="sh_cats" style="margin:4px 0 0"></div></div>
           <div><label>Zila</label><select id="sh_district"></select></div>
           <div><label>Phone (e.g. 03001234567)</label><input id="sh_phone"></div>
           <div><label>WhatsApp hai?</label><select id="sh_hwa"><option value="yes">Haan</option><option value="no">Nahi (sirf Call)</option></select></div>
@@ -369,7 +367,7 @@
     <section id="tab-team" class="hide">
       <div class="card"><h2>Team mein shamil karein</h2>
         <p class="muted">User ne pehle app mein <b>login</b> kiya ho (Google ya email). Phir yahan us ka email/naam likh kar chunein.
-          <b>Mandi reporter</b> = sirf chune hue zilon ki mandiyon ke rate daal sakta hai. <b>Dukandaar</b> = apni dukan ki products add (aap ki approval se) aur remove kar sakta hai.</p>
+          <b>Mandi reporter</b> = sirf chune hue zilon ki mandiyon ke rate daal sakta hai. <b>Dukandaar</b> = apni dukan ki cheezein laga aur hata sakta hai. Dukan <b>Approve</b> karne par maalik khud yahan aa jata hai. Aik banda teeno kaam (dukandaar, broker, reporter) kar sakta hai.</p>
         <div class="grid">
           <div style="grid-column:1/-1"><label>User (email ya naam likhein)</label>
             <input id="tm_user" list="tm_users" placeholder="e.g. ali@gmail.com"><datalist id="tm_users"></datalist>
@@ -1035,16 +1033,22 @@ $("i_save").onclick = async () => {
 // ---------- suppliers ----------
 let shops = [], editShop = null;
 const SHOP_CATS = { seed: "Beej", fertilizer: "Khaad", pesticide: "Dawai", machinery: "Machinery", tractor: "Tractor", other: "Deegar" };
+const kindsOf = (x) => { const l = Array.isArray(x.categories) ? x.categories.filter(c => SHOP_CATS[c]) : []; return l.length ? l : [SHOP_CATS[x.category] ? x.category : "other"]; };
+const kindsText = (x) => esc(kindsOf(x).map(c => SHOP_CATS[c]).join(" + "));
+let shKinds = [];
+function drawKinds() { $("sh_cats").innerHTML = Object.entries(SHOP_CATS).map(([k, n]) => `<button type="button" class="${shKinds.includes(k) ? "on" : ""}" data-kind="${k}">${n}</button>`).join(""); }
+$("sh_cats").onclick = (e) => { const k = e.target.dataset.kind; if (!k) return; shKinds = shKinds.includes(k) ? shKinds.filter(x => x !== k) : Object.keys(SHOP_CATS).filter(x => x === k || shKinds.includes(x)); drawKinds(); };
+drawKinds();
 async function loadShops() {
   const snap = await getDocs(collection(db, "suppliers"));
   shops = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
-  $("sh_rows").innerHTML = shops.map(x => `<tr><td>${esc(x.name)}${x.verified ? " ✔️" : ""}</td><td>${esc(SHOP_CATS[x.category] || x.category)}</td>
+  $("sh_rows").innerHTML = shops.map(x => `<tr><td>${esc(x.name)}${x.verified ? " ✔️" : ""}</td><td>${kindsText(x)}</td>
     <td>${esc(name(DISTRICTS, x.districtId)[2] || "")}</td><td>${esc(x.phone)}</td>
     <td><span class="pill ${x.active === false ? "off" : ""}">${x.active === false ? "Hidden" : "Active"}</span></td>
     <td><button class="btn sm" data-shpro="${x.id}">📣 Promotion mein lagayen</button> <button class="btn sec sm" data-edit="${x.id}">Edit</button> <button class="btn red sm" data-del="${x.id}">Delete</button></td></tr>`).join("")
     || `<tr><td colspan="6" class="muted">Abhi koi dukan nahi.</td></tr>`;
 }
-function resetShop() { editShop = null; ["sh_name","sh_phone","sh_wa","sh_addr","sh_note","sh_lat","sh_lng"].forEach(i => $(i).value = ""); $("sh_hwa").value = "yes";
+function resetShop() { editShop = null; shKinds = []; drawKinds(); ["sh_name","sh_phone","sh_wa","sh_addr","sh_note","sh_lat","sh_lng"].forEach(i => $(i).value = ""); $("sh_hwa").value = "yes";
   $("sh_verified").checked = false; $("sh_active").checked = true; $("shopFormTitle").textContent = "Nayi dukan / supplier"; $("sh_cancel").classList.add("hide"); }
 $("sh_cancel").onclick = resetShop;
 $("sh_rows").onclick = async (e) => {
@@ -1052,7 +1056,7 @@ $("sh_rows").onclick = async (e) => {
   if (t.dataset.shpro) return shopPromo(shops.find(y => y.id === t.dataset.shpro));
   if (t.dataset.edit) {
     const x = shops.find(y => y.id === t.dataset.edit); editShop = x.id;
-    $("sh_name").value = x.name || ""; $("sh_cat").value = x.category || "other"; $("sh_district").value = x.districtId || "";
+    $("sh_name").value = x.name || ""; shKinds = kindsOf(x); drawKinds(); $("sh_district").value = x.districtId || "";
     $("sh_phone").value = x.phone || ""; $("sh_wa").value = x.whatsapp || ""; $("sh_hwa").value = x.hasWhatsapp === false ? "no" : "yes"; $("sh_addr").value = x.address || ""; $("sh_note").value = x.note || "";
     $("sh_lat").value = x.lat ?? ""; $("sh_lng").value = x.lng ?? "";
     $("sh_verified").checked = !!x.verified; $("sh_active").checked = x.active !== false;
@@ -1063,7 +1067,8 @@ $("sh_rows").onclick = async (e) => {
 $("sh_save").onclick = async () => {
   const nm = $("sh_name").value.trim();
   if (!nm) return flash("Naam lazmi hai.", false);
-  const data = { name: nm, category: $("sh_cat").value, districtId: $("sh_district").value || null, phone: $("sh_phone").value.trim(),
+  if (!shKinds.length) return flash("Kam az kam aik qisam chunein.", false);
+  const data = { name: nm, category: shKinds[0], categories: shKinds, districtId: $("sh_district").value || null, phone: $("sh_phone").value.trim(),
     whatsapp: $("sh_wa").value.trim(), hasWhatsapp: $("sh_hwa").value !== "no", address: $("sh_addr").value.trim(), note: $("sh_note").value.trim(),
     verified: $("sh_verified").checked, active: $("sh_active").checked, updatedAt: new Date().toISOString() };
   const la = parseFloat($("sh_lat").value), lo = parseFloat($("sh_lng").value);
@@ -1085,7 +1090,7 @@ async function loadReqs() {
   $("rq_rows").innerHTML = reqs.map(r => `<tr>
     <td>${esc(String(r.createdAt || "").slice(0, 10))}</td>
     <td><b>${esc(r.shopName)}</b><br><span class="muted">${esc(r.ownerName)}</span>${r.items ? `<br><span class="muted">${esc(r.items)}</span>` : ""}</td>
-    <td>${esc(SHOP_CATS[r.category] || r.category)}</td>
+    <td>${kindsText(r)}</td>
     <td>${esc(name(DISTRICTS, r.districtId)[2] || "")}<br><span class="muted">${esc(r.address)}</span></td>
     <td>${esc(r.phone)}${r.hasWhatsapp === false ? `<br><span class="muted">WhatsApp: Nahi (sirf call)</span>` : (r.whatsapp ? `<br><span class="muted">WA: ${esc(r.whatsapp)}</span>` : `<br><span class="muted">WA: isi number par</span>`)}</td>
     <td>${typeof r.lat === "number" && typeof r.lng === "number" ? `<a href="${mapLink(r.lat, r.lng)}" target="_blank" rel="noopener">🗺️ Map par dekhein</a>` : `<span class="muted">nahi di</span>`}</td>
@@ -1096,14 +1101,20 @@ $("rq_rows").onclick = async (e) => {
   const t = e.target;
   if (t.dataset.ok) {
     const r = reqs.find(x => x.id === t.dataset.ok); if (!r) return;
-    const data = { name: r.shopName, category: r.category || "other", districtId: r.districtId || null, phone: r.phone || "",
+    const data = { name: r.shopName, category: kindsOf(r)[0], categories: kindsOf(r), districtId: r.districtId || null, phone: r.phone || "",
       whatsapp: r.whatsapp || "", hasWhatsapp: r.hasWhatsapp !== false, address: r.address || "", note: [r.ownerName, r.items].filter(Boolean).join(" • "),
       verified: false, active: true, updatedAt: new Date().toISOString() };
     if (typeof r.lat === "number" && typeof r.lng === "number") { data.lat = r.lat; data.lng = r.lng; }
     try {
-      await addDoc(collection(db, "suppliers"), data);
+      // The sender becomes the owner: "My shop" opens in his app.
+      if (r.uid) {
+        const st = await getDoc(doc(db, "staff", r.uid)), old = st.exists() && rolesOf(st.data()).includes("shop") && shops.find(x => x.id === st.data().supplierId);
+        if (old && !confirm(`Is bande ki pehle se dukan hai: ${old.name}.\nOK dabayein to ab is nayi dukan ka maalik hoga, purani ka nahi rahega.`)) return;
+      }
+      const ref = await addDoc(collection(db, "suppliers"), data);
       await deleteDoc(doc(db, "shop_requests", r.id));
-      flash("Dukan approve ho gayi ✅ (Dukanen tab mein edit kar sakte hain)"); loadReqs(); loadShops();
+      if (r.uid) await giveRole(r.uid, "shop", { name: r.ownerName || "", email: r.email || "", supplierId: ref.id, noProducts: false });
+      flash(r.uid ? "Dukan approve ho gayi ✅ Maalik app mein \"My shop\" khol sakta hai." : "Dukan lag gayi ✅ Maalik ko Team safhe se Dukandaar banayein."); await loadShops(); loadReqs(); loadTeam();
     } catch (err) { flash("Error: " + err.message, false); }
   }
   if (t.dataset.no && confirm("Ye darkhwast reject (delete) karein?")) {
@@ -1409,11 +1420,12 @@ async function loadDel() {
 }
 // Everything of one user: documents named by his id + everything he sent.
 const DEL_DOCS = ["profiles", "brokers", "vets", "verified", "premium", "staff", "promo_requests"];
-const DEL_SENT = ["broker_requests", "vet_requests", "badge_requests", "reporter_requests", "feedback", "reviews", "reports", "product_reports"];
+const DEL_SENT = ["shop_requests", "broker_requests", "vet_requests", "badge_requests", "reporter_requests", "feedback", "reviews", "reports", "product_reports"];
 async function wipeUser(uid) {
   const st = await getDoc(doc(db, "staff", uid)), shop = st.exists() ? st.data().supplierId : "";
   for (const id of ["main", "photo"]) await deleteDoc(doc(db, "users", uid, "backup", id)); // first: the rules check the 15 days here
   for (const c of DEL_DOCS) await deleteDoc(doc(db, c, uid));
+  await deleteDoc(doc(db, "promo_requests", uid + "_b"));
   for (const c of DEL_SENT) {
     const snap = await getDocs(query(collection(db, c), where("uid", "==", uid)));
     for (const d of snap.docs) await deleteDoc(doc(db, c, d.id));
@@ -1665,7 +1677,7 @@ function renderProducts() {
   const kinds = { all: ["Sab", () => true], fresh: ["Abhi nahi dekhi", isFreshProd], pending: ["Dawai, manzoori baqi", isPendingProd], rep: ["Shikayat", p => prodReportsOf(p.id).length > 0] };
   $("gd_chips").innerHTML = Object.entries(kinds).map(([k, [n, f]]) => `<button type="button" class="${gdFilter === k ? "on" : ""}" data-gdf="${k}">${n} (${base.filter(f).length})</button>`).join("");
   // One shop chosen: it can be stopped from adding products.
-  const own = shop ? team.filter(m => m.role === "shop" && m.supplierId === shop) : [], off = own.some(m => m.noProducts);
+  const own = shop ? team.filter(m => rolesOf(m).includes("shop") && m.supplierId === shop) : [], off = own.some(m => m.noProducts);
   $("gd_block").classList.toggle("hide", !own.length);
   $("gd_block").innerHTML = `<button type="button" class="btn ${off ? "" : "red"} sm" data-gdblock="${off ? "0" : "1"}">${off ? "Is dukan ko dobara ijazat dein" : "Is dukan ko nayi cheez lagane se rokein"}</button><span class="muted">${off ? "Abhi ye dukan nayi cheez nahi laga sakti." : ""}</span>`;
   const list = base.filter(kinds[gdFilter][1]), days = {};
@@ -1710,7 +1722,7 @@ $("gd_block").onclick = async (e) => {
   const shop = $("gd_shop").value;
   if (v === "1" && !confirm(`${shopName(shop)} ko nayi cheez lagane se rokna hai? Purani cheezein app mein rahengi.`)) return;
   try {
-    for (const m of team.filter(m => m.role === "shop" && m.supplierId === shop)) await updateDoc(doc(db, "staff", m.id), { noProducts: v === "1" });
+    for (const m of team.filter(m => rolesOf(m).includes("shop") && m.supplierId === shop)) await updateDoc(doc(db, "staff", m.id), { noProducts: v === "1" });
     flash(v === "1" ? "Rok diya ✅" : "Ijazat de di ✅"); await loadTeam(); renderProducts();
   } catch (err) { flash("Nahi hua: " + err.message, false); }
 };
@@ -1742,7 +1754,7 @@ async function removeProduct(id) {
 // ---------- promotion requests (shop owners / brokers) ----------
 let preqs = [], preqOpen = null; // preqOpen: the request that is finished in the promotion form
 const PQ_STATE = (r) => r.status === "rejected" ? ["Mana kar diya", "off"] : r.endDate && r.endDate >= today() ? [`Chal rahi, ${r.endDate} tak`, ""] : ["Khatam", "off"];
-const preqOwner = (r) => { const x = r.kind === "broker" ? brokers.find(b => b.id === r.id) : shops.find(y => y.id === r.supplierId); return x ? { kind: r.kind, x } : null; };
+const preqOwner = (r) => { const x = r.kind === "broker" ? brokers.find(b => b.id === r.uid) : shops.find(y => y.id === r.supplierId); return x ? { kind: r.kind, x } : null; };
 const addDays = (n) => dayOf(new Date(Date.now() + n * 864e5));
 async function loadPromoReqs() {
   const snap = await getDocs(collection(db, "promo_requests"));
@@ -1802,6 +1814,21 @@ async function syncReq(promoId, endDate) {
 
 // ---------- team (reporters / shop owners) ----------
 let team = [], teamUser = null;
+const ROLE_NAMES = { shop: "🏪 Dukandaar", broker: "🤝 Broker", reporter: "📝 Mandi reporter" };
+// One login can have all three. Older documents hold only "role".
+const rolesOf = (m) => Array.isArray(m.roles) && m.roles.length ? m.roles : (m.role ? [m.role] : []);
+async function giveRole(uid, role, more) {
+  const st = await getDoc(doc(db, "staff", uid)), old = st.exists() ? st.data() : {};
+  const roles = [...new Set([...(old.active === false ? [] : rolesOf(old)), role])];
+  const data = { ...old, ...more, name: old.name || more.name || "", email: old.email || more.email || "", roles, role: roles[0], active: true, updatedAt: new Date().toISOString() };
+  await setDoc(doc(db, "staff", uid), data);
+}
+async function takeRole(uid, role) {
+  const st = await getDoc(doc(db, "staff", uid)); if (!st.exists()) return;
+  const roles = rolesOf(st.data()).filter(r => r !== role);
+  if (roles.length) await updateDoc(doc(db, "staff", uid), { roles, role: roles[0], updatedAt: new Date().toISOString() });
+  else await deleteDoc(doc(db, "staff", uid));
+}
 async function loadTeam() {
   if (!shops.length) await loadShops().catch(() => {});
   const snap = await getDocs(collection(db, "staff"));
@@ -1809,8 +1836,8 @@ async function loadTeam() {
   $("tm_districts").innerHTML = DISTRICTS.map(d => `<option value="${d[0]}">${esc(d[2])} – ${esc(d[1])}</option>`).join("");
   $("tm_shop").innerHTML = shops.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
   $("tm_rows").innerHTML = team.map(m => `<tr><td><b>${esc(m.name || "—")}</b><br><span class="muted">${esc(m.email || "")}</span></td>
-    <td>${m.role === "shop" ? "🏪 Dukandaar" : (m.role === "broker" ? "🤝 Broker" : "📝 Mandi reporter")}</td>
-    <td>${m.role === "shop" ? esc(shopName(m.supplierId)) : (m.role === "broker" ? "Brokers tab dekhein" : (m.districts || []).map(d => esc(name(DISTRICTS, d)[2] || d)).join(", "))}</td>
+    <td>${rolesOf(m).map(r => `<div style="white-space:nowrap;margin:3px 0">${esc(ROLE_NAMES[r] || r)}${rolesOf(m).length > 1 ? ` <button class="btn sec sm" data-mrole="${m.id}|${esc(r)}" title="Sirf ye kaam hatayen">✕</button>` : ""}</div>`).join("")}</td>
+    <td>${rolesOf(m).map(r => `<div style="margin:8px 0">${r === "shop" ? esc(shopName(m.supplierId)) : r === "broker" ? "Brokers tab dekhein" : (m.districts || []).map(d => esc(name(DISTRICTS, d)[2] || d)).join(", ")}</div>`).join("")}</td>
     <td><span class="pill ${m.active === false ? "off" : ""}">${m.active === false ? "Band" : "Active"}</span></td>
     <td style="white-space:nowrap"><button class="btn sec sm" data-mtog="${m.id}">${m.active === false ? "Chalu" : "Band"} karein</button>
       <button class="btn red sm" data-mdel="${m.id}">Hatayen</button></td></tr>`).join("")
@@ -1831,7 +1858,7 @@ $("tm_role").onchange = () => { const shop = $("tm_role").value === "shop";
 $("tm_save").onclick = async () => {
   if (!teamUser) return flash("Pehle list se user chunein.", false);
   const role = $("tm_role").value;
-  const data = { name: teamUser.name || "", email: teamUser.email || "", role, active: true, updatedAt: new Date().toISOString() };
+  const data = { name: teamUser.name || "", email: teamUser.email || "" };
   if (role === "reporter") {
     data.districts = [...$("tm_districts").selectedOptions].map(o => o.value);
     if (!data.districts.length) return flash("Kam az kam aik zila chunein.", false);
@@ -1839,7 +1866,7 @@ $("tm_save").onclick = async () => {
     data.supplierId = $("tm_shop").value;
     if (!data.supplierId) return flash("Dukan chunein (pehle Dukanen tab mein dukan bani ho).", false);
   }
-  try { await setDoc(doc(db, "staff", teamUser.id), data); flash("Team mein add ho gaya ✅ (app mein More → dobara kholein)");
+  try { await giveRole(teamUser.id, role, data); flash("Team mein add ho gaya ✅ Is ke purane kaam bhi qaim hain.");
     $("tm_user").value = ""; teamUser = null; $("tm_pick").textContent = ""; loadTeam(); }
   catch (err) { flash("Error: " + err.message, false); }
 };
@@ -1847,7 +1874,9 @@ $("tm_rows").onclick = async (e) => {
   const t = e.target;
   if (t.dataset.mtog) { const m = team.find(x => x.id === t.dataset.mtog); if (!m) return;
     try { await updateDoc(doc(db, "staff", m.id), { active: m.active === false }); loadTeam(); } catch (err) { flash("Error: " + err.message, false); } }
-  if (t.dataset.mdel && confirm("Is bande ko team se hata dein?")) {
+  if (t.dataset.mrole) { const [id, r] = t.dataset.mrole.split("|"); if (!confirm(`Sirf "${ROLE_NAMES[r] || r}" wala kaam hatayen? Baqi kaam qaim rahenge.`)) return;
+    try { await takeRole(id, r); loadTeam(); } catch (err) { flash("Error: " + err.message, false); } }
+  if (t.dataset.mdel && confirm("Is bande ko team se poori tarah hata dein? (us ke saare kaam)")) {
     try { await deleteDoc(doc(db, "staff", t.dataset.mdel)); loadTeam(); } catch (err) { flash("Error: " + err.message, false); } }
 };
 
@@ -1936,7 +1965,7 @@ $("br_rq").onclick = async (e) => {
     if (typeof r.mandiLat === "number" && typeof r.mandiLng === "number") { data.mandiLat = r.mandiLat; data.mandiLng = r.mandiLng; }
     try {
       await setDoc(doc(db, "brokers", r.uid), data);
-      await setDoc(doc(db, "staff", r.uid), { name: r.name || "", email: r.email || "", role: "broker", active: true, updatedAt: new Date().toISOString() });
+      await giveRole(r.uid, "broker", { name: r.name || "", email: r.email || "" });
       await deleteDoc(doc(db, "broker_requests", r.id));
       flash("Broker approve ho gaya ✅"); loadBrokers(); loadTeam();
     } catch (err) { flash("Error: " + err.message, false); }
@@ -2114,7 +2143,7 @@ $("br_rows").onclick = async (e) => {
     if (t.dataset.brdel) {
       if (!confirm("Ye broker app se poori tarah hata dein?")) return;
       await deleteDoc(doc(db, "brokers", b.id));
-      await deleteDoc(doc(db, "staff", b.id)).catch(() => {});
+      await takeRole(b.id, "broker").catch(() => {});
       loadTeam();
     }
     loadBrokers();
@@ -2294,8 +2323,7 @@ $("rr_rows").onclick = async (e) => {
   if (t.dataset.rrok) {
     const r = repReqs.find(x => x.id === t.dataset.rrok); if (!r || !r.uid) return;
     try {
-      await setDoc(doc(db, "staff", r.uid), { name: r.name || "", email: r.email || "", role: "reporter",
-        districts: r.districtId ? [r.districtId] : [], active: true, updatedAt: new Date().toISOString() });
+      await giveRole(r.uid, "reporter", { name: r.name || "", email: r.email || "", districts: r.districtId ? [r.districtId] : [] });
       await deleteDoc(doc(db, "reporter_requests", r.id));
       flash("Reporter ban gaya ✅"); loadRepReqs(); loadTeam();
     } catch (err) { flash("Error: " + err.message, false); }
