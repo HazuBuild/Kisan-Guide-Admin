@@ -125,6 +125,17 @@
   .looks { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; } .looks button { border:2px solid var(--line); border-radius:16px; background:#fff; padding:16px; text-align:left; font:inherit; cursor:pointer; color:#1d261d; }
   .looks button.on { border-color:#17552A; background:#EEF6EC; } .looks b { display:block; font-size:17px; margin-bottom:4px; } .looks span { color:var(--mut); font-size:14.5px; line-height:1.45; }
   @media (max-width:860px) { header { padding:10px 14px; gap:9px; } main { padding:16px 14px 90px; } header h1 { flex:1 1 0; font-size:16.5px; } header .hb { padding:0 11px; } #findBox { order:5; flex-basis:100%; max-width:none; } .tabs { width:auto; border:0; } body[data-look="3"] #topTabs.show { padding:0 8px; } #topTabs button { padding:0 12px; font-size:15px; } }
+  /* district search + choosing many rows */
+  .dp { position:relative; } .dp > select { display:none !important; } .dp .dpl { position:absolute; left:0; right:0; top:100%; margin-top:4px; max-height:290px; overflow:auto; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 28px #0003; z-index:30; }
+  .dp .dpl button { display:block; width:100%; min-height:44px; text-align:left; border:0; border-bottom:1px solid #EDF0EB; background:#fff; padding:9px 14px; font:inherit; font-size:15.5px; color:#1d261d; cursor:pointer; } .dp .dpl button:hover, .dp .dpl button.cur { background:#E6F1E4; } .dp .dpl small { color:var(--mut); font-size:13.5px; }
+  .dp .dpc { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; } .dp .dpc:empty { display:none; } .dp .dpc button { min-height:40px; border:0; border-radius:20px; background:#17552A; color:#fff; padding:0 15px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+  .dp .dpx { position:absolute; right:5px; top:50%; transform:translateY(-50%); width:36px; height:36px; border:0; background:none; font-size:17px; color:var(--mut); cursor:pointer; } .dp .dpi { position:relative; }
+  .ck { width:46px; } .ck label, label.ckl { display:inline-flex; align-items:center; justify-content:center; min-width:40px; min-height:40px; margin:0; cursor:pointer; } input.ckb { width:21px; height:21px; margin:0; accent-color:#17552A; cursor:pointer; }
+  label.ckall { display:inline-flex; align-items:center; gap:10px; min-height:44px; margin:0 0 8px; font-size:15.5px; font-weight:600; color:#1d261d; cursor:pointer; } .picked { background:#EEF6EC !important; }
+  .dr { display:flex; align-items:stretch; border-bottom:1px solid #EDF0EB; } .dr > label.ckl { padding-left:10px; } .dr > button { border-bottom:0; flex:1; min-width:0; } .dakall { padding:6px 16px 0; border-bottom:1px solid #EDF0EB; }
+  #bulk { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#17552A; color:#fff; border-radius:16px; padding:12px 16px; box-shadow:0 10px 34px #0006; z-index:45; max-width:calc(100vw - 20px); width:max-content; } #bulk.hide { display:none; } body.hasBulk #msg { bottom:150px !important; top:auto; } #bulk b { font-size:16.5px; margin-right:6px; }
+  #bulk button { min-height:46px; border:0; border-radius:11px; padding:0 18px; font:inherit; font-size:15.5px; font-weight:700; cursor:pointer; background:#fff; color:#17552A; } #bulk button.red { background:#C62828; color:#fff; } #bulk button.no { background:none; color:#fff; border:1px solid #ffffffa0; } #bulk button:disabled { opacity:.6; }
+  #ask { border:0; border-radius:18px; padding:22px; width:min(520px,calc(100vw - 24px)); color:#1d261d; } #ask::backdrop { background:#0008; } #ask h2 { margin:0 0 10px; } #ask ul { max-height:260px; overflow:auto; margin:0 0 16px; padding-left:22px; line-height:1.7; }
 </style>
 </head>
 <body>
@@ -434,8 +445,8 @@
             <div id="tm_pick" class="muted" style="margin-top:4px"></div></div>
           <div><label>Kaam</label><select id="tm_role"><option value="reporter">📝 Mandi reporter</option><option value="shop">🏪 Dukandaar</option></select></div>
           <div id="tm_shopBox" class="hide"><label>Kaunsi dukan (Dukanen list se)</label><select id="tm_shop"></select></div>
-          <div id="tm_distBox" style="grid-column:1/-1"><label>Zile (Ctrl dabaa kar ek se zyada chunein)</label>
-            <select id="tm_districts" multiple size="8" style="height:auto"></select></div>
+          <div id="tm_distBox" style="grid-column:1/-1"><label>Zile (jitne chahein chunein)</label>
+            <select id="tm_districts" multiple></select></div>
         </div>
         <div class="row"><button id="tm_save" class="btn">Team mein add / update</button></div>
       </div>
@@ -696,6 +707,8 @@ const CROPS = [["wheat","گندم","Wheat"],["rice","چاول (دھان)","Rice"
   ["sugarcane","گنا","Sugarcane"],["potato","آلو","Potato"],["mustard","سرسوں","Mustard"],["tomato","ٹماٹر","Tomato"],["onion","پیاز","Onion"],["other","دیگر","Other"]];
 // All districts of Pakistan (same ids as the app, generated by tools/gen_districts.py).
 const DISTRICTS = [["attock", "اٹک", "Attock"], ["bahawalnagar", "بہاولنگر", "Bahawalnagar"], ["bahawalpur", "بہاولپور", "Bahawalpur"], ["bhakkar", "بھکر", "Bhakkar"], ["chakwal", "چکوال", "Chakwal"], ["chiniot", "چنیوٹ", "Chiniot"], ["dera_ghazi_khan", "ڈیرہ غازی خان", "Dera Ghazi Khan"], ["faisalabad", "فیصل آباد", "Faisalabad"], ["gujranwala", "گوجرانوالہ", "Gujranwala"], ["gujrat", "گجرات", "Gujrat"], ["hafizabad", "حافظ آباد", "Hafizabad"], ["jampur", "جام پور", "Jampur"], ["jhang", "جھنگ", "Jhang"], ["jhelum", "جہلم", "Jhelum"], ["kasur", "قصور", "Kasur"], ["khanewal", "خانیوال", "Khanewal"], ["khushab", "خوشاب", "Khushab"], ["kot_addu", "کوٹ ادو", "Kot Addu"], ["lahore", "لاہور", "Lahore"], ["layyah", "لیہ", "Layyah"], ["lodhran", "لودھراں", "Lodhran"], ["mandi_bahauddin", "منڈی بہاؤالدین", "Mandi Bahauddin"], ["mianwali", "میانوالی", "Mianwali"], ["multan", "ملتان", "Multan"], ["murree", "مری", "Murree"], ["muzaffargarh", "مظفر گڑھ", "Muzaffargarh"], ["nankana_sahib", "ننکانہ صاحب", "Nankana Sahib"], ["narowal", "نارووال", "Narowal"], ["okara", "اوکاڑہ", "Okara"], ["pakpattan", "پاکپتن", "Pakpattan"], ["rahim_yar_khan", "رحیم یار خان", "Rahim Yar Khan"], ["rajanpur", "راجن پور", "Rajanpur"], ["rawalpindi", "راولپنڈی", "Rawalpindi"], ["sahiwal", "ساہیوال", "Sahiwal"], ["sargodha", "سرگودھا", "Sargodha"], ["sheikhupura", "شیخوپورہ", "Sheikhupura"], ["sialkot", "سیالکوٹ", "Sialkot"], ["talagang", "تلہ گنگ", "Talagang"], ["toba_tek_singh", "ٹوبہ ٹیک سنگھ", "Toba Tek Singh"], ["taunsa", "تونسہ", "Taunsa"], ["vehari", "وہاڑی", "Vehari"], ["wazirabad", "وزیرآباد", "Wazirabad"], ["badin", "بدین", "Badin"], ["dadu", "دادو", "Dadu"], ["ghotki", "گھوٹکی", "Ghotki"], ["hyderabad", "حیدرآباد", "Hyderabad"], ["jacobabad", "جیکب آباد", "Jacobabad"], ["jamshoro", "جامشورو", "Jamshoro"], ["karachi_central", "کراچی وسطی", "Karachi Central"], ["karachi_east", "کراچی شرقی", "Karachi East"], ["karachi_south", "کراچی جنوبی", "Karachi South"], ["karachi_west", "کراچی غربی", "Karachi West"], ["kashmore", "کشمور", "Kashmore"], ["keamari", "کیماڑی", "Keamari"], ["khairpur", "خیرپور", "Khairpur"], ["korangi", "کورنگی", "Korangi"], ["larkana", "لاڑکانہ", "Larkana"], ["malir", "ملیر", "Malir"], ["matiari", "مٹیاری", "Matiari"], ["mirpur_khas", "میرپور خاص", "Mirpur Khas"], ["naushahro_feroze", "نوشہرو فیروز", "Naushahro Feroze"], ["qambar_shahdadkot", "قمبر شہدادکوٹ", "Qambar Shahdadkot"], ["sanghar", "سانگھڑ", "Sanghar"], ["shaheed_benazirabad", "شہید بینظیر آباد", "Shaheed Benazirabad"], ["shikarpur", "شکارپور", "Shikarpur"], ["sujawal", "سجاول", "Sujawal"], ["sukkur", "سکھر", "Sukkur"], ["tando_allahyar", "ٹنڈو الہ یار", "Tando Allahyar"], ["tando_muhammad_khan", "ٹنڈو محمد خان", "Tando Muhammad Khan"], ["tharparkar", "تھرپارکر", "Tharparkar"], ["thatta", "ٹھٹھہ", "Thatta"], ["umerkot", "عمرکوٹ", "Umerkot"], ["abbottabad", "ایبٹ آباد", "Abbottabad"], ["allai", "الائی", "Allai"], ["bajaur", "باجوڑ", "Bajaur"], ["bannu", "بنوں", "Bannu"], ["batagram", "بٹگرام", "Batagram"], ["buner", "بونیر", "Buner"], ["central_dir", "دیر وسطی", "Central Dir"], ["charsadda", "چارسدہ", "Charsadda"], ["dera_ismail_khan", "ڈیرہ اسماعیل خان", "Dera Ismail Khan"], ["hangu", "ہنگو", "Hangu"], ["haripur", "ہری پور", "Haripur"], ["karak", "کرک", "Karak"], ["khyber", "خیبر", "Khyber"], ["kohat", "کوہاٹ", "Kohat"], ["kolai_palas", "کولئی پالس", "Kolai-Palas"], ["kurram", "کرم", "Kurram"], ["lakki_marwat", "لکی مروت", "Lakki Marwat"], ["lower_chitral", "چترال زیریں", "Lower Chitral"], ["lower_dir", "دیر زیریں", "Lower Dir"], ["lower_kohistan", "کوہستان زیریں", "Lower Kohistan"], ["lower_south_waziristan", "جنوبی وزیرستان زیریں", "Lower South Waziristan"], ["malakand", "مالاکنڈ", "Malakand"], ["mansehra", "مانسہرہ", "Mansehra"], ["mardan", "مردان", "Mardan"], ["mohmand", "مہمند", "Mohmand"], ["north_waziristan", "شمالی وزیرستان", "North Waziristan"], ["nowshera", "نوشہرہ", "Nowshera"], ["orakzai", "اورکزئی", "Orakzai"], ["peshawar", "پشاور", "Peshawar"], ["shangla", "شانگلہ", "Shangla"], ["swabi", "صوابی", "Swabi"], ["swat", "سوات", "Swat"], ["tank", "ٹانک", "Tank"], ["torghar", "تورغر", "Torghar"], ["upper_chitral", "چترال بالا", "Upper Chitral"], ["upper_dir", "دیر بالا", "Upper Dir"], ["upper_kohistan", "کوہستان بالا", "Upper Kohistan"], ["upper_south_waziristan", "جنوبی وزیرستان بالا", "Upper South Waziristan"], ["upper_swat", "سوات بالا", "Upper Swat"], ["awaran", "آواران", "Awaran"], ["barkhan", "بارکھان", "Barkhan"], ["chagai", "چاغی", "Chagai"], ["chaman", "چمن", "Chaman"], ["dera_bugti", "ڈیرہ بگٹی", "Dera Bugti"], ["duki", "دکی", "Duki"], ["gwadar", "گوادر", "Gwadar"], ["harnai", "ہرنائی", "Harnai"], ["hub", "حب", "Hub"], ["jafarabad", "جعفرآباد", "Jafarabad"], ["jhal_magsi", "جھل مگسی", "Jhal Magsi"], ["kachhi", "کچھی", "Kachhi"], ["kalat", "قلات", "Kalat"], ["karezat", "کاریزات", "Karezat"], ["kech", "کیچ", "Kech"], ["kharan", "خاران", "Kharan"], ["khuzdar", "خضدار", "Khuzdar"], ["kohlu", "کوہلو", "Kohlu"], ["lasbela", "لسبیلہ", "Lasbela"], ["loralai", "لورالائی", "Loralai"], ["mastung", "مستونگ", "Mastung"], ["musakhel", "موسیٰ خیل", "Musakhel"], ["nasirabad", "نصیرآباد", "Nasirabad"], ["nushki", "نوشکی", "Nushki"], ["panjgur", "پنجگور", "Panjgur"], ["pishin", "پشین", "Pishin"], ["qila_abdullah", "قلعہ عبداللہ", "Qilla Abdullah"], ["qila_saifullah", "قلعہ سیف اللہ", "Qila Saifullah"], ["quetta", "کوئٹہ", "Quetta"], ["sherani", "شیرانی", "Sherani"], ["sibi", "سبی", "Sibi"], ["sohbatpur", "صحبت پور", "Sohbatpur"], ["surab", "سوراب", "Surab"], ["usta_muhammad", "اوستہ محمد", "Usta Muhammad"], ["washuk", "واشک", "Washuk"], ["zhob", "ژوب", "Zhob"], ["ziarat", "زیارت", "Ziarat"], ["islamabad", "اسلام آباد", "Islamabad"], ["bagh", "باغ", "Bagh"], ["bhimber", "بھمبر", "Bhimber"], ["hattian_bala", "ہٹیاں بالا", "Hattian Bala"], ["haveli", "حویلی", "Haveli"], ["kotli", "کوٹلی", "Kotli"], ["mirpur", "میرپور", "Mirpur"], ["muzaffarabad", "مظفرآباد", "Muzaffarabad"], ["neelum", "نیلم", "Neelum"], ["poonch", "پونچھ", "Poonch"], ["sudhnoti", "سدھنوتی", "Sudhnoti"], ["astore", "استور", "Astore"], ["diamer", "دیامر", "Diamer"], ["ghanche", "گانچھے", "Ghanche"], ["ghizer", "غذر", "Ghizer"], ["gilgit", "گلگت", "Gilgit"], ["hunza", "ہنزہ", "Hunza"], ["kharmang", "کھرمنگ", "Kharmang"], ["nagar", "نگر", "Nagar"], ["shigar", "شگر", "Shigar"], ["skardu", "سکردو", "Skardu"]];
+// Tehsils of each district (from lib/core/constants/pk_districts.dart), only for the search.
+const TEHSILS = {"attock":"Attock|Fateh Jang|Hassan Abdal|Hazro|Jand|Pindi Gheb","bahawalnagar":"Bahawalnagar|Chishtian|Haroonabad|Minchinabad|Fort Abbas","bahawalpur":"Ahmadpur East|Bahawalpur City|Yazman|Bahawalpur Saddar|Hasilpur|Khairpur Tamewali","bhakkar":"Bhakkar|Darya Khan|Kaloorkot|Mankera","chakwal":"Chakwal|Choa Saidan Shah|Kallar Kahar","chiniot":"Bhowana|Chiniot|Lalian","dera_ghazi_khan":"Dera Ghazi Khan|Kot Chutta","faisalabad":"Chak Jhumra|Faisalabad City|Faisalabad Sadar|Jaranwala|Samundri|Tandlianwala","gujranwala":"Gujranwala City|Gujranwala Saddar|Kamoke|Nowshera Virkan","gujrat":"Gujrat|Kharian|Sarai Alamgir|Jalalpur Jattan|Kunjah","hafizabad":"Pindi Bhattian|Hafizabad","jampur":"Muhammadpur|Jampur|Dajal|Jampur Tribal Area","jhang":"Shorkot|Jhang|Ahmadpur Sial|Athara Hazari|Mandi Shah Jeewna","jhelum":"Dina|Jhelum|Pind Dadan Khan|Sohawa","kasur":"Chunian|Kasur|Kot Radha Kishan|Pattoki","khanewal":"Jahanian|Kabirwala|Khanewal|Mian Channu","khushab":"Khushab|Noorpur Thal|Quaidabad|Naushera (Wadi-e-Soon)","kot_addu":"Chowk Sarwar Shaheed|Kot Addu","lahore":"Lahore Cantonment|Lahore City|Model Town|Raiwind|Shalimar","layyah":"Karor Lal Esan|Chaubara|Layyah","lodhran":"Dunyapur|Kahror Pacca|Lodhran","mandi_bahauddin":"Mandi Bahauddin|Malakwal|Phalia","mianwali":"Isakhel|Mianwali|Piplan","multan":"Jalalpur Pirwala|Multan City|Multan Saddar|Shujabad","murree":"Kotli Sattian|Murree","muzaffargarh":"Jatoi|Alipur|Muzaffargarh","nankana_sahib":"Sangla Hill|Nankana Sahib|Shah Kot","narowal":"Shakargarh|Narowal|Zafarwal","okara":"Depalpur|Okara|Renala Khurd","pakpattan":"Arifwala|Pakpattan","rahim_yar_khan":"Rahim Yar Khan|Sadiqabad|Liaqatpur|Khanpur Katora","rajanpur":"Rojhan|Rajanpur|De-Excluded Area Rajanpur","rawalpindi":"Rawalpindi|Gujar Khan|Kahuta|Kallar Syedan|Taxila|Daultala","sahiwal":"Chichawatni|Sahiwal","sargodha":"Bhalwal|Bhera|Kot Momin|Sahiwal|Sargodha|Shahpur|Sillanwali","sheikhupura":"Muridke|Ferozewala|Safdarabad|Sheikhupura|Sharak Pur","sialkot":"Pasrur|Daska|Sambrial|Sialkot","talagang":"Talagang|Lawa|Multan Khurd","toba_tek_singh":"Kamalia|Gojra|Pirmahal|Toba Tek Singh","taunsa":"Koh-e-Suleman|Taunsa|Wahova","vehari":"Burewala|Mailsi|Vehari","wazirabad":"Wazirabad|Ali Pur Chatta","badin":"Badin|Matli|Shaheed Fazil Rahu|Talhar|Tando Bago","dadu":"Dadu|Johi|Khairpur Nathan Shah|Mehar","ghotki":"Daharki|Ghotki|Khan Garh (Khanpur)|Mirpur Mathelo|Ubauro","hyderabad":"Hyderabad City|Hyderabad|Latifabad|Qasimabad","jacobabad":"Garhi Khairo|Jacobabad","jamshoro":"Kotri|Sehwan|Manjhand|Thana Bulla Khan","karachi_central":"Gulberg Town|Liaquatabad Town|New Karachi Town|North Nazimabad Town|Nazimabad","karachi_east":"Jamshed Town|Ferozabad|Gulshan-e-Iqbal|Gulzar-e-Hijri","karachi_south":"Lyari Town|Saddar Town|Aram Bagh|Civil Line|Garden","karachi_west":"Orangi Town|Manghopir|Mominabad","kashmore":"Kandhkot|Kashmore|Tangwani","keamari":"Keamari Town|Baldia Town|S.I.T.E. Town|Maripur","khairpur":"Faiz Ganj|Gambat|Khairpur|Kingri|Kot Diji|Nara|Sobho Dero|Thari Mirwah","korangi":"Korangi Town|Landhi Town|Shah Faisal Town|Model Colony","larkana":"Bakrani|Dokri|Larkana|Ratodero","malir":"Bin Qasim|Gadap Town|Airport|Ibrahim Hyderi|Murad Memon Goth|Shah Mureed","matiari":"Hala|Matiari|Saeedabad","mirpur_khas":"Digri|Hussain Bux Mari|Jhuddo|Kot Ghulam Muhammad|Mirpur Khas|Shujabad|Sindhri","naushahro_feroze":"Bhiria|Kandiaro|Mehrabpur|Moro|Naushahro Feroze","qambar_shahdadkot":"Mirokhan|Nasirabad|Qambar|Qubo Saeed Khan|Shahdadkot|Sijawal Junejo|Warah","sanghar":"Jam Nawaz Ali|Khipro|Sanghar|Shahdadpur|Sinjhoro|Tando Adam Khan","shaheed_benazirabad":"Kazi Ahmed|Daur|Nawabshah|Sakrand","shikarpur":"Garhi Yasin|Khanpur|Lakhi|Shikarpur","sujawal":"Jati|Kharo Chan|Mirpur Bathoro|Shah Bandar|Sujawal","sukkur":"New Sukkur|Pano Akil|Rohri|Salehpat|Sukkur","tando_allahyar":"Chamber|Jhando Mari|Tando Allahyar","tando_muhammad_khan":"Bulri Shah Karim|Tando Ghulam Hyder|Tando Muhammad Khan","tharparkar":"Chachro|Dahli|Diplo|Kaloi|Islamkot|Mithi|Nagarparkar","thatta":"Ghorabari|Keti Bunder|Mirpur Sakro|Thatta","umerkot":"Kunri|Pithoro|Samaro|Umerkot","abbottabad":"Abbottabad|Havelian|Lora|Lower Tanawal","allai":"Allai","bajaur":"Bar Chamarkand|Barang|Khar Bajaur|Mamund|Nawagai|Salarzai|Utman Khel","bannu":"Baka Khel|Bannu|Domel|Kakki|Miryan|Wazir","batagram":"Batagram","buner":"Chagharzai|Daggar|Gadezai|Gagra|Khudu Khel|Mandanr","central_dir":"Lar Jam|Wari|Akhagram Karo|Nehag Dara|Sahib Abad","charsadda":"Charsadda|Shabqadar|Tangi","dera_ismail_khan":"Daraban|Drazanda|Dera Ismail Khan|Kulachi|Paharpur|Paniala|Paroa","hangu":"Doaba|Hangu|Tall","haripur":"Ghazi|Haripur|Khanpur","karak":"Banda Daud Shah|Karak|Takht-e-Nasrati","khyber":"Bagh Maidan|Bara|Bazar Zakha Khel|Fort Salop|Jamrud|Landi Kotal|Mula Gori|Painda Cheena","kohat":"Dara Adam Khel|Gumbat|Kohat|Lachi","kolai_palas":"Bataira/Kolai|Palas","kurram":"Central Kurram|Lower Kurram|Upper Kurram","lakki_marwat":"Bettani|Ghazni Khel|Lakki Marwat|Sari Naurang","lower_chitral":"Chitral|Drosh","lower_dir":"Adenzai|Balambat|Khal|Lal Qilla|Munda|Samar Bagh|Timergara","lower_kohistan":"Bankad|Pattan","lower_south_waziristan":"Birmil|Shakai|Toi Khulla|Wana","malakand":"Sam Ranizai|Swat Ranizai|Thana Baizai|Utman Khel","mansehra":"Baffa Pakhal|Bala Kot|Darband|Mansehra|Oghi|Tanawal","mardan":"Garhi Kapura|Katlang|Mardan|Rustam|Takht Bhai","mohmand":"Ambar Utman Khel|Halim Zai|Pindiali|Pran Ghar|Safi|Upper Mohmand|Yake Ghund","north_waziristan":"Datta Khel|Dossali|Gharyum|Ghulam Khan|Mir Ali|Miran Shah|Razmak|Shewa|Spinwam","nowshera":"Jehangira|Nowshera|Pabbi","orakzai":"Central Orakzai|Ismail Zai|Lower Orakzai|Upper Orakzai","peshawar":"Badhber|Chamkani|Hassan Khel|Mathra|Peshawar City|Peshtakhara|Shah Alam","shangla":"Alpuri|Bisham|Chakesar|Martung|Makhuzai|Shahpur|Puran","swabi":"Lahor|Razar|Swabi|Topi","swat":"Babuzai|Barikot|Charbagh|Kabal","tank":"Jandola|Tank","torghar":"Daur Maira|Judba|Khander Hassanzai","upper_chitral":"Buni|Mulkoh|Torkoh|Mastuj","upper_dir":"Barawal|Dir|Kalkot|Sharingal","upper_kohistan":"Dassu|Harban Basha|Kandia|Seo","upper_south_waziristan":"Ladha|Makin|Sararogha|Sarwakai|Shaktoi|Shawal|Tiarza","upper_swat":"Behrain|Khwaza Khela|Matta","awaran":"Awaran|Gishkaur|Jhal Jhao|Korak Jhao|Mashkay","barkhan":"Barkhan","chagai":"Dalbandin|Nok Kundi|Taftan|Chagai|Amuri|Chilgazi|Yakmach","chaman":"Chaman|Chaman Saddar","dera_bugti":"Dera Bugti|Phelawagh|Sui|Baiker","duki":"Duki|Luni|Talao|Thal Chutyali","gwadar":"Gwadar|Jiwani|Ormara|Pasni|Suntsar","harnai":"Harnai|Shahrig|Khost","hub":"Gadani|Sonmiani|Hub|Sakran|Dureji","jafarabad":"Jaffarabad|Jhatpat","jhal_magsi":"Gandavah|Jhal Magsi|Mirpur","kachhi":"Khattan|Dhadar|Balanari|Bhag|Machh|Sani","kalat":"Kalat|Mangocher|Gazg|Johan","karezat":"Karezat|Khanozai","kech":"Mand|Tump|Turbat|Balnigor|Buleda|Dasht|Hoshab|Zamuran|Gayab|Solband","kharan":"Kharan|Sar-Kharan|Tohumulk|Patkain","khuzdar":"Khuzdar|Nal|Wadh|Zehri|Baghbana|Aranji|Gresha|Karkh|Moola|Ornach|Saroona","kohlu":"Kahan|Kohlu|Maiwand|Tamboo|Shaheed Jahangir Abad","lasbela":"Uthal|Lakhra|Bela|Kanraj|Liari","loralai":"Bori|Mekhtar","mastung":"Dasht|Mastung|Khad Koocha|Kardigap","musakhel":"Darug|Kingri|Musakhel|Tiyar Essot|Toisar|Zimri Plaseen","nasirabad":"Baba Kot|Dera Murad Jamali|Landhi|Chattar|Meer Hassan|Tamboo","nushki":"Nushki|Dak","panjgur":"Gowargo|Panjgur|Paroom|Gichk|Kallag","pishin":"Barshore|Hurramzai|Pishin|Saranan|Bostan","qila_abdullah":"Gulistan|Qilla Abdullah|Dobandi","qila_saifullah":"Killa Saifullah|Loiband|Muslim Bagh|Badini|Kan Mehtarzai|Shinki","quetta":"Chiltan|Zarghoon|Panjpai|Quetta Sadar|Kuchlak|Sariab","sherani":"Sherani","sibi":"Grisani|Sibi|Kutmandai|Sangan|Lehri","sohbatpur":"Faridabad|Hayrvi|Manjipur|Saeed Muhammad Kanrani|Panhwar|Sohbatpur","surab":"Dasht e Goran|Gidder|Shaheed Meharabad Zehri|Surab","usta_muhammad":"Usta Muhammad|Gandakha","washuk":"Besima|Mashkel|Washuk|Nag|Shahgori","zhob":"Qamar Din Karez|Zhob|Ashwat|Kashatu|Sambaza","ziarat":"Ziarat|Sinjawi","islamabad":"","bagh":"Bagh|Dhirkot|Hari Ghel|Rera|Birpani","bhimber":"Bhimber|Barnala|Samahni","hattian_bala":"Hattian Bala|Chikkar|Leepa","haveli":"Haveli|Khurshidabad|Mumtazabad","kotli":"Kotli|Khuiratta|Fatehpur Thakiala|Sehnsa|Charhoi|Duliah Jattan","mirpur":"Dadyal|Mirpur|Islamgarh","muzaffarabad":"Muzaffarabad|Nasirbad","neelum":"Athmuqam|Sharda","poonch":"Abbaspur|Hajira|Rawalakot|Thorar","sudhnoti":"Balouch|Mang|Pallandri|Tarar Khel","astore":"Astore|Shounter","diamer":"Babusar|Darel|Tangir|Chilas|Goharabad","ghanche":"Daghoni|Khaplu|Mashabrum|Chorbat|Keris|Haldi (Ghowari)","ghizer":"Punial|Gupis|Yasin|Phander|Ishkoman","gilgit":"Danyor|Gilgit|Jaglot","hunza":"Aliabad|Gojal|Shinaki","kharmang":"Kharmang","nagar":"Nagar-I|Sikandarabad Nagar-II|Chalt","shigar":"Shigar|Gulabpur","skardu":"Gultari|Roundu|Skardu|Gamba"};
 const CATS = [["cultivation","Crop cultivation / فصل کی کاشت"],["soil","Soil preparation / زمین کی تیاری"],["seed","Seed selection / بیج"],["irrigation","Irrigation / آبپاشی"],
   ["fertilizer","Fertilizers / کھاد"],["pest","Pest management / کیڑے"],["disease","Disease prevention / بیماریاں"],["harvesting","Harvesting / کٹائی"],["storage","Storage / ذخیرہ"]];
 
@@ -748,6 +761,7 @@ function openTab(t) {
   document.querySelectorAll("main > section").forEach(x => x.classList.toggle("hide", x.id !== "tab-" + t));
   document.querySelectorAll(".tabs button[data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === t));
   if (t !== "grp") { curGroup = groupOf(t); openG = curGroup[0]; $("pageTitle").textContent = pageName(t); $("pageHint").textContent = PAGE_HINT[t] || ""; }
+  if (curTab !== t && !bulk.busy) clearBulk();
   curTab = t; drawFrame();
   if (t === "dak") renderDak();
   $("menu").classList.remove("open"); window.scrollTo(0, 0);
@@ -844,6 +858,8 @@ document.addEventListener("click", (e) => { if (!e.target.closest("#findBox") ||
 // ---------- all requests in one place ----------
 // The buttons here press the real buttons of each page, so nothing is done twice.
 let dakSel = "";
+var bulk = { list: "", ids: new Set(), busy: false }; // chosen rows, see the end of the script
+const dakAll = (L) => { const c = L.filter(i => i.ok); return c.length > 1 ? `<div class="dakall"><label class="ckall"><input type="checkbox" class="ckb" data-dakall="1" ${bulk.list === "dak" && c.every(i => bulk.ids.has(i.key)) ? "checked" : ""}> Sab chunein (${c.length})</label></div>` : ""; };
 const DAK_COLOR = { Promotion: "#FBE3B0", "Nayi dukan": "#CFE6D0", Dawai: "#F6CFC9", Broker: "#E6D8CC", Reporter: "#CFE0F4", Vet: "#D5EAEA", "Neela tick": "#D3DEFA", Premium: "#F2E2F5", Shikayat: "#F6CFC9", "Account delete": "#E3E3E3" };
 const zilaOf = (id) => name(DISTRICTS, id)[2] || "";
 function dakItems() {
@@ -869,7 +885,7 @@ function renderDak() {
   if (!x) { $("dak").innerHTML = `<div class="card"><h2>Sab kaam ho chuka hai ✓</h2><span class="muted">Koi darkhwast jawab ka intezar nahi kar rahi.</span></div>`; return; }
   dakSel = x.key;
   const wa = digits(x.wa) ? `<a class="btn sec" href="https://wa.me/${waNum(x.wa)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
-  $("dak").innerHTML = `<div class="dak"><div class="dl">${L.map(i => `<button type="button" data-dak="${esc(i.key)}" class="${i === x ? "on" : ""}"><span class="k" style="background:${DAK_COLOR[i.kind]}">${i.kind}</span><span class="t"><b>${esc(i.title)}</b><span>${esc(i.sub)}</span></span><span class="w">${agoText(i.when)}</span></button>`).join("")}</div>
+  $("dak").innerHTML = `<div class="dak"><div class="dl">${dakAll(L)}${L.map(i => `<div class="dr">${i.ok ? `<label class="ckl"><input type="checkbox" class="ckb" data-dakck="${esc(i.key)}" ${bulk.list === "dak" && bulk.ids.has(i.key) ? "checked" : ""} aria-label="${esc(i.title)} chunein"></label>` : `<span style="width:50px"></span>`}<button type="button" data-dak="${esc(i.key)}" class="${i === x ? "on" : ""}"><span class="k" style="background:${DAK_COLOR[i.kind]}">${i.kind}</span><span class="t"><b>${esc(i.title)}</b><span>${esc(i.sub)}</span></span><span class="w">${agoText(i.when)}</span></button></div>`).join("")}</div>
     <div class="dd card"><div class="muted">${x.kind}</div><h2>${esc(x.title)}</h2>
       ${String(x.pic || "").startsWith("data:image/") ? `<img src="${esc(x.pic)}" alt="Bheji hui tasveer" data-dakpic="1">` : x.pid ? `<img data-pic="${esc(x.pid)}" data-at="${esc(x.at)}" alt="Cheez ki tasveer" style="visibility:hidden">` : ""}
       <p><b>${esc(x.sub)}</b></p>${x.lines.filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}${digits(x.phone) ? `<p>Phone: <b>${esc(x.phone)}</b></p>` : ""}
@@ -880,6 +896,7 @@ function renderDak() {
 $("dak").onclick = (e) => {
   const b = e.target.closest("[data-dak]"), d = e.target.dataset;
   if (b) { dakSel = b.dataset.dak; renderDak(); if (window.innerWidth < 860) $("dak").querySelector(".dd").scrollIntoView({ behavior: "smooth" }); return; }
+  if (d.dakck || d.dakall || e.target.closest("label")) return;
   if (d.dakpic) return bigPic(e.target.src);
   if (!d.dakdo) return;
   const x = dakItems().find(i => i.key === dakSel); if (!x) return renderDak();
@@ -2036,7 +2053,6 @@ async function loadTeam() {
   if (!shops.length) await loadShops().catch(() => {});
   const snap = await getDocs(collection(db, "staff"));
   team = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
-  $("tm_districts").innerHTML = DISTRICTS.map(d => `<option value="${d[0]}">${esc(d[2])} – ${esc(d[1])}</option>`).join("");
   $("tm_shop").innerHTML = shops.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
   $("tm_rows").innerHTML = team.map(m => `<tr><td><b>${esc(m.name || "—")}</b><br><span class="muted">${esc(m.email || "")}</span>${m.phone ? `<div>${contactOf(m)}</div>` : ""}</td>
     <td>${rolesOf(m).map(r => `<div style="white-space:nowrap;margin:3px 0">${esc(ROLE_NAMES[r] || r)}${rolesOf(m).length > 1 ? ` <button class="btn sec sm" data-mrole="${m.id}|${esc(r)}" title="Sirf ye kaam hatayen">✕</button>` : ""}</div>`).join("")}</td>
@@ -2054,6 +2070,9 @@ $("tm_user").addEventListener("focus", fillTeamUsers);
 $("tm_user").addEventListener("input", () => {
   const q = $("tm_user").value.trim().toLowerCase();
   teamUser = users.find(u => u.provider && u.provider !== "anonymous" && [u.email, u.name, u.id].some(v => String(v || "").toLowerCase() === q)) || null;
+  const has = teamUser && team.find(m => m.id === teamUser.id);
+  const dl = $("tm_districts"), own = (has && has.districts) || [];
+  if (own.length || dl.dataset.auto) { pickDistricts(dl, own); dl.dataset.auto = own.length ? "1" : ""; }
   $("tm_pick").textContent = teamUser ? `✅ ${teamUser.name || ""} (${teamUser.email || teamUser.id}) – ${name(DISTRICTS, teamUser.district)[2] || ""}` : (q ? "User nahi mila – pehle woh app mein login kare." : "");
 });
 $("tm_role").onchange = () => { const shop = $("tm_role").value === "shop";
@@ -2070,7 +2089,7 @@ $("tm_save").onclick = async () => {
     if (!data.supplierId) return flash("Dukan chunein (pehle Dukanen tab mein dukan bani ho).", false);
   }
   try { await giveRole(teamUser.id, role, data); flash("Team mein add ho gaya ✅ Is ke purane kaam bhi qaim hain.");
-    $("tm_user").value = ""; teamUser = null; $("tm_pick").textContent = ""; loadTeam(); }
+    $("tm_user").value = ""; teamUser = null; $("tm_pick").textContent = ""; pickDistricts($("tm_districts"), []); loadTeam(); }
   catch (err) { flash("Error: " + err.message, false); }
 };
 $("tm_rows").onclick = async (e) => {
@@ -2207,6 +2226,7 @@ function rangeBox(id) {
     <div class="rg_own hide" style="margin-top:8px"><input class="rg_num" type="number" min="1" max="500" value="25" style="width:110px;display:inline-block"> km <span class="muted">1 se 500 tak koi bhi number likhein</span></div>
     <div class="rg_dbox hide" style="margin-top:8px"><select class="rg_dist" style="max-width:320px">${DISTRICTS.map(d => `<option value="${d[0]}">${esc(d[2])} – ${esc(d[1])}</option>`).join("")}</select></div>
     <p class="rg_say" style="background:#e8f5e9;border-radius:10px;padding:10px 12px;margin:10px 0 0"></p>`;
+  districtPicker(box.querySelector(".rg_dist"));
   const q = (c) => box.querySelector(c), place = () => fixed || readPlace(q(".rg_in").value);
   const kmNow = () => pick === "own" ? Number(q(".rg_num").value) : Number(pick);
   const okKm = (k) => Number.isInteger(k) && k >= 1 && k <= 500;
@@ -2622,6 +2642,209 @@ $("p_save").onclick = async () => {
     else { const ref = await addDoc(collection(db, "promotions"), data); if (asked) { await approveReq(asked, ref.id, en); loadPromoReqs(); } }
     flash("Promotion save ho gayi ✅"); resetPromo(); await loadPromos(); loadBrokers();
   } catch (err) { flash("Save nahi hui: " + err.message, false); }
+};
+
+// ---------- district search (every "Zila" list) ----------
+// The old <select> stays (hidden) as the value, so all forms work as before.
+function urduKey(t) { // Urdu and English spelling of one name give the same letters: دیپالپور = Depalpur = dplpr
+  const M = { "ب":"b","پ":"p","ت":"t","ٹ":"t","ث":"s","ج":"j","چ":"c","ح":"","خ":"k","د":"d","ڈ":"d","ذ":"z","ر":"r","ڑ":"r","ز":"z","ژ":"z","س":"s","ش":"s","ص":"s","ض":"z","ط":"t","ظ":"z","غ":"g","ف":"f","ق":"k","ک":"k","ك":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"n" };
+  let o = ""; for (const c of t.toLowerCase().replace(/ch/g, "چ").replace(/ph/g, "f").replace(/(.)\1/g, "$1")) o += c in M ? M[c] : /[bdfgjklmnprstz]/.test(c) ? c : c === "c" || c === "q" ? "k" : c === " " ? " " : "";
+  return o.replace(/ +/g, "");
+}
+function findDistricts(q) {
+  q = q.trim().toLowerCase(); if (!q) return DISTRICTS.map(d => [d, ""]);
+  const ur = /[\u0600-\u06ff]/.test(q), k = ur ? urduKey(q) : "", out = [];
+  for (const d of DISTRICTS) {
+    const en = d[2].toLowerCase(), ts = (TEHSILS[d[0]] || "").split("|").filter(Boolean);
+    const own = en.startsWith(q) || d[1].startsWith(q) ? 0 : en.includes(q) || d[1].includes(q) ? 1 : 9;
+    const t = ts.find(x => x.toLowerCase().startsWith(q)) || ts.find(x => x.toLowerCase().includes(q)) || (ur && k.length > 1 ? ts.find(x => urduKey(x).startsWith(k)) : "");
+    if (own < 9) out.push([own, d, ""]); else if (t) out.push([2, d, t]);
+  }
+  // Urdu spelling of a tehsil is a guess: only when no district has this name.
+  const sure = out.some(x => x[0] < 2);
+  return out.filter(x => !(ur && sure && x[0] === 2)).sort((a, b) => a[0] - b[0]).map(x => [x[1], x[2]]);
+}
+function pickDistricts(sel, ids) { [...sel.options].forEach(o => o.selected = ids.includes(o.value)); if (sel.dpDraw) sel.dpDraw(); }
+function districtPicker(sel) {
+  const many = sel.multiple, blank = many ? "" : (sel.options[0] && !sel.options[0].value ? sel.options[0].textContent : "");
+  if (many) sel.innerHTML = DISTRICTS.map(d => `<option value="${d[0]}">${esc(d[2])}</option>`).join("");
+  const box = document.createElement("div"); box.className = "dp"; if (sel.style.maxWidth) box.style.maxWidth = sel.style.maxWidth;
+  sel.before(box);
+  box.innerHTML = `<div class="dpc"></div><div class="dpi"><input type="text" autocomplete="off" aria-label="Zila ya tehsil dhoondein"><button type="button" class="dpx hide" aria-label="Hatayein">✕</button></div><div class="dpl hide"></div>`;
+  box.append(sel);
+  const inp = box.querySelector("input"), list = box.querySelector(".dpl"), chips = box.querySelector(".dpc"), x = box.querySelector(".dpx");
+  let hits = [], cur = 0;
+  const label = (id) => { const d = DISTRICTS.find(y => y[0] === id); return d ? `${d[2]} – ${d[1]}` : ""; };
+  const draw = () => {
+    if (many) chips.innerHTML = [...sel.selectedOptions].map(o => `<button type="button" data-dpoff="${o.value}">${esc(label(o.value))} ✕</button>`).join("");
+    inp.value = many ? "" : label(sel.value); x.classList.toggle("hide", many || !blank || !sel.value);
+    inp.placeholder = many ? "Zila ya tehsil likhein, jaise Depalpur" : (blank.replace(/[—-]/g, "").trim() || "Zila ya tehsil likhein");
+  };
+  const tell = () => { sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); };
+  const show = (q) => {
+    hits = findDistricts(q).filter(([d]) => !many || ![...sel.selectedOptions].some(o => o.value === d[0])).slice(0, 60); cur = 0;
+    list.innerHTML = hits.map(([d, t], i) => `<button type="button" tabindex="-1" data-dp="${d[0]}" class="${i ? "" : "cur"}">${esc(d[2])} – ${esc(d[1])}${t ? ` <small>(tehsil ${esc(t)})</small>` : ""}</button>`).join("") || `<button type="button" disabled>Is naam ka zila nahi mila</button>`;
+    list.classList.remove("hide");
+  };
+  const choose = (id) => {
+    if (many) { [...sel.options].find(o => o.value === id).selected = true; draw(); list.classList.add("hide"); inp.focus({ preventScroll: true }); list.classList.add("hide"); }
+    else { sel.value = id; list.classList.add("hide"); }
+    tell();
+  };
+  // Forms set select.value from code: the box must show it.
+  const P = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", { get() { return P.get.call(sel); }, set(v) { P.set.call(sel, v); draw(); } });
+  sel.dpDraw = draw;
+  inp.onfocus = () => { inp.select(); };
+  inp.onclick = () => show(many ? inp.value : "");
+  inp.addEventListener("input", (e) => { e.stopPropagation(); show(inp.value); });
+  inp.addEventListener("change", (e) => e.stopPropagation());
+  inp.onkeydown = (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (list.classList.contains("hide")) return show(""); const b = [...list.querySelectorAll("[data-dp]")]; if (!b.length) return; cur = (cur + (e.key === "ArrowDown" ? 1 : b.length - 1)) % b.length; b.forEach((y, i) => y.classList.toggle("cur", i === cur)); b[cur].scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter") { e.preventDefault(); if (!list.classList.contains("hide") && hits[cur]) choose(hits[cur][0][0]); }
+    if (e.key === "Escape") { list.classList.add("hide"); draw(); }
+  };
+  inp.onblur = () => setTimeout(() => { if (!box.contains(document.activeElement)) { list.classList.add("hide"); draw(); } }, 150);
+  list.onmousedown = (e) => e.preventDefault();
+  list.onclick = (e) => { const b = e.target.closest("[data-dp]"); if (b) choose(b.dataset.dp); };
+  chips.onclick = (e) => { const id = e.target.dataset.dpoff; if (id) { [...sel.options].find(o => o.value === id).selected = false; draw(); tell(); } };
+  x.onclick = () => { sel.value = ""; tell(); inp.focus(); };
+  draw();
+}
+["m_district", "i_district", "sh_district", "u_district", "tm_districts"].forEach(id => districtPicker($(id)));
+
+// ---------- choose many rows, then one action ----------
+// key = data attribute of the row's own delete button. ok / seen = its other buttons.
+const delIn = (c) => (id) => deleteDoc(doc(db, c, id));
+const BULK = {
+  m_rows: { key: "del", what: "rate", del: delIn("mandi_rates"), load: () => loadRates() },
+  i_rows: { key: "del", what: "rate", del: delIn("input_prices"), load: () => loadInputs() },
+  a_rows: { key: "del", what: "elaan", del: (id) => delAnn(id), load: () => loadAnn() },
+  pp_rows: { key: "del", what: "popup", del: (id) => delAnn(id), load: () => loadAnn() },
+  t_rows: { key: "tdel", what: "khabar", del: delIn("ticker"), load: () => loadTicker() },
+  p_rows: { key: "del", what: "promotion", del: async (id) => { await deleteDoc(doc(db, "promotions", id)); await syncReq(id, addDays(-1)); }, load: () => loadPromos() },
+  sh_rows: { key: "del", what: "dukan", del: delIn("suppliers"), load: () => loadShops() },
+  rq_rows: { key: "no", what: "darkhwast", ok: "ok", no: "Mana karein", del: delIn("shop_requests"), load: () => loadReqs() },
+  gd_list: { key: "gddel", what: "cheez", ok: "gdok", seen: "gdseen", del: (id) => removeProduct(id), load: () => loadProducts() },
+  br_rq: { key: "brno", what: "darkhwast", ok: "brok", no: "Mana karein", del: delIn("broker_requests"), load: () => loadBrokers() },
+  br_rows: { key: "brdel", what: "broker", del: async (id) => { await deleteDoc(doc(db, "brokers", id)); await takeRole(id, "broker").catch(() => {}); }, load: () => Promise.all([loadBrokers(), loadTeam()]) },
+  br_rep: { key: "rpdel", what: "shikayat", del: delIn("reports"), load: () => loadBrokers() },
+  vt_rq: { key: "vtno", what: "darkhwast", ok: "vtok", no: "Mana karein", del: delIn("vet_requests"), load: () => loadVets() },
+  vt_rows: { key: "vtdel", what: "vet", del: delIn("vets"), load: () => loadVets() },
+  b_rows: { key: "bno", what: "darkhwast", ok: "bok", no: "Mana karein", del: delIn("badge_requests"), load: () => loadBadges() },
+  rr_rows: { key: "rrno", what: "darkhwast", ok: "rrok", no: "Mana karein", del: delIn("reporter_requests"), load: () => loadRepReqs() },
+  fb_rows: { key: "fbdel", what: "paigham", del: delIn("feedback"), load: () => { feeds = feeds.filter(f => !bulk.done.has(f.id)); renderFeed(); } },
+  rv_rows: { key: "rvdel", what: "review", del: delIn("reviews"), load: () => loadReviews() },
+};
+async function delAnn(id) { if (editPop && editPop.id === id) resetPop(); await deleteDoc(doc(db, "announcements", id)); await deleteDoc(doc(db, "branding", "ann_" + id)); }
+const rowsOf = (list) => [...$(list).querySelectorAll("input.ckb[data-ck]")];
+const rowOf = (c) => c.closest("tr, .poprow");
+function rowName(c) {
+  const r = rowOf(c), b = r.querySelector("b");
+  if (r.tagName !== "TR") return b ? b.textContent.trim() : "";
+  const cells = [...r.cells].slice(1, -1).map(x => (x.querySelector("b") || x).textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+  return cells.slice(0, 3).join(", ").slice(0, 110);
+}
+// A checkbox in front of every row, again after each redraw.
+function addChecks(list) {
+  const o = BULK[list], el = $(list), rows = el.tagName === "TBODY" ? [...el.rows] : [...el.querySelectorAll(".poprow")];
+  let n = 0;
+  for (const r of rows) {
+    const b = r.querySelector(`[data-${o.key}]`); if (!b || r.querySelector("input.ckb[data-ck]")) continue;
+    n++;
+    const id = b.dataset[o.key], h = `<label class="ckl"><input type="checkbox" class="ckb" data-ck="${esc(id)}" aria-label="Chunein"></label>`;
+    if (r.tagName === "TR") { const c = r.insertCell(0); c.className = "ck"; c.innerHTML = h; } else r.insertAdjacentHTML("afterbegin", h);
+  }
+  if (bulk.list === list && !bulk.busy) { const now = new Set(rowsOf(list).map(c => c.dataset.ck)); bulk.ids = new Set([...bulk.ids].filter(i => now.has(i))); }
+  const all = document.querySelector(`[data-ckall="${list}"]`); if (all) all.closest(".ckall, label").style.visibility = rowsOf(list).length ? "" : "hidden";
+  drawBulk();
+}
+var bulkBar = document.createElement("div"); bulkBar.id = "bulk"; bulkBar.className = "hide"; bulkBar.setAttribute("role", "region"); bulkBar.setAttribute("aria-label", "Chuni hui cheezein"); document.body.append(bulkBar);
+for (const list of Object.keys(BULK)) {
+  const el = $(list), h = `<input type="checkbox" class="ckb" data-ckall="${list}" aria-label="Sab chunein">`;
+  if (el.tagName === "TBODY") { const th = document.createElement("th"); th.className = "ck"; th.innerHTML = `<label title="Sab chunein">${h}</label>`; el.closest("table").tHead.rows[0].prepend(th); }
+  else el.insertAdjacentHTML("beforebegin", `<label class="ckall">${h} Sab chunein (jo neeche nazar aa rahe hain)</label>`);
+  new MutationObserver(() => addChecks(list)).observe(el, { childList: true });
+  addChecks(list);
+}
+function clearBulk() { bulk.list = ""; bulk.ids.clear(); drawBulk(); if (curTab === "dak") renderDak(); }
+function drawBulk() {
+  if (!bulkBar) return;
+  for (const l of Object.keys(BULK)) {
+    const on = bulk.list === l, c = rowsOf(l); c.forEach(x => { x.checked = on && bulk.ids.has(x.dataset.ck); rowOf(x).classList.toggle("picked", x.checked); });
+    const a = document.querySelector(`[data-ckall="${l}"]`), n = on ? c.filter(x => x.checked).length : 0; if (a) a.checked = n > 0 && n === c.length; if (a) a.indeterminate = n > 0 && n < c.length;
+  }
+  const n = bulk.ids.size, o = BULK[bulk.list]; bulkBar.classList.toggle("hide", !n); document.body.classList.toggle("hasBulk", n > 0); if (!n || bulk.busy) return;
+  const dak = bulk.list === "dak", has = (k) => o && o[k] && rowsOf(bulk.list).some(c => c.checked && rowOf(c).querySelector(`[data-${o[k]}]`));
+  bulkBar.innerHTML = `<b>${n} chuni hui</b>${dak || has("ok") ? `<button type="button" data-bk="ok">Manzoor karein</button>` : ""}${has("seen") ? `<button type="button" data-bk="seen">Dekh li</button>` : ""}<button type="button" class="red" data-bk="del">${dak || o.no ? "Mana karein" : "Hatayein"}</button><button type="button" class="no" data-bk="off">Chhor dein</button>`;
+}
+document.addEventListener("change", (e) => {
+  const d = e.target.dataset || {}, on = e.target.checked; if (!(d.ck || d.ckall || d.dakck || d.dakall) || bulk.busy) return;
+  const list = d.ckall || (d.ck ? e.target.closest(Object.keys(BULK).map(i => "#" + i).join()).id : "dak");
+  if (bulk.list !== list) { bulk.list = list; bulk.ids = new Set(); }
+  const ids = d.ck ? [d.ck] : d.dakck ? [d.dakck] : d.ckall ? rowsOf(list).map(c => c.dataset.ck) : dakItems().filter(i => i.ok).map(i => i.key);
+  ids.forEach(i => on ? bulk.ids.add(i) : bulk.ids.delete(i));
+  drawBulk(); if (list === "dak") renderDak();
+});
+// One question for all, with their names.
+function askAll(title, names, note, yes, red) {
+  return new Promise((done) => {
+    const w = document.createElement("dialog"); w.id = "ask";
+    w.innerHTML = `<h2>${esc(title)}</h2><ul>${names.map(n => `<li dir="auto">${esc(n || "Baghair naam")}</li>`).join("")}</ul>${note ? `<p class="muted">${esc(note)}</p>` : ""}<div class="row"><button type="button" class="btn ${red ? "red" : ""}" value="1">${esc(yes)}</button><button type="button" class="btn sec" value="">Nahi, wapis</button></div>`;
+    w.onclick = (e) => { if (e.target.tagName === "BUTTON") { w.returnValue = e.target.value; w.close(e.target.value); } };
+    w.onclose = () => { done(w.returnValue === "1"); w.remove(); };
+    document.body.append(w); w.showModal(); w.querySelectorAll("button")[1].focus();
+  });
+}
+// Presses the real button of a row. Its own questions were already answered in askAll,
+// but "he already has a shop" must be decided one by one, so that one is left.
+async function pressReal(sel) {
+  const b = document.querySelector(sel); if (!b) throw new Error("button nahi mila");
+  const c = window.confirm, p = window.prompt; let el = b; while (el && !el.onclick) el = el.parentElement;
+  window.confirm = (m) => !/pehle se dukan/.test(m); window.prompt = () => "";
+  try { await el.onclick({ target: b }); } finally { window.confirm = c; window.prompt = p; }
+}
+bulkBar.onclick = async (e) => {
+  const act = e.target.dataset.bk; if (!act || bulk.busy) return;
+  if (act === "off") return clearBulk();
+  const list = bulk.list, dak = list === "dak", o = BULK[list]; let items;
+  if (dak) items = dakItems().filter(i => i.ok && bulk.ids.has(i.key)).map(i => ({ id: i.key, name: `${i.kind}: ${i.title}`, kind: i.kind, sel: act === "ok" ? i.ok : i.no }));
+  else {
+    const at = act === "ok" ? o.ok : act === "seen" ? o.seen : o.key;
+    items = rowsOf(list).filter(c => bulk.ids.has(c.dataset.ck) && rowOf(c).querySelector(`[data-${at}]`)).map(c => ({ id: c.dataset.ck, name: rowName(c), sel: `#${list} [data-${at}="${CSS.escape(c.dataset.ck)}"]` }));
+  }
+  if (!items.length) return;
+  const n = items.length, no = dak || (o && o.no), promo = act === "ok" && items.some(i => i.kind === "Promotion");
+  if (act !== "seen" && !await askAll(act === "ok" ? `${n} manzoor karein?` : no ? `${n} ko mana karein?` : `${n} ${o.what} hatayein?`, items.map(i => i.name),
+    act === "ok" ? (promo ? "Promotion aaj se chal jayegi. Pehle dekh lein ke paise mil gaye hain." : "") : list === "sh_rows" ? "Dukan ki cheezein alag safhe se hatayein." : "Ye wapis nahi aayenge.", act === "ok" ? "Haan, manzoor" : no ? "Haan, mana karein" : "Haan, hatayein", act === "del")) return;
+  bulk.busy = true; bulk.done = new Set(); const bad = [];
+  const step = (k) => bulkBar.innerHTML = `<b>${k} / ${n} ho rahe hain, ruk jayein…</b>`; step(0);
+  try {
+    if (act === "seen") {
+      const now = new Date().toISOString(), r = await Promise.allSettled(items.map(i => updateDoc(doc(db, "products", i.id), { seenAt: now })));
+      items.forEach((i, k) => r[k].status === "fulfilled" ? bulk.done.add(i.id) : bad.push(i.name));
+    } else if (act === "del" && !dak) {
+      for (let k = 0; k < n; k += 10) {
+        const part = items.slice(k, k + 10), r = await Promise.allSettled(part.map(i => o.del(i.id)));
+        part.forEach((i, j) => r[j].status === "fulfilled" ? bulk.done.add(i.id) : bad.push(i.name)); step(Math.min(k + 10, n));
+      }
+    } else {
+      if (dak) { gdFilter = "all"; gdMax = 1e6; $("gd_q").value = ""; $("gd_shop").value = ""; renderProducts(); }
+      for (let k = 0; k < n; k++) {
+        try { await pressReal(items[k].sel); } catch (_) {}
+        step(k + 1);
+      }
+      if (dak) { if (preqOpen) resetPromo(); openTab("dak"); }
+    }
+    if (act !== "del" || dak) await Promise.allSettled(dak ? [loadReqs(), loadPromoReqs(), loadProducts(), loadBrokers(), loadVets(), loadBadges(), loadRepReqs()] : [o.load()]);
+    else await o.load();
+    // Still waiting after its button was pressed = it did not work.
+    if (dak) { const left = new Set(dakItems().map(i => i.key)); items.forEach(i => { if (left.has(i.id)) bad.push(i.name); }); }
+    else if (act === "ok") items.forEach(i => { if (document.querySelector(i.sel)) bad.push(i.name); });
+  } catch (err) { flash("Nahi hua: " + err.message, false); }
+  bulk.busy = false; clearBulk(); homeSoon();
+  if (bad.length) flash(`${n - bad.length} ho gaye. Ye reh gaye, inhein aik aik kar ke dekhein: ${bad.join("; ")}`, false);
+  else flash(act === "ok" ? `${n} manzoor ho gaye ✅` : act === "seen" ? `${n} dekh li ✅` : no ? `${n} ko mana kar diya ✅` : `${n} hat gaye ✅`);
 };
 </script>
 </body>
